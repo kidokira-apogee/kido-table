@@ -2,6 +2,182 @@
   "schemaVersion": 1,
   "races": [
     {
+      "id": "2026-11-29-kyoto-11",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "京都",
+      "raceNo": 11,
+      "title": "オータムリーフＳ",
+      "distance": "ダート1400m",
+      "classLabel": "３歳以上・オープン(別定)(国際)(特指)　ダート1400m",
+      "status": "published",
+      "horseCount": 12,
+      "startTime": "15:15",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-kyoto-12",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "京都",
+      "raceNo": 12,
+      "title": "第71回京阪杯",
+      "distance": "芝1200m・内 (C)",
+      "classLabel": "３歳以上・オープン・Ｇ３(別定)(国際)(特指)　芝1200m・内 (C)",
+      "status": "published",
+      "horseCount": 18,
+      "startTime": "16:15",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-1",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 1,
+      "title": "",
+      "distance": "ダート1600m",
+      "classLabel": "２歳・未勝利(馬齢)(混)[指定]　ダート1600m",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "09:30",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-2",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 2,
+      "title": "",
+      "distance": "芝1600m (C)",
+      "classLabel": "２歳・未勝利(馬齢)[指定]　芝1600m (C)",
+      "status": "published",
+      "horseCount": 15,
+      "startTime": "09:55",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-3",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 3,
+      "title": "",
+      "distance": "ダート1400m",
+      "classLabel": "２歳・未勝利(馬齢)[指定]　ダート1400m",
+      "status": "published",
+      "horseCount": 13,
+      "startTime": "10:25",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-7",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 7,
+      "title": "",
+      "distance": "ダート1400m",
+      "classLabel": "３歳以上・１勝クラス(定量)(牝)[指定]　ダート1400m",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "12:45",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-8",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 8,
+      "title": "オリエンタル賞",
+      "distance": "芝2000m (C)",
+      "classLabel": "３歳以上・２勝クラス(ハンデ)(混)[指定]　芝2000m (C)",
+      "status": "published",
+      "horseCount": 13,
+      "startTime": "13:15",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-9",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 9,
+      "title": "カトレアＳ",
+      "distance": "ダート1600m",
+      "classLabel": "２歳・オープン(別定)(国際)(特指)　ダート1600m",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "13:50",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-10",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 10,
+      "title": "アプローズ賞",
+      "distance": "ダート1400m",
+      "classLabel": "３歳以上・２勝クラス(定量)(混)[指定]　ダート1400m",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "14:25",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-11",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 11,
+      "title": "ウェルカムＳ",
+      "distance": "芝2000m (C)",
+      "classLabel": "３歳以上・３勝クラス(定量)(国際)(特指)　芝2000m (C)",
+      "status": "published",
+      "horseCount": 13,
+      "startTime": "15:00",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
+      "id": "2026-11-29-tokyo-12",
+      "date": "2026-11-29",
+      "dateLabel": "2026年11月29日（日）",
+      "venue": "東京",
+      "raceNo": 12,
+      "title": "第46回ジャパンカップ",
+      "distance": "芝2400m (C)",
+      "classLabel": "３歳以上・オープン・Ｇ１(定量)(国際)(指定)　芝2400m (C)",
+      "status": "published",
+      "horseCount": 18,
+      "startTime": "15:40",
+      "fileParts": [
+        "2026-11-29-batch.b64"
+      ]
+    },
+    {
       "id": "2026-11-28-kyoto-10",
       "date": "2026-11-28",
       "dateLabel": "2026年11月28日（土）",
