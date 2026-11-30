@@ -240,9 +240,14 @@
     const tabButtons = tabs.map((tab, i) => '<button aria-selected="' + (i === 0 ? 'true' : 'false') + '" class="data-tab" data-panel="' + tab[2] + '-' + horse.horseNumber + '" role="tab" type="button">' + tab[1] + '</button>').join('');
     const panels = tabs.map((tab, i) => '<section class="data-panel' + (i === 0 ? ' active' : '') + '" id="' + tab[2] + '-' + horse.horseNumber + '" data-data-content="' + tab[2] + '-' + horse.horseNumber + '">' + dataPanel(horse, tab[0], race) + '</section>').join('');
     const surfaceLabel = race.surface === '芝' ? '芝成績' : 'ダート成績';
+    // 芝・ダート成績は、元DATAの全芝／全ダ行をレースの馬場に合わせて選択する。
+    // 保存済みsummary.surfaceRecordは旧変換で別馬場の行を参照する場合があるため使用しない。
+    const surfaceSourceLabel = race.surface === '芝' ? '全芝' : '全ダ';
+    const surfaceRecord = (horse.dataTabs?.detail?.overall || []).find(item => item?.label === surfaceSourceLabel)
+      || { label: surfaceSourceLabel, value: '—' };
     const summaryHtml = '<div class="data-existing">' +
       summaryChip(summary.allRecord, '全成績', 'record') +
-      summaryChip(summary.surfaceRecord, surfaceLabel, 'record') +
+      summaryChip(surfaceRecord, surfaceLabel, 'record') +
       summaryChip(summaryVenueRecord, race.venue || '今回コース条件', 'record') +
       summaryChip(summary.turnRecord, (race.direction === '右' || race.direction === '左') ? race.direction + '回' : (summary.turnRecord?.sourceLabel || '回り不明'), 'record') +
       summaryChip(summary.lateStartRate, '出遅れ率', 'lateRate') + '</div>';
