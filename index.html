@@ -491,6 +491,7 @@ body{margin:0;background:linear-gradient(180deg,#dcebe0 0,#f0f5ef 230px,#f2f6f0 
  const listView=document.getElementById('race-list-view');
  const listItems=document.getElementById('race-list-items');
  const detail=document.getElementById('race-detail-container');
+ window.addEventListener('popstate',()=>{if(!detail.hidden){detail.hidden=true;detail.innerHTML='';listView.hidden=false;window.scrollTo({top:0,behavior:'auto'});}});
  const manifestUrl='data/races/index.json';
  let venueRecordsPromise=null;
  async function applyVenueRecords(data){
@@ -874,6 +875,7 @@ body{margin:0;background:linear-gradient(180deg,#dcebe0 0,#f0f5ef 230px,#f2f6f0 
    if(!rendered.structured){
     normalizeLegacyComments(detail);
    }
+   history.pushState({kidoRaceDetail:true},'',location.href);
    listView.hidden=true;detail.hidden=false;window.scrollTo({top:0,behavior:'auto'});
    initRace(detail,rendered.structured);
   }catch(e){
@@ -882,7 +884,7 @@ body{margin:0;background:linear-gradient(180deg,#dcebe0 0,#f0f5ef 230px,#f2f6f0 
  }
  function initRace(root,structured=false){
   const back=root.querySelector('.race-nav button');
-  if(back)back.addEventListener('click',()=>{detail.hidden=true;detail.innerHTML='';listView.hidden=false;window.scrollTo({top:0,behavior:'auto'});});
+  if(back)back.addEventListener('click',()=>{if(history.state?.kidoRaceDetail){history.back();}else{detail.hidden=true;detail.innerHTML='';listView.hidden=false;window.scrollTo({top:0,behavior:'auto'});}});
   // 馬ごとの折りたたみ。初期状態は常に展開し、馬番・馬名だけを残して個別に最小化できる。
   root.querySelectorAll('.horse-card').forEach(card=>{
    const horseName=card.querySelector('.identity-main .horse-name,.horse-name');
