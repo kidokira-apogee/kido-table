@@ -12,7 +12,9 @@
       "status": "published",
       "horseCount": 16,
       "startTime": "15:40",
-      "fileParts": ["2026-12-06-batch-part01.b64"]
+      "fileParts": [
+        "2026-12-06-batch-part01.b64"
+      ]
     }
   ]
 }
