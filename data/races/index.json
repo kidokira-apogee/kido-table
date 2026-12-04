@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "races": [
     {
+      "id": "2026-12-06-chukyo-11",
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "raceNo": 11,
+      "title": "第27回チャンピオンズカップ",
+      "distance": "ダート1800m",
+      "classLabel": "３歳以上・オープン・Ｇ１(定量)(国際)(指定)　ダート1800m",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "15:40",
+      "fileParts": [
+        "2026-12-06-batch-part01.b64"
+      ]
+    },
+    {
       "id": "2026-12-05-chukyo-12",
       "date": "2026-12-05",
       "dateLabel": "2026年12月5日（土）",
