@@ -161,8 +161,9 @@
       const values = Array.isArray(item?.record) ? item.record : [];
       const hasRecord = values.length === 4 && values.every(value => value !== null && value !== undefined && value !== '');
       const value = hasRecord ? '(' + values.map(esc).join('-') + ')' : '';
-      const sourceLabel = label === '今回の枠番' && item?.sourceLabel
-        ? ' <small class="frame-source-label">' + esc(item.sourceLabel) + '</small>' : '';
+      const originalFrameLabel = item?.sourceLabel || (item && /^[１-８1-8]枠$/.test(String(item.label ?? '').trim()) ? item.label : '');
+      const sourceLabel = label === '今回の枠番' && originalFrameLabel
+        ? ' <small class="frame-source-label">' + esc(originalFrameLabel) + '</small>' : '';
       const good = hasRecord && isPlaceRateHit(item) ? ' good' : '';
       return '<div class="stat-row"><span>' + label + sourceLabel + '</span><strong class="record' + good + '">' + value + '</strong></div>';
     }).join('');
