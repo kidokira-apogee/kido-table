@@ -151,7 +151,11 @@
 
   function frameRecordsCard(items) {
     const labels = ['内枠','中枠','外枠','今回の枠番'];
-    const byLabel = new Map((Array.isArray(items) ? items : []).map(item => [item?.label, item]));
+    const normalizeFrameLabel = item => {
+      const label = String(item?.label ?? '').trim();
+      return /^[１-８1-8]枠$/.test(label) ? '今回の枠番' : label;
+    };
+    const byLabel = new Map((Array.isArray(items) ? items : []).map(item => [normalizeFrameLabel(item), item]));
     const rows = labels.map(label => {
       const item = byLabel.get(label);
       const values = Array.isArray(item?.record) ? item.record : [];
