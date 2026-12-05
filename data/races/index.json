@@ -2,6 +2,166 @@
   "schemaVersion": 1,
   "races": [
     {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-2",
+      "raceNo": 2,
+      "title": "",
+      "distance": "ダート1200m",
+      "classLabel": "３歳以上・１勝クラス(定量)[指定]　ダート1200m",
+      "horseCount": 12,
+      "startTime": "10:30"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-4",
+      "raceNo": 4,
+      "title": "",
+      "distance": "芝1200m(A)",
+      "classLabel": "２歳・未勝利(馬齢)[指定]　芝1200m (A)",
+      "horseCount": 18,
+      "startTime": "11:30"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-6",
+      "raceNo": 6,
+      "title": "",
+      "distance": "ダート1400m",
+      "classLabel": "３歳以上・１勝クラス(定量)(牝)[指定]　ダート1400m",
+      "horseCount": 13,
+      "startTime": "12:50"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-7",
+      "raceNo": 7,
+      "title": "",
+      "distance": "芝1600m(A)",
+      "classLabel": "３歳以上・１勝クラス(定量)[指定]　芝1600m (A)",
+      "horseCount": 16,
+      "startTime": "13:20"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-8",
+      "raceNo": 8,
+      "title": "",
+      "distance": "ダート1800m",
+      "classLabel": "３歳以上・１勝クラス(定量)[指定]　ダート1800m",
+      "horseCount": 11,
+      "startTime": "13:50"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-9",
+      "raceNo": 9,
+      "title": "栄特別",
+      "distance": "芝2200m(A)",
+      "classLabel": "３歳以上・１勝クラス(定量)(混)[指定]　芝2200m (A)",
+      "horseCount": 18,
+      "startTime": "14:20"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-10",
+      "raceNo": 10,
+      "title": "志摩特別",
+      "distance": "芝1600m(A)",
+      "classLabel": "３歳以上・２勝クラス(定量)(混)[指定]　芝1600m (A)",
+      "horseCount": 12,
+      "startTime": "15:00"
+    },
+    {
+      "date": "2026-12-06",
+      "dateLabel": "2026年12月6日（日）",
+      "venue": "中京",
+      "status": "published",
+      "fileParts": [
+        "2026-12-06-chukyo-8races-part01.b64",
+        "2026-12-06-chukyo-8races-part02.b64",
+        "2026-12-06-chukyo-8races-part03.b64",
+        "2026-12-06-chukyo-8races-part04.b64",
+        "2026-12-06-chukyo-8races-part05.b64"
+      ],
+      "id": "2026-12-06-chukyo-12",
+      "raceNo": 12,
+      "title": "鳴海特別",
+      "distance": "ダート1400m",
+      "classLabel": "３歳以上・２勝クラス(ハンデ)(混)[指定]　ダート1400m",
+      "horseCount": 16,
+      "startTime": "16:25"
+    },
+    {
       "id": "2026-12-06-chukyo-11",
       "date": "2026-12-06",
       "dateLabel": "2026年12月6日（日）",
