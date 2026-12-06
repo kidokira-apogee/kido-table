@@ -1,0 +1,451 @@
+{
+  "status": "LOCAL_CONVERSION_VALIDATED_NOT_PUBLISHED",
+  "source": {
+    "file": "20261206(1).xlsx",
+    "sha256": "243cb64c518f003fac4f18b440183488f81025012dd37aceedad22366df6ce65",
+    "sizeBytes": 283651
+  },
+  "scope": {
+    "includedRaces": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "excludedRaces": []
+  },
+  "counts": {
+    "raceCount": 9,
+    "horseCount": 132,
+    "dataBlocks": 132,
+    "commentBlocks": 132,
+    "recentRunSlots": 396
+  },
+  "races": [
+    {
+      "id": "2026-12-06-chukyo-2",
+      "raceNo": 2,
+      "sheet": "中京２",
+      "fieldSize": 12,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dataBlocks": 12,
+      "comments": 12,
+      "recentRunSlots": 36,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-4",
+      "raceNo": 4,
+      "sheet": "中京４",
+      "fieldSize": 18,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "dataBlocks": 18,
+      "comments": 18,
+      "recentRunSlots": 54,
+      "noInformationRuns": [
+        {
+          "horseNumber": 1,
+          "horseName": "コパノアクション",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 2,
+          "horseName": "ベルジャンブ",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 2,
+          "horseName": "ベルジャンブ",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 3,
+          "horseName": "メジェグレイス",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 4,
+          "horseName": "ポッドトリガー",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 5,
+          "horseName": "メガエラ",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 5,
+          "horseName": "メガエラ",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 6,
+          "horseName": "イルドボーテ",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 7,
+          "horseName": "ビッグダイヤ",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 7,
+          "horseName": "ビッグダイヤ",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 8,
+          "horseName": "スターオブザイヤー",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 9,
+          "horseName": "レディシャンス",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 9,
+          "horseName": "レディシャンス",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 10,
+          "horseName": "オノイチコマチ",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 10,
+          "horseName": "オノイチコマチ",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 12,
+          "horseName": "プラナベルデ",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 15,
+          "horseName": "ルマンサルト",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 15,
+          "horseName": "ルマンサルト",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 16,
+          "horseName": "ゴッドスカーレット",
+          "label": "2走前"
+        },
+        {
+          "horseNumber": 16,
+          "horseName": "ゴッドスカーレット",
+          "label": "3走前"
+        },
+        {
+          "horseNumber": 18,
+          "horseName": "コルベータ",
+          "label": "3走前"
+        }
+      ],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-6",
+      "raceNo": 6,
+      "sheet": "中京６",
+      "fieldSize": 13,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "dataBlocks": 13,
+      "comments": 13,
+      "recentRunSlots": 39,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-7",
+      "raceNo": 7,
+      "sheet": "中京７",
+      "fieldSize": 16,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dataBlocks": 16,
+      "comments": 16,
+      "recentRunSlots": 48,
+      "noInformationRuns": [
+        {
+          "horseNumber": 2,
+          "horseName": "サンプレクス",
+          "label": "3走前"
+        }
+      ],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-8",
+      "raceNo": 8,
+      "sheet": "中京８",
+      "fieldSize": 11,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "dataBlocks": 11,
+      "comments": 11,
+      "recentRunSlots": 33,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-9",
+      "raceNo": 9,
+      "sheet": "中京９",
+      "fieldSize": 18,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "dataBlocks": 18,
+      "comments": 18,
+      "recentRunSlots": 54,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-10",
+      "raceNo": 10,
+      "sheet": "中京10",
+      "fieldSize": 12,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "dataBlocks": 12,
+      "comments": 12,
+      "recentRunSlots": 36,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    },
+    {
+      "id": "2026-12-06-chukyo-11",
+      "raceNo": 11,
+      "sheet": "中京11",
+      "fieldSize": 16,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dataBlocks": 16,
+      "comments": 16,
+      "recentRunSlots": 48,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 14
+    },
+    {
+      "id": "2026-12-06-chukyo-12",
+      "raceNo": 12,
+      "sheet": "中京12",
+      "fieldSize": 16,
+      "horseNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "dataBlocks": 16,
+      "comments": 16,
+      "recentRunSlots": 48,
+      "noInformationRuns": [],
+      "frameNumbersMatch": true,
+      "dataNamesMatch": true,
+      "commentNamesMatch": true,
+      "oneWeekBeforeComments": 0
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "commentAudit": {
+    "total": 132,
+    "reporterSignaturesRemoved": 131,
+    "commentsWithoutReporterSignature": 1,
+    "remainingReporterSignatures": 0,
+    "contentChangesBeyondSignatureRemoval": 0,
+    "oneWeekBeforeComments": 14
+  },
+  "unknownSourceFields": [
+    "当日の馬場状態（Excelに記載なし）"
+  ],
+  "artifacts": {
+    "archive": "2026-12-06-chukyo-9races-batch.json.gz",
+    "archiveBytes": 184616,
+    "jsonBytes": 3438563,
+    "base64Chars": 246156,
+    "partCount": 5,
+    "parts": [
+      "2026-12-06-chukyo-9races-part01.b64",
+      "2026-12-06-chukyo-9races-part02.b64",
+      "2026-12-06-chukyo-9races-part03.b64",
+      "2026-12-06-chukyo-9races-part04.b64",
+      "2026-12-06-chukyo-9races-part05.b64"
+    ]
+  },
+  "publication": {
+    "githubCommit": "NOT_DONE",
+    "pagesDeployment": "NOT_CHECKED",
+    "livePage": "NOT_CHECKED"
+  }
+}
