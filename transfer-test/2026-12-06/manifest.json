@@ -1,0 +1,297 @@
+{
+  "purpose": "GitHub multi-part transfer reproduction test",
+  "branch": "transfer-validation-20261206",
+  "mainUntouched": true,
+  "sourceValidation": {
+    "status": "LOCAL_CONVERSION_VALIDATED_NOT_PUBLISHED",
+    "workbook": {
+      "file": "20261206(1).xlsx",
+      "sha256": "243cb64c518f003fac4f18b440183488f81025012dd37aceedad22366df6ce65",
+      "sizeBytes": 283651
+    },
+    "counts": {
+      "raceCount": 9,
+      "horseCount": 132,
+      "dataBlocks": 132,
+      "commentBlocks": 132,
+      "recentRunSlots": 396
+    },
+    "commentAudit": {
+      "total": 132,
+      "reporterSignaturesRemoved": 131,
+      "commentsWithoutReporterSignature": 1,
+      "remainingReporterSignatures": 0,
+      "contentChangesBeyondSignatureRemoval": 0,
+      "oneWeekBeforeComments": 14
+    },
+    "missingRecentRuns": [
+      {
+        "raceNo": 4,
+        "items": [
+          {
+            "horseNumber": 1,
+            "horseName": "コパノアクション",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 2,
+            "horseName": "ベルジャンブ",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 2,
+            "horseName": "ベルジャンブ",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 3,
+            "horseName": "メジェグレイス",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 4,
+            "horseName": "ポッドトリガー",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 5,
+            "horseName": "メガエラ",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 5,
+            "horseName": "メガエラ",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 6,
+            "horseName": "イルドボーテ",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 7,
+            "horseName": "ビッグダイヤ",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 7,
+            "horseName": "ビッグダイヤ",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 8,
+            "horseName": "スターオブザイヤー",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 9,
+            "horseName": "レディシャンス",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 9,
+            "horseName": "レディシャンス",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 10,
+            "horseName": "オノイチコマチ",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 10,
+            "horseName": "オノイチコマチ",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 12,
+            "horseName": "プラナベルデ",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 15,
+            "horseName": "ルマンサルト",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 15,
+            "horseName": "ルマンサルト",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 16,
+            "horseName": "ゴッドスカーレット",
+            "label": "2走前"
+          },
+          {
+            "horseNumber": 16,
+            "horseName": "ゴッドスカーレット",
+            "label": "3走前"
+          },
+          {
+            "horseNumber": 18,
+            "horseName": "コルベータ",
+            "label": "3走前"
+          }
+        ]
+      },
+      {
+        "raceNo": 7,
+        "items": [
+          {
+            "horseNumber": 2,
+            "horseName": "サンプレクス",
+            "label": "3走前"
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  "races": [
+    {
+      "id": "2026-12-06-chukyo-2",
+      "raceNo": 2,
+      "horseCount": 12
+    },
+    {
+      "id": "2026-12-06-chukyo-4",
+      "raceNo": 4,
+      "horseCount": 18
+    },
+    {
+      "id": "2026-12-06-chukyo-6",
+      "raceNo": 6,
+      "horseCount": 13
+    },
+    {
+      "id": "2026-12-06-chukyo-7",
+      "raceNo": 7,
+      "horseCount": 16
+    },
+    {
+      "id": "2026-12-06-chukyo-8",
+      "raceNo": 8,
+      "horseCount": 11
+    },
+    {
+      "id": "2026-12-06-chukyo-9",
+      "raceNo": 9,
+      "horseCount": 18
+    },
+    {
+      "id": "2026-12-06-chukyo-10",
+      "raceNo": 10,
+      "horseCount": 12
+    },
+    {
+      "id": "2026-12-06-chukyo-11",
+      "raceNo": 11,
+      "horseCount": 16
+    },
+    {
+      "id": "2026-12-06-chukyo-12",
+      "raceNo": 12,
+      "horseCount": 16
+    }
+  ],
+  "archives": [
+    {
+      "name": "8-race archive",
+      "raceNos": [
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ],
+      "files": [
+        {
+          "name": "2026-12-06-chukyo-8races-part01.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-chukyo-8races-part01.b64",
+          "sourceBlobSha": "20be662f7a3a7e5c621d31a34b04cde945a17980",
+          "chars": 50000
+        },
+        {
+          "name": "2026-12-06-chukyo-8races-part02.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-chukyo-8races-part02.b64",
+          "sourceBlobSha": "54589f8ff97bcaf23e7fe84a06e0c71020fa6186",
+          "chars": 50000
+        },
+        {
+          "name": "2026-12-06-chukyo-8races-part03.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-chukyo-8races-part03.b64",
+          "sourceBlobSha": "ebd3507316892952c3692ac4217554e8743293cc",
+          "chars": 50000
+        },
+        {
+          "name": "2026-12-06-chukyo-8races-part04.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-chukyo-8races-part04.b64",
+          "sourceBlobSha": "d295ad356b361e65001ac2f0b8317f6c95d254b4",
+          "chars": 50000
+        },
+        {
+          "name": "2026-12-06-chukyo-8races-part05.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-chukyo-8races-part05.b64",
+          "sourceBlobSha": "ff0feb50315792b97ac009344ce69cb5302b46e6",
+          "chars": 11320
+        }
+      ]
+    },
+    {
+      "name": "11R archive",
+      "raceNos": [
+        11
+      ],
+      "files": [
+        {
+          "name": "2026-12-06-batch-part01.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part01.b64",
+          "sourceBlobSha": "cc62b5084a380cfd8ffdeebaddacecdc073124db",
+          "chars": 6000
+        },
+        {
+          "name": "2026-12-06-batch-part02.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part02.b64",
+          "sourceBlobSha": "a98078c1bda6ddfe0d960938ddd111b3eab16a4c",
+          "chars": 6000
+        },
+        {
+          "name": "2026-12-06-batch-part03.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part03.b64",
+          "sourceBlobSha": "c3b691dc28b97cfb213bd2963b6d35b29e25a8e1",
+          "chars": 6000
+        },
+        {
+          "name": "2026-12-06-batch-part04.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part04.b64",
+          "sourceBlobSha": "81f7e316b83990f5b6bcad35c44410840de967af",
+          "chars": 6000
+        },
+        {
+          "name": "2026-12-06-batch-part05.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part05.b64",
+          "sourceBlobSha": "f5ef53e1f50e04f4c90c0adcf9c562f0a165e54c",
+          "chars": 6000
+        },
+        {
+          "name": "2026-12-06-batch-part06.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part06.b64",
+          "sourceBlobSha": "691b04f744f3c9cbad272f9a04c2f0f8b179e365",
+          "chars": 6000
+        },
+        {
+          "name": "2026-12-06-batch-part07.b64",
+          "path": "transfer-test/2026-12-06/2026-12-06-batch-part07.b64",
+          "sourceBlobSha": "68a3f1c6651f6a958fb3d8786e3ef1e79b1b8cec",
+          "chars": 212
+        }
+      ]
+    }
+  ],
+  "note": "This branch reproduces the two archive groups currently referenced by main's nine Chukyo 2026-12-06 race records. It is not a newly recompressed single nine-race gzip archive."
+}
