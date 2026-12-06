@@ -1,0 +1,50 @@
+{
+  "transferTest": "2026-12-06-chukyo-9races",
+  "purpose": "GitHub multi-file transfer reproducibility test; not a publication",
+  "sourceReport": "2026-12-06-chukyo-9races-validation-report.json",
+  "sourceExcel": {
+    "file": "20261206(1).xlsx",
+    "sha256": "243cb64c518f003fac4f18b440183488f81025012dd37aceedad22366df6ce65",
+    "sizeBytes": 283651
+  },
+  "scope": {
+    "includedRaces": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "excludedRaces": []
+  },
+  "counts": {
+    "raceCount": 9,
+    "horseCount": 132,
+    "dataBlocks": 132,
+    "commentBlocks": 132,
+    "recentRunSlots": 396
+  },
+  "artifacts": {
+    "archive": "2026-12-06-chukyo-9races-batch.json.gz",
+    "archiveBytes": 184616,
+    "jsonBytes": 3438563,
+    "base64Chars": 246156,
+    "partCount": 5,
+    "parts": [
+      "2026-12-06-chukyo-9races-part01.b64",
+      "2026-12-06-chukyo-9races-part02.b64",
+      "2026-12-06-chukyo-9races-part03.b64",
+      "2026-12-06-chukyo-9races-part04.b64",
+      "2026-12-06-chukyo-9races-part05.b64"
+    ]
+  },
+  "validation": {
+    "status": "LOCAL_CONVERSION_VALIDATED_NOT_PUBLISHED",
+    "errors": 0,
+    "warnings": 0
+  }
+}
