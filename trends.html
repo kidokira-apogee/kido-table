@@ -36,6 +36,37 @@ body{background:linear-gradient(180deg,#cfb8e5 0,#dfcfea 240px,#eee7f4 100%)}
 .panelhead h3{color:#38245f}
 .panelhead span{color:#655477}
 </style>
+<style id="kido-neon-production">
+/* Neon purple production theme. Statistical heatmap colors are intentionally preserved. */
+:root{--night:#09071b;--night-card:#17102e;--night-card2:#21163e;--night-line:#68449a;--neon-violet:#b77bff;--neon-pink:#f05cff;--neon-cyan:#58d9ff}
+body{background:radial-gradient(ellipse at 50% -12%,#32105d 0,#140d2d 36%,#09071b 78%,#070615 100%);color:#f4efff}
+.hero{background:linear-gradient(115deg,#180b36 0%,#32105d 58%,#4c1976 100%);border:1px solid #9861d5;box-shadow:0 0 0 1px #5c2c8c66,0 8px 24px #05020f99}
+.kicker{color:#e0caff}
+.hero p{color:#e8dafa}
+.pill{border-color:#c99aff88;background:#ffffff14;color:#f7efff}
+.controls{background:linear-gradient(145deg,#1c1437,#130d29);border:1px solid #704a9f;box-shadow:0 5px 20px #05020f70}
+.controls label{color:#d5b9f6}
+.venue,.course{background:linear-gradient(180deg,#30204f,#211638);border-color:#76519d;color:#eee4ff}
+.venue.active,.course.active{background:linear-gradient(120deg,#8b32c7,#5426a0);border-color:#e4a2ff;color:#fff;box-shadow:0 0 0 1px #d18aff,0 0 12px #a43dff88}
+.summary h2{color:#fff;text-shadow:0 0 10px #b86cff35}
+.summary small{color:#d5b9f6}
+.panel{background:linear-gradient(150deg,#1a1232,#100b23);border:1px solid #704a9f;box-shadow:0 6px 22px #05020f80}
+.panelhead{background:linear-gradient(100deg,#54227f,#32175a);border-bottom:1px solid #9360c4}
+.panelhead h3{color:#fff;text-shadow:0 0 8px #d36cff55}
+.panelhead span{color:#e0caff}
+table{color:#f4efff}
+th{background:#251a40;color:#e0d1f3;border-bottom-color:#493365}
+td{border-bottom-color:#493365}
+.rowlabel{color:#fff}
+.record,.details{color:#e0d5ef}
+.better-finish,.threshold-hit{color:#ff779b!important}
+.metric{box-shadow:inset 0 0 0 1px #ffffff24}
+/* Keep data cells' red/yellow/green heatmap fills for fast comparison. */
+.legend{border-top-color:#493365;color:#d5c6e8}
+.note{background:#211a32;border-color:#80633b;color:#f0dca9}
+.notice{background:#2b203a;border-color:#8b6bba;color:#f1d9ff}
+.swatch{box-shadow:0 0 5px currentColor}
+</style>
 </head><body><main class="page"><header class="hero"><div class="kicker">KIDO TABLE / COURSE TRENDS</div><h1>開催傾向データ</h1><p>競馬場別・コース別に、過去の成績傾向を一覧</p><div class="meta"><span class="pill">過去3年</span><span class="pill">1勝クラス以上</span><span class="pill">良馬場</span></div></header><section class="controls">
 <label>競馬場を選択</label><div class="venues" id="venueSelect"></div>
 <label style="margin-top:10px">コースを選択</label><div class="coursebar" id="courseSelect"></div>
