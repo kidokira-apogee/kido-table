@@ -90,6 +90,27 @@ th{color:#49385c!important}
 .rowlabel{color:#30213f!important}
 .record,.details{color:#4a4052!important}
 </style>
+
+<style id="kido-trends-mobile-readability">
+/* Improve contrast and legibility on dark purple trends panels. Preserve heatmap cell colors. */
+.panel, .panel table, .panel tbody, .panel tr { color:#f7f1ff!important; }
+.panel th { color:#f2eaff!important; background:#382653!important; border-bottom-color:#76549a!important; }
+.panel td { color:#f4edff!important; border-bottom-color:#604477!important; }
+.panel td.rowlabel { color:#ffffff!important; font-weight:900!important; }
+.panel td.record, .panel td.details { color:#e9def7!important; font-weight:750!important; }
+.panel td.better-finish, .panel td.threshold-hit { color:#ff9bb6!important; font-weight:950!important; }
+/* Inline heatmap colors are intentionally retained for percentage cells. */
+.panel td.metric { font-weight:950!important; }
+@media(max-width:760px){
+  .panel table { font-size:8px!important; }
+  .panel tbody tr { min-height:32px!important; }
+  .panel th { font-size:7px!important; line-height:1.15!important; padding:4px 1px!important; }
+  .panel td { padding:4px 1px!important; }
+  .panel td.rowlabel { font-size:8px!important; letter-spacing:-.15px!important; }
+  .panel td.record,.panel td.details { font-size:7.5px!important; letter-spacing:-.1px!important; }
+  .panel td.metric { font-size:8px!important; }
+}
+</style>
 </head><body><main class="page"><header class="hero"><div class="kicker">KIDO TABLE / COURSE TRENDS</div><h1>開催傾向データ</h1><p>競馬場別・コース別に、過去の成績傾向を一覧</p><div class="meta"><span class="pill">過去3年</span><span class="pill">1勝クラス以上</span><span class="pill">良馬場</span></div></header><section class="controls">
 <label>競馬場を選択</label><div class="venues" id="venueSelect"></div>
 <label style="margin-top:10px">コースを選択</label><div class="coursebar" id="courseSelect"></div>
