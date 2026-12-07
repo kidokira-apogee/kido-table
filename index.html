@@ -786,11 +786,20 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
  letter-spacing:.06em
 }
 </style>
+
+<style id="kido-lab-title-banner">
+.list-brand{padding:0!important;overflow:hidden!important;border-radius:14px!important;background:#100b25!important}
+.site-title-banner{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+.race-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 8px}
+.race-nav .site-title-banner-wrap{flex:0 0 100%;width:100%;overflow:hidden;border:1px solid #8056ad;border-radius:12px;background:#100b25;line-height:0}
+.race-nav .site-title-banner{width:100%;height:auto;display:block}
+@media(max-width:620px){.list-brand{border-radius:11px!important}.race-nav .site-title-banner-wrap{border-radius:9px}}
+</style>
 </head>
 <body>
 <main class="page">
 <section class="race-list-view" id="race-list-view">
-<header class="list-brand"><strong>kido Lab</strong></header>
+<header class="list-brand"><img class="site-title-banner" src="images/site/%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB.png" alt="kido Lab — Since June 19, 2021"></header>
 <div class="trends-entry-wrap"><a class="trends-entry" href="trends.html">競馬場傾向</a></div>
 <section class="archive-controls" aria-label="バックナンバー選択">
   <div class="archive-control-row"><label for="archive-month">MONTH</label><select id="archive-month" aria-label="開催月"></select></div>
@@ -800,7 +809,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
 <section class="list-section"><div class="list-section-head" id="race-list-heading">登録レース</div><div id="race-list-items"></div></section>
 </section>
 <section hidden id="race-detail-container"></section></main>
-<script src="structured-renderer.js?v=20261207-kidolab"></script>
+<script src="structured-renderer.js?v=20261207-titlebanner"></script>
 <script src="structured-renderer-integration-adapter.js"></script>
 <script>
 (async function(){
