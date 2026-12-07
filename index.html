@@ -1312,3 +1312,38 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
 
 
 
+
+
+<style id="kido-surface-dark-text-fix">
+/* Keep all surface-themed card labels dark for clear contrast; avoid white text on light neon fills. */
+#race-detail-container [data-kido-structured-renderer].surface-turf .run-head,
+#race-detail-container [data-kido-structured-renderer].surface-turf .data-head,
+#race-detail-container [data-kido-structured-renderer].surface-turf .comments-head{
+ background:linear-gradient(100deg,#baf4ce,#d9ffe5)!important;
+ color:#124c2d!important;border-color:#59c985!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-turf .run-head *,
+#race-detail-container [data-kido-structured-renderer].surface-turf .data-head *,
+#race-detail-container [data-kido-structured-renderer].surface-turf .comments-head *{
+ color:#124c2d!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-turf .data-tab[aria-selected="true"]{
+ background:linear-gradient(110deg,#a9efc2,#d0ffdf)!important;
+ color:#124c2d!important;border-color:#42b978!important;box-shadow:0 0 8px #35d87855!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-dirt .run-head,
+#race-detail-container [data-kido-structured-renderer].surface-dirt .data-head,
+#race-detail-container [data-kido-structured-renderer].surface-dirt .comments-head{
+ background:linear-gradient(100deg,#f7d1a9,#ffe4c8)!important;
+ color:#633512!important;border-color:#d88b4b!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-dirt .run-head *,
+#race-detail-container [data-kido-structured-renderer].surface-dirt .data-head *,
+#race-detail-container [data-kido-structured-renderer].surface-dirt .comments-head *{
+ color:#633512!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-dirt .data-tab[aria-selected="true"]{
+ background:linear-gradient(110deg,#f4c18f,#ffdfb9)!important;
+ color:#633512!important;border-color:#d88b4b!important;box-shadow:0 0 8px #ff9a4555!important
+}
+</style>
