@@ -470,6 +470,39 @@ body{margin:0;background:linear-gradient(180deg,#e9e2f1 0,#f4f0f8 230px,#f7f5fa 
 </style>
 
 
+
+<style id="neon-lab-button-palette">
+/* Button palette coordinated with the Kido Lab neon artwork; layout and header remain unchanged. */
+.primary-tabs{background:#eee8f8;border-bottom-color:#d7c9ed}
+.primary-tab,.data-tab,.archive-choice,.race-nav button{
+  border-color:#c9b8e4;background:#f8f5fc;color:#38265b;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.primary-tab:hover,.data-tab:hover,.archive-choice:hover,.race-nav button:hover{
+  background:#eee5fb;border-color:#9d7be0;color:#24133f;
+}
+.primary-tab[aria-selected="true"],.data-tab[aria-selected="true"],.archive-choice[aria-pressed="true"]{
+  background:linear-gradient(135deg,#34205e,#56318e);color:#fff;border-color:#9b75ef;
+  box-shadow:inset 0 0 0 1px #b9a0f4,0 2px 8px #34205e24;
+}
+#archive-date-tabs .archive-choice[aria-pressed="true"]{box-shadow:0 0 0 2px #8b6bd1}
+.race-nav button{background:#f4effb;color:#49316f}
+.horse-collapse-toggle,.section-toggle,.race-image-track-toggle{
+  border-color:#bda8df!important;background:#f3edfa!important;color:#38245f!important;
+}
+.horse-collapse-toggle:hover,.section-toggle:hover,.race-image-track-toggle:hover{
+  background:#e9def8!important;border-color:#9875d4!important;
+}
+.trends-entry{
+  border-color:#7650b8;background:linear-gradient(135deg,#34205e,#56318e);
+  box-shadow:0 0 0 1px #a88ae2,0 2px 8px #34205e20;
+}
+.trends-entry:hover{background:linear-gradient(135deg,#493078,#6844a5)}
+button:focus-visible,.data-tab:focus-visible,.primary-tab:focus-visible,.archive-choice:focus-visible{
+  outline:2px solid #22c9f2;outline-offset:2px;
+}
+</style>
+
 </head>
 <body>
 <main class="page">
