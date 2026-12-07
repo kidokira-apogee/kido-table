@@ -662,6 +662,45 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
 .primary-tab[aria-selected="true"]{background:linear-gradient(120deg,#9850c7,#7041b0)!important;border-color:#e0b4ff!important;box-shadow:0 0 9px #a95cff55!important}
 .trends-entry{background:linear-gradient(120deg,#9850c7,#7041b0)!important;border-color:#d6a0ff!important;box-shadow:0 0 0 1px #c18bff55,0 0 10px #a95cff44!important}
 </style>
+<style id="kido-purple-final-audit">
+/* Audit pass: remove leftover forest-green UI accents; retain semantic/data colors. */
+.runs-heading strong,.panel-card h4,.stats span,.four-counts small,.run-date,.run-course,
+.comment-current::before,.comment-previous::before,.stable-comment-body::before,
+.stable-comment-previous::before,.stable-comment-head,.previous-result{
+ color:#55436a!important
+}
+.data-head,.connections-heading{
+ background:linear-gradient(100deg,#e9ddf7,#f4effb)!important;
+ color:#38245f!important;border-color:#d4c2e8!important
+}
+.data-head strong,.connections-heading{color:#38245f!important}
+.comments-head{
+ background:linear-gradient(100deg,#71449a,#543273)!important;
+ color:#fff!important;border-color:#a77bd0!important
+}
+.comment-current b,.comment-previous b,.comment-week b{color:#493071!important}
+.comment-current,.comment-previous,.stable-comment-body,.stable-comment-previous,
+.previous-result,.stable-comment-head{color:#20202a!important}
+.comment-current::before,.comment-previous::before,.stable-comment-body::before,
+.stable-comment-previous::before{color:#68458a!important}
+.run-passage{background:#f5f0fa!important;border-top-color:#e3d8ee!important}
+.run-passage label,.run-date{color:#655477!important}
+.four-counts div{background:#f4eff9!important}
+.four-counts small{color:#655477!important}
+.four-counts b{color:#38245f!important}
+.panel-card h4{color:#493071!important;border-bottom-color:#e6dced!important}
+.stats span{color:#554b60!important}
+.runs-heading strong{color:#493071!important}
+.data-chip small{color:#5e5968!important}
+/* Purple surfaces use near-white text; white information cards keep dark text. */
+.racehead,.list-brand,.list-section-head,.comments-head,.panelhead{
+ color:#fff!important
+}
+.racehead .date-line,.racehead .race-no,.racehead .race-subtitle,
+.list-brand span,.list-section-head span,.panelhead span{
+ color:#fff!important
+}
+</style>
 </head>
 <body>
 <main class="page">
