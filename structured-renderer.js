@@ -289,7 +289,7 @@
     const subtitle = [race.classLabel, race.weightType].filter(Boolean).join('　');
     const isDirt = race.surface === 'ダート' || race.surface === 'D';
     const surfaceClass = isDirt ? 'surface-dirt' : 'surface-turf';
-    const header = '<nav class="race-nav"><button id="back-to-race-list-' + esc(race.id) + '" type="button">← レース一覧</button><span>木戸表 電子版</span></nav>' +
+    const header = '<nav class="race-nav"><button id="back-to-race-list-' + esc(race.id) + '" type="button">← レース一覧</button><span>kido Lab</span></nav>' +
       '<header class="racehead ' + surfaceClass + '"><div class="head-inner"><div class="date-line">' + dateItems.map(v => '<span>' + display(v) + '</span>').join('') + '</div>' +
       '<div class="title-line"><span class="race-no">' + esc(String(race.venue).toUpperCase()) + ' ' + esc(race.raceNumber) + 'R</span><span class="race-title">' + display(race.name) + '</span></div>' +
       '<div class="race-subtitle">' + display(subtitle) + '</div><div class="race-pills"><span class="pill">' + display(race.venue) + '</span><span class="pill">' + display(surfaceText) + '</span></div></div></header>';
