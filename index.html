@@ -1347,3 +1347,27 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
  color:#633512!important;border-color:#d88b4b!important;box-shadow:0 0 8px #ff9a4555!important
 }
 </style>
+
+
+<style id="kido-surface-record-tab-text">
+/* The circled record tabs (全成績・芝成績・中京・左回・出遅れ率) must use dark text. */
+#race-detail-container [data-kido-structured-renderer].surface-turf .data-section .data-tab,
+#race-detail-container [data-kido-structured-renderer].surface-dirt .data-section .data-tab{
+ color:#30213f!important;
+ background:#fff!important;
+ border-color:#cbb9df!important;
+ font-weight:900!important;
+ text-shadow:none!important;
+ opacity:1!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-turf .data-section .data-tab[aria-selected="true"]{
+ color:#124c2d!important;
+ background:linear-gradient(110deg,#a9efc2,#d0ffdf)!important;
+ border-color:#42b978!important
+}
+#race-detail-container [data-kido-structured-renderer].surface-dirt .data-section .data-tab[aria-selected="true"]{
+ color:#633512!important;
+ background:linear-gradient(110deg,#f4c18f,#ffdfb9)!important;
+ border-color:#d88b4b!important
+}
+</style>
