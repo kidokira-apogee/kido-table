@@ -111,6 +111,24 @@ th{color:#49385c!important}
   .panel td.metric { font-size:8px!important; }
 }
 </style>
+
+<style id="kido-trends-white-text-final">
+/* Force white text on dark table surfaces; keep heatmap percentages dark for readability. */
+html body .panel table thead th,
+html body .panel table tbody td:not(.metric),
+html body .panel table tbody td:not(.metric) *,
+html body .panel table .rowlabel,
+html body .panel table .record,
+html body .panel table .details {
+  color:#ffffff!important; opacity:1!important; text-shadow:0 1px 2px #10071f!important;
+}
+html body .panel table thead th { background:#382653!important; }
+html body .panel table tbody td.metric { text-shadow:none!important; }
+@media(max-width:760px){
+ html body .panel table thead th,
+ html body .panel table tbody td:not(.metric) { font-weight:850!important; }
+}
+</style>
 </head><body><main class="page"><header class="hero"><div class="kicker">KIDO TABLE / COURSE TRENDS</div><h1>開催傾向データ</h1><p>競馬場別・コース別に、過去の成績傾向を一覧</p><div class="meta"><span class="pill">過去3年</span><span class="pill">1勝クラス以上</span><span class="pill">良馬場</span></div></header><section class="controls">
 <label>競馬場を選択</label><div class="venues" id="venueSelect"></div>
 <label style="margin-top:10px">コースを選択</label><div class="coursebar" id="courseSelect"></div>
