@@ -1098,11 +1098,6 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
    await applyFrameRecords(data);
    const rendered=window.KidoRaceRendererAdapter.prepareRace(data);
    detail.innerHTML=rendered.html;
-   const raceSurface=String(data?.race?.surface||data?.race?.trackType||data?.race?.courseType||'');
-   const raceDistance=String(data?.race?.distance||'');
-   detail.classList.remove('surface-turf','surface-dirt');
-   if(/芝/.test(raceSurface)||(!raceSurface&&/芝/.test(raceDistance)))detail.classList.add('surface-turf');
-   else if(/ダート|ﾀﾞｰﾄ|dirt/i.test(raceSurface)||(!raceSurface&&/ダート|ﾀﾞｰﾄ/.test(raceDistance)))detail.classList.add('surface-dirt');
    await insertRaceImage(r);
    ensureFrameRecordSlots(detail);
 
@@ -1237,22 +1232,4 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
 </style>
 
 
-<style id="kido-surface-header-colors">
-/* Keep the purple header, but distinguish turf and dirt with their own frame and course label colors. */
-#race-detail-container.surface-turf .racehead{
- border:2px solid #42a66b!important;
- box-shadow:0 0 0 1px #42a66b66,0 6px 18px #123b292e!important
-}
-#race-detail-container.surface-turf .race-subtitle,
-#race-detail-container.surface-turf .race-pills .pill{
- color:#c9f5d8!important;border-color:#75c993!important
-}
-#race-detail-container.surface-dirt .racehead{
- border:2px solid #b9824d!important;
- box-shadow:0 0 0 1px #b9824d66,0 6px 18px #4a2c172e!important
-}
-#race-detail-container.surface-dirt .race-subtitle,
-#race-detail-container.surface-dirt .race-pills .pill{
- color:#f2d0ad!important;border-color:#c99a6b!important
-}
-</style>
+
