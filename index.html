@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="telephone=no" name="format-detection"/>
 <meta content="#123b2b" name="theme-color"/>
-<title>木戸表 電子版</title>
+<title>kido Lab</title>
 <style>
 :root{
  --forest:#123b2b;--forest2:#1b5940;--leaf:#32845b;--mint:#dff1e4;--paper:#f2f6f0;--card:#fff;--ink:#17251e;--muted:#66766d;--line:#d7e2d9;
@@ -467,6 +467,21 @@ body{margin:0;background:linear-gradient(180deg,#dcebe0 0,#f0f5ef 230px,#f2f6f0 
 .conditions-layout .frame-records-card .stat-row{padding:1px 0}
 /* The existing .stats two-column flow keeps right/left records on one line. */
 @media(max-width:360px){.conditions-layout{gap:4px}.conditions-column{gap:4px}.conditions-layout .panel-card{padding:4px 5px}.conditions-layout .panel-card h4{font-size:7.5px}.conditions-layout .stats span{font-size:7px}.conditions-layout .stats strong{font-size:7px}}
+
+/* kido Lab visual refresh: header artwork + page canvas only */
+html,body{background:#090d24!important;color:#e9edff}
+body{background:radial-gradient(ellipse at 50% -10%,#28205e 0%,#111633 42%,#080d21 100%)!important}
+.page{background:transparent}
+.list-brand{padding:0!important;overflow:hidden;border:1px solid #6e45ef;background:#070c27!important;border-radius:12px!important;box-shadow:0 0 0 2px #211b55,0 0 22px #6c38ff55!important;line-height:0}
+.list-brand img{display:block;width:100%;height:clamp(112px,31vw,178px);object-fit:cover;object-position:center 48%}
+.racehead{background:linear-gradient(115deg,#11173d 0%,#28205f 52%,#151b49 100%)!important;color:#f4f2ff!important;box-shadow:0 0 0 1px #5842b5,0 5px 22px #0008!important}
+.racehead:after{border-color:#8c6bff55;box-shadow:0 0 0 20px #8c6bff12,0 0 0 42px #35eaff0a}
+.date-line{color:#b9dfff}
+.race-no{color:#7ff2ff}
+.race-subtitle{color:#e2ddff}
+.race-nav span{font-size:0!important;color:#7ff2ff!important;text-shadow:0 0 9px #35eaff88}
+.race-nav span:after{content:"kido Lab";font-size:12px;letter-spacing:.06em;font-weight:900}
+
 </style>
 
 
@@ -474,7 +489,7 @@ body{margin:0;background:linear-gradient(180deg,#dcebe0 0,#f0f5ef 230px,#f2f6f0 
 <body>
 <main class="page">
 <section class="race-list-view" id="race-list-view">
-<header class="list-brand"><strong>木戸表電子版</strong></header>
+<header class="list-brand" aria-label="kido Lab"><img src="assets/kido-lab-banner.svg" alt="kido Lab"></header>
 <div class="trends-entry-wrap"><a class="trends-entry" href="trends.html">競馬場傾向</a></div>
 <section class="archive-controls" aria-label="バックナンバー選択">
   <div class="archive-control-row"><label for="archive-month">MONTH</label><select id="archive-month" aria-label="開催月"></select></div>
