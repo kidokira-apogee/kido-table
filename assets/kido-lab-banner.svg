@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#080b2d"/><stop offset="1" stop-color="#11154a"/></linearGradient>
+ <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#4a35b9"/><stop offset="1" stop-color="#171b62"/></linearGradient>
+ <linearGradient id="cyan"><stop stop-color="#16dfff"/><stop offset=".5" stop-color="#9affff"/><stop offset="1" stop-color="#17aaff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g shape-rendering="crispEdges">
+<rect width="1600" height="520" fill="url(#wall)"/>
+<path d="M0 0H1600V38H0Z" fill="#11114a"/><path d="M0 34H1600V44H0Z" fill="#3424a0"/>
+<path d="M0 70H1600V78H0Z" fill="#221c7a"/><path d="M0 82H1600V89H0Z" fill="#090d31"/>
+<!-- ceiling neon tubes -->
+<rect x="60" y="48" width="210" height="12" fill="#fa39d4" filter="url(#glow)"/><rect x="1330" y="48" width="190" height="12" fill="#29eaff" filter="url(#glow)"/>
+<rect x="680" y="24" width="230" height="9" fill="#ed36e8"/><rect x="1000" y="24" width="115" height="9" fill="#22eaff"/>
+<!-- shelves -->
+<rect x="24" y="150" width="270" height="12" fill="#5240c9"/><rect x="24" y="162" width="270" height="8" fill="#17185c"/>
+<rect x="1300" y="140" width="270" height="12" fill="#5740cb"/><rect x="1300" y="152" width="270" height="8" fill="#17185c"/>
+<rect x="40" y="170" width="12" height="135" fill="#30268f"/><rect x="270" y="170" width="12" height="135" fill="#30268f"/>
+<rect x="1320" y="160" width="12" height="160" fill="#30268f"/><rect x="1550" y="160" width="12" height="160" fill="#30268f"/>
+<!-- left shelf books and plant -->
+<rect x="72" y="105" width="20" height="44" fill="#a62de0"/><rect x="96" y="92" width="22" height="57" fill="#21cde8"/><rect x="122" y="112" width="19" height="37" fill="#ff4fc8"/>
+<rect x="147" y="99" width="23" height="50" fill="#564bdb"/><rect x="176" y="115" width="18" height="34" fill="#f3b34c"/>
+<rect x="210" y="89" width="10" height="70" fill="#1a9c72"/><rect x="194" y="74" width="42" height="14" fill="#33d98d"/><rect x="180" y="60" width="54" height="12" fill="#29d78c"/>
+<rect x="1500" y="92" width="22" height="48" fill="#e83bd1"/><rect x="1472" y="102" width="20" height="38" fill="#32d8ed"/><rect x="1438" y="86" width="24" height="54" fill="#7064e8"/>
+<rect x="1360" y="95" width="44" height="45" fill="#1c2b75"/><rect x="1368" y="102" width="28" height="29" fill="#25dff3"/>
+<!-- central neon sign -->
+<rect x="355" y="82" width="890" height="150" rx="8" fill="#050a2b" stroke="#712cff" stroke-width="13" filter="url(#glow)"/>
+<rect x="365" y="92" width="870" height="130" rx="5" fill="#071335" stroke="#35eaff" stroke-width="4"/>
+<rect x="380" y="107" width="840" height="100" fill="#08102e"/>
+<path d="M400 94H1200M400 218H1200" stroke="#ff3fd5" stroke-width="5" filter="url(#glow)"/>
+<!-- flask icon -->
+<path d="M455 115H492V130L520 178Q527 193 509 198H438Q420 193 429 178L455 130Z" fill="#0c2a68" stroke="#55edff" stroke-width="8" filter="url(#glow)"/>
+<path d="M446 172L503 172L515 191H432Z" fill="#ff32d0" opacity=".9"/><path d="M456 142H491" stroke="#fff" stroke-width="5"/>
+<circle cx="462" cy="181" r="5" fill="#fff"/><circle cx="488" cy="187" r="4" fill="#36f4ff"/>
+<!-- title -->
+<text x="845" y="184" text-anchor="middle" font-family="Georgia,serif" font-size="94" font-style="italic" font-weight="bold" letter-spacing="5" fill="#32edff" stroke="#b5ffff" stroke-width="1.5" filter="url(#glow)">kido <tspan fill="#ff45d4" stroke="#ffb4ef">Lab</tspan></text>
+<!-- monitor screens -->
+<rect x="55" y="205" width="245" height="150" rx="5" fill="#07152e" stroke="#24eaff" stroke-width="7" filter="url(#glow)"/>
+<path d="M76 318L110 286L138 300L177 248L214 271L270 226" fill="none" stroke="#20efff" stroke-width="5"/>
+<path d="M78 332H275M78 339H275" stroke="#2872d9" stroke-width="4"/>
+<rect x="1300" y="205" width="245" height="150" rx="5" fill="#07152e" stroke="#ff4bd8" stroke-width="7" filter="url(#glow)"/>
+<path d="M1325 315L1360 290L1392 301L1434 246L1470 268L1515 230" fill="none" stroke="#ff56dc" stroke-width="5"/>
+<path d="M1320 332H1520M1320 339H1520" stroke="#8b54ed" stroke-width="4"/>
+<!-- central window -->
+<rect x="600" y="246" width="400" height="120" fill="#11134b" stroke="#4e35c6" stroke-width="8"/>
+<path d="M800 248V366M600 310H1000" stroke="#3c36a4" stroke-width="6"/>
+<path d="M610 348L660 315L710 344L760 292L815 336L870 305L930 343L990 310" fill="none" stroke="#8c4cff" stroke-width="5" opacity=".8"/>
+<!-- desk -->
+<rect x="0" y="386" width="1600" height="20" fill="#8c4bff"/><rect x="0" y="406" width="1600" height="18" fill="url(#desk)"/>
+<rect x="0" y="424" width="1600" height="96" fill="#11154b"/>
+<rect x="20" y="426" width="1560" height="10" fill="#3926a5"/>
+<!-- microscope -->
+<path d="M690 276L725 250L748 270L722 296Z" fill="#d7eaff" stroke="#42eaff" stroke-width="5"/>
+<rect x="714" y="288" width="20" height="72" fill="#b6d5ff"/><path d="M716 350H780L795 374H670L685 358Z" fill="#6a5bff" stroke="#35eaff" stroke-width="5"/>
+<path d="M740 315Q790 310 790 350" fill="none" stroke="#ff4fd8" stroke-width="12"/>
+<!-- test tubes -->
+<g stroke="#45edff" stroke-width="5" fill="#122d83"><path d="M840 290V354Q840 371 858 371H873Q891 371 891 354V290"/><path d="M900 290V354Q900 371 918 371H933Q951 371 951 354V290"/></g>
+<path d="M843 340H888V356Q888 368 875 368H856Q843 368 843 356Z" fill="#ff35cf"/><path d="M903 330H948V356Q948 368 935 368H916Q903 368 903 356Z" fill="#25eaff"/>
+<!-- keyboard + terminal -->
+<rect x="360" y="366" width="210" height="20" fill="#242b8c" stroke="#34dfff" stroke-width="4"/>
+<path d="M375 373H555M390 380H540" stroke="#ff4fd8" stroke-width="3"/>
+<!-- lamp -->
+<path d="M1120 258L1085 333L1115 340L1150 276Z" fill="#32d9e9"/><path d="M1090 333H1160L1174 351H1075Z" fill="#e7bc55"/>
+<path d="M1100 252L1140 230L1180 253L1160 268H1115Z" fill="#ffe16b" stroke="#ff9b45" stroke-width="5" filter="url(#glow)"/>
+<!-- globe -->
+<circle cx="1220" cy="325" r="45" fill="#0c2467" stroke="#37edff" stroke-width="7" filter="url(#glow)"/>
+<path d="M1185 325H1255M1220 280Q1195 325 1220 370M1220 280Q1245 325 1220 370" fill="none" stroke="#4eeaff" stroke-width="4"/>
+<!-- plant right -->
+<rect x="1550" y="360" width="22" height="32" fill="#c85aff"/><path d="M1560 360L1520 320L1540 310L1560 340L1580 300L1595 312L1570 360" fill="#5eff77"/>
+<!-- desk drawers -->
+<rect x="60" y="438" width="240" height="82" fill="#20216d" stroke="#5140d0" stroke-width="5"/><path d="M70 470H290M70 496H290" stroke="#4b44c8" stroke-width="4"/><rect x="165" y="452" width="34" height="6" fill="#55efff"/>
+<rect x="1280" y="438" width="260" height="82" fill="#20216d" stroke="#5140d0" stroke-width="5"/><path d="M1290 470H1530M1290 496H1530" stroke="#4b44c8" stroke-width="4"/><rect x="1395" y="452" width="34" height="6" fill="#55efff"/>
+<!-- pixel highlights -->
+<g fill="#ff4fd8"><rect x="320" y="65" width="12" height="12"/><rect x="1270" y="80" width="12" height="12"/><rect x="580" y="245" width="8" height="8"/><rect x="1010" y="245" width="8" height="8"/></g>
+<g fill="#35edff"><rect x="310" y="355" width="9" height="9"/><rect x="1270" y="355" width="9" height="9"/><rect x="1050" y="385" width="8" height="8"/></g>
+</g>
+</svg>
