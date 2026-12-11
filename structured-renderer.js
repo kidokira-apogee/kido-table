@@ -273,7 +273,7 @@
       '<span class="basic"><label>調教師</label><b class="affiliation ' + trainerAffiliation + '" aria-label="' + esc(p.trainer) + esc(trainerAffiliationLabel) + '"' + styleAttr(profileStyles.trainer, applyColors, true) + '>' + display(p.trainer) + '</b></span>' +
       '</div></div></div></div>' +
       '<div class="pedigree-inline"><strong class="pedigree-father"' + styleAttr(pedigreeStyles.sire, applyColors) + '>父　' + display(pedigree.sire) + '</strong>' +
-      '<strong class="pedigree-mother"' + styleAttr(pedigreeStyles.damsire, applyColors) + '><span class="dam-name"' + styleAttr({ textColor: pedigreeStyles.dam?.textColor }, applyColors) + '>' + display(pedigree.dam) + '</span><span class="dam-line">（' + display(pedigree.damsire) + '）</span></strong></div></div>' +
+      '<strong class="pedigree-mother"><span class="dam-name"' + styleAttr(pedigreeStyles.dam, applyColors) + '>' + display(pedigree.dam) + '</span><span class="dam-line"' + styleAttr(pedigreeStyles.damsire, applyColors) + '>（' + display(pedigree.damsire) + '）</span></strong></div></div>' +
       '<section class="runs-section"><div class="runs">' + runs.map((run, i) => runHtml(run, i, runStyles[i] || {}, applyColors)).join('') + '</div></section>' +
       '<section class="data-section">' + summaryHtml + '<div aria-label="DATA項目" class="data-tabs" role="tablist">' + tabButtons + '</div>' + panels + '</section>' + comments + '</section>';
   }
