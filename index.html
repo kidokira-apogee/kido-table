@@ -809,7 +809,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
 <section class="list-section"><div class="list-section-head" id="race-list-heading">登録レース</div><div id="race-list-items"></div></section>
 </section>
 <section hidden id="race-detail-container"></section></main>
-<script src="structured-renderer.js?v=20261212-profile-colors"></script>
+<script src="structured-renderer.js?v=20261212-full-colors-turn"></script>
 <script src="structured-renderer-integration-adapter.js?v=20261212-render-guard"></script>
 <script>
 (async function(){
@@ -1195,15 +1195,24 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
     for(let i=0;i<styleBinary.length;i++)styleBytes[i]=styleBinary.charCodeAt(i);
     const styleStream=new Blob([styleBytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     const styleDocument=await new Response(styleStream).json();
-    const raceStyles=styleDocument.races?.[r.id]?.horses||{};
+    const raceStyle=styleDocument.races?.[r.id];
+    if(!raceStyle)throw new Error('カラー情報にレースIDがありません：'+r.id);
+    data.race.direction=raceStyle.direction||data.race.direction;
+    const raceStyles=raceStyle.horses||{};
     for(const horse of (data.horses||[])){
-     const source= raceStyles[String(horse.horseNumber)];
-     if(!source)throw new Error('カラー情報に馬番'+horse.horseNumber+'がありません');
-     if(source.horseName!==horse.horseName)throw new Error('カラー情報の馬名不一致：馬番'+horse.horseNumber);
-     horse.sourceStyles=horse.sourceStyles||{};
-     horse.sourceStyles.profile=source.profile||{};
-     horse.pedigree=horse.pedigree||{};
-     horse.pedigree.sourceStyles=source.pedigree||{};
+     const source=raceStyles[String(horse.horseNumber)];
+     if(!source)throw new Error('Excel照合データに馬番'+horse.horseNumber+'がありません');
+     if(source.horseName!==horse.horseName)throw new Error('Excel照合データの馬名不一致：馬番'+horse.horseNumber);
+     if(source.profile)horse.profile=source.profile;
+     if(source.pedigree)horse.pedigree=source.pedigree;
+     if(source.sourceStyles)horse.sourceStyles=source.sourceStyles;
+     if(source.topSummary)horse.topSummary={...(horse.topSummary||{}),...source.topSummary};
+     if(source.dataTabs){
+      horse.dataTabs=horse.dataTabs||{};
+      if(source.dataTabs.detail)horse.dataTabs.detail=source.dataTabs.detail;
+      if(source.dataTabs.distanceCourse)horse.dataTabs.distanceCourse=source.dataTabs.distanceCourse;
+      if(source.dataTabs.conditions)horse.dataTabs.conditions={...(horse.dataTabs.conditions||{}),...source.dataTabs.conditions};
+     }
     }
     data.render=data.render||{};
     data.render.preserveSourceColors=true;
