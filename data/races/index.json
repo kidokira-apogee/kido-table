@@ -2,6 +2,138 @@
   "schemaVersion": 1,
   "races": [
     {
+      "id": "2026-12-12-chukyo-2",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日（土）",
+      "venue": "中京",
+      "raceNo": 2,
+      "title": "",
+      "distance": "ダート1200m",
+      "classLabel": "３歳以上・１勝クラス(定量)(牝)[指定]　ダート1200m",
+      "status": "published",
+      "horseCount": 13,
+      "startTime": "10:35",
+      "fileParts": [
+        "2026-12-12-chukyo-6races-part01.b64",
+        "2026-12-12-chukyo-6races-part02.b64",
+        "2026-12-12-chukyo-6races-part03.b64",
+        "2026-12-12-chukyo-6races-part04.b64",
+        "2026-12-12-chukyo-6races-part05.b64",
+        "2026-12-12-chukyo-6races-part06.b64",
+        "2026-12-12-chukyo-6races-part07.b64"
+      ]
+    },
+    {
+      "id": "2026-12-12-chukyo-4",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日（土）",
+      "venue": "中京",
+      "raceNo": 4,
+      "title": "",
+      "distance": "芝1600m (A)",
+      "classLabel": "２歳・未勝利(馬齢)[指定]　芝1600m (A)",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "11:35",
+      "fileParts": [
+        "2026-12-12-chukyo-6races-part01.b64",
+        "2026-12-12-chukyo-6races-part02.b64",
+        "2026-12-12-chukyo-6races-part03.b64",
+        "2026-12-12-chukyo-6races-part04.b64",
+        "2026-12-12-chukyo-6races-part05.b64",
+        "2026-12-12-chukyo-6races-part06.b64",
+        "2026-12-12-chukyo-6races-part07.b64"
+      ]
+    },
+    {
+      "id": "2026-12-12-chukyo-7",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日（土）",
+      "venue": "中京",
+      "raceNo": 7,
+      "title": "",
+      "distance": "芝1200m (A)",
+      "classLabel": "３歳以上・１勝クラス(定量)(混)[指定]　芝1200m (A)",
+      "status": "published",
+      "horseCount": 18,
+      "startTime": "13:25",
+      "fileParts": [
+        "2026-12-12-chukyo-6races-part01.b64",
+        "2026-12-12-chukyo-6races-part02.b64",
+        "2026-12-12-chukyo-6races-part03.b64",
+        "2026-12-12-chukyo-6races-part04.b64",
+        "2026-12-12-chukyo-6races-part05.b64",
+        "2026-12-12-chukyo-6races-part06.b64",
+        "2026-12-12-chukyo-6races-part07.b64"
+      ]
+    },
+    {
+      "id": "2026-12-12-chukyo-10",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日（土）",
+      "venue": "中京",
+      "raceNo": 10,
+      "title": "一宮特別",
+      "distance": "芝2200m (A)",
+      "classLabel": "３歳以上・２勝クラス(定量)(混)(特指)　芝2200m (A)",
+      "status": "published",
+      "horseCount": 13,
+      "startTime": "15:00",
+      "fileParts": [
+        "2026-12-12-chukyo-6races-part01.b64",
+        "2026-12-12-chukyo-6races-part02.b64",
+        "2026-12-12-chukyo-6races-part03.b64",
+        "2026-12-12-chukyo-6races-part04.b64",
+        "2026-12-12-chukyo-6races-part05.b64",
+        "2026-12-12-chukyo-6races-part06.b64",
+        "2026-12-12-chukyo-6races-part07.b64"
+      ]
+    },
+    {
+      "id": "2026-12-12-chukyo-11",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日（土）",
+      "venue": "中京",
+      "raceNo": 11,
+      "title": "第62回中日新聞杯",
+      "distance": "芝2000m (A)",
+      "classLabel": "３歳以上・オープン・Ｇ３(ハンデ)(国際)(特指)　芝2000m (A)",
+      "status": "published",
+      "horseCount": 18,
+      "startTime": "15:45",
+      "fileParts": [
+        "2026-12-12-chukyo-6races-part01.b64",
+        "2026-12-12-chukyo-6races-part02.b64",
+        "2026-12-12-chukyo-6races-part03.b64",
+        "2026-12-12-chukyo-6races-part04.b64",
+        "2026-12-12-chukyo-6races-part05.b64",
+        "2026-12-12-chukyo-6races-part06.b64",
+        "2026-12-12-chukyo-6races-part07.b64"
+      ]
+    },
+    {
+      "id": "2026-12-12-chukyo-12",
+      "date": "2026-12-12",
+      "dateLabel": "2026年12月12日（土）",
+      "venue": "中京",
+      "raceNo": 12,
+      "title": "",
+      "distance": "ダート1400m",
+      "classLabel": "３歳以上・１勝クラス(定量)[指定]　ダート1400m",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "16:25",
+      "fileParts": [
+        "2026-12-12-chukyo-6races-part01.b64",
+        "2026-12-12-chukyo-6races-part02.b64",
+        "2026-12-12-chukyo-6races-part03.b64",
+        "2026-12-12-chukyo-6races-part04.b64",
+        "2026-12-12-chukyo-6races-part05.b64",
+        "2026-12-12-chukyo-6races-part06.b64",
+        "2026-12-12-chukyo-6races-part07.b64"
+      ]
+    },
+    {
       "date": "2026-12-06",
       "dateLabel": "2026年12月6日（日）",
       "venue": "中京",
