@@ -82,7 +82,6 @@
       ? (indexNum >= 95 ? ' index-95' : indexNum >= 90 ? ' index-90' : indexNum >= 80 ? ' index-80' : '') : '';
     const course = formatCourse(run.courseRaw);
     const runningStyle = run.runningStyleRaw || '—';
-    const passingValues = (run.passingOrder || []).filter(v => v !== null && v !== undefined && String(v).trim() !== '');
     const passing = (run.passingOrder || []).map((v, i) => v === null || v === undefined || String(v).trim() === '' ? '' : '<span' + styleAttr(styles?.passingOrder?.[i], applyColors) + '>' + esc(v) + '</span>').filter(Boolean).join(' - ');
     const metricHtml = fields.map(([label, value, key]) => {
       const cls = 'metric' + (key === 'index' ? indexClass : '');
