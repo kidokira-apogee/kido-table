@@ -40,13 +40,14 @@
     const b = parseInt(rgb.slice(4, 6), 16);
     return r === g && g === b; // 灰色系の塗り
   };
-  const styleAttr = (cell, enabled, importantText = false) => {
+  const styleAttr = (cell, enabled, importantText = false, forceImportant = false) => {
     if (!enabled || !cell) return '';
     const styles = [];
+    const priority = forceImportant ? '!important' : '';
     if (validColor(cell.backgroundColor) && !isNeutralSourceFill(cell.backgroundColor)) {
-      styles.push('background-color:' + cell.backgroundColor.trim());
+      styles.push('background-color:' + cell.backgroundColor.trim() + priority);
     }
-    if (validColor(cell.textColor)) styles.push('color:' + cell.textColor.trim() + (importantText ? '!important' : ''));
+    if (validColor(cell.textColor)) styles.push('color:' + cell.textColor.trim() + ((importantText || forceImportant) ? '!important' : ''));
     return styles.length ? ' style="' + esc(styles.join(';')) + '"' : '';
   };
   const recordText = item => {
@@ -270,8 +271,8 @@
       '<span class="basic"><label>騎手</label><b class="affiliation ' + jockeyAffiliation + '" aria-label="' + esc(p.jockeyRaw) + esc(jockeyAffiliationLabel) + '"' + styleAttr(profileStyles.jockeyRaw, applyColors, true) + '>' + display(p.jockeyRaw) + '</b></span>' +
       '<span class="basic"><label>調教師</label><b class="affiliation ' + trainerAffiliation + '" aria-label="' + esc(p.trainer) + esc(trainerAffiliationLabel) + '"' + styleAttr(profileStyles.trainer, applyColors, true) + '>' + display(p.trainer) + '</b></span>' +
       '</div></div></div></div>' +
-      '<div class="pedigree-inline"><strong class="pedigree-father"' + styleAttr(pedigreeStyles.sire, applyColors) + '>父　' + display(pedigree.sire) + '</strong>' +
-      '<strong class="pedigree-mother"><span class="dam-name"' + styleAttr(pedigreeStyles.dam, applyColors) + '>' + display(pedigree.dam) + '</span><span class="dam-line"' + styleAttr(pedigreeStyles.damsire, applyColors) + '>（' + display(pedigree.damsire) + '）</span></strong></div></div>' +
+      '<div class="pedigree-inline"><strong class="pedigree-father"' + styleAttr(pedigreeStyles.sire, applyColors, false, true) + '>父　' + display(pedigree.sire) + '</strong>' +
+      '<strong class="pedigree-mother"><span class="dam-name"' + styleAttr(pedigreeStyles.dam, applyColors, false, true) + '>' + display(pedigree.dam) + '</span><span class="dam-line"' + styleAttr(pedigreeStyles.damsire, applyColors, false, true) + '>（' + display(pedigree.damsire) + '）</span></strong></div></div>' +
       '<section class="runs-section"><div class="runs">' + runs.map((run, i) => runHtml(run, i, runStyles[i] || {}, applyColors)).join('') + '</div></section>' +
       '<section class="data-section">' + summaryHtml + '<div aria-label="DATA項目" class="data-tabs" role="tablist">' + tabButtons + '</div>' + panels + '</section>' + comments + '</section>';
   }
