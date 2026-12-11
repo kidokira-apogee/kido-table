@@ -242,7 +242,7 @@ body{margin:0;background:linear-gradient(180deg,#e9e2f1 0,#f4f0f8 230px,#f7f5fa 
 }
 
 /* One-line parentage: sire / dam (broodmare sire), with source colors */
-.pedigree-inline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 10px 8px;min-width:0}
+.pedigree-inline{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap;padding:6px 10px 8px;min-width:0}
 .pedigree-inline strong{display:inline-block;max-width:100%;padding:4px 7px;border-radius:5px;font-size:10px;line-height:1.3;font-weight:900;white-space:normal;overflow-wrap:anywhere}
 .pedigree-father,.pedigree-mother{flex:0 1 auto}
 /* Full stable comments, no clipping or line clamp */
@@ -1493,6 +1493,3 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
  -webkit-text-fill-color:#20202a!important;
 }
 </style>
-
-/* Bloodline color bands: keep sire and dam/damsire bands equal in width. */
-.pedigree-father,.pedigree-mother{flex:1 1 0;min-width:0}
