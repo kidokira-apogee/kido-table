@@ -1206,7 +1206,16 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
      if(source.profile)horse.profile=source.profile;
      if(source.pedigree){
       horse.pedigree=horse.pedigree||{};
-      horse.pedigree.sourceStyles=source.pedigree.sourceStyles||{};
+      const pedigreeMeta=source.pedigree;
+      const nestedStyles=pedigreeMeta.sourceStyles;
+      const hasDirectStyle=['sire','dam','damsire'].some(key=>{
+       const cell=pedigreeMeta[key];
+       return cell&&typeof cell==='object'&&('backgroundColor' in cell||'textColor' in cell);
+      });
+      // 旧形式（pedigree直下にセル色）と新形式（pedigree.sourceStyles配下）の両方を受け付ける。
+      horse.pedigree.sourceStyles=(nestedStyles&&typeof nestedStyles==='object'&&Object.keys(nestedStyles).length)
+       ? nestedStyles
+       : (hasDirectStyle?pedigreeMeta:{});
      }
      if(source.sourceStyles)horse.sourceStyles=source.sourceStyles;
      if(source.topSummary)horse.topSummary={...(horse.topSummary||{}),...source.topSummary};
