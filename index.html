@@ -809,8 +809,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
 <section class="list-section"><div class="list-section-head" id="race-list-heading">登録レース</div><div id="race-list-items"></div></section>
 </section>
 <section hidden id="race-detail-container"></section></main>
-<script src="structured-renderer.js?v=20261211-pedigree-color-important"></script>
-<script src="structured-renderer-integration-adapter.js?v=20261211-pedigree-color-important"></script>
+<script src="structured-renderer.js?v=20261211-pedigree-dom-style"></script>
+<script src="structured-renderer-integration-adapter.js?v=20261211-pedigree-dom-style"></script>
 <script>
 (async function(){
  const listView=document.getElementById('race-list-view');
@@ -1226,6 +1226,30 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
    await applyFrameRecords(data);
    const rendered=window.KidoRaceRendererAdapter.prepareRace(data);
    detail.innerHTML=rendered.html;
+   // 父・母・母父のExcel色は、レンダラーのHTML/CSSに依存せず、
+   // 描画完了後に実DOMへ直接適用する（CSS競合を回避）。
+   for(const horse of (data.horses||[])){
+    const card=detail.querySelector('#horse-'+CSS.escape(String(horse.horseNumber)));
+    if(!card)continue;
+    const pedigree=horse.pedigree||{};
+    const styles=pedigree.sourceStyles||{};
+    const applyPedigreeCellColor=(selector,cell)=>{
+     if(!cell)return;
+     const el=card.querySelector(selector);
+     if(!el)return;
+     const bg=cell.backgroundColor;
+     const color=cell.textColor;
+     if(typeof bg==='string'&&/^#[0-9a-f]{3,8}$/i.test(bg.trim())&&!['#E8E8C8','#808080','#A9A9A9','#C0C0C0'].includes(bg.trim().toUpperCase())){
+      el.style.setProperty('background-color',bg.trim(),'important');
+     }
+     if(typeof color==='string'&&/^#[0-9a-f]{3,8}$/i.test(color.trim())){
+      el.style.setProperty('color',color.trim(),'important');
+     }
+    };
+    applyPedigreeCellColor('.pedigree-father',styles.sire);
+    applyPedigreeCellColor('.dam-name',styles.dam);
+    applyPedigreeCellColor('.dam-line',styles.damsire);
+   }
    await insertRaceImage(r);
    ensureFrameRecordSlots(detail);
 
