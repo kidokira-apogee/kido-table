@@ -1204,7 +1204,10 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
      if(!source)throw new Error('Excel照合データに馬番'+horse.horseNumber+'がありません');
      if(source.horseName!==horse.horseName)throw new Error('Excel照合データの馬名不一致：馬番'+horse.horseNumber);
      if(source.profile)horse.profile=source.profile;
-     if(source.pedigree)horse.pedigree=source.pedigree;
+     if(source.pedigree){
+      horse.pedigree=horse.pedigree||{};
+      horse.pedigree.sourceStyles=source.pedigree;
+     }
      if(source.sourceStyles)horse.sourceStyles=source.sourceStyles;
      if(source.topSummary)horse.topSummary={...(horse.topSummary||{}),...source.topSummary};
      if(source.dataTabs){
