@@ -9,7 +9,7 @@
     if (typeof data.render?.html === 'string' && data.render.html.length) {
       return { html: data.render.html, structured: false, source: 'legacy-html' };
     }
-    if (data.render?.layoutId === 'tokyo9-production-locked' && Array.isArray(data.horses)) {
+    if (data.race && Array.isArray(data.horses)) {
       if (!global.KidoStructuredRenderer || typeof global.KidoStructuredRenderer.renderRace !== 'function') {
         throw new Error('構造化レンダラーが読み込まれていません');
       }
