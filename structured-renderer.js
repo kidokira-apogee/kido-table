@@ -122,7 +122,7 @@
       '<div class="run-subline"><span class="run-course"' + course.attrs + styleAttr(styles?.courseRaw, applyColors) + '>' + display(course.label) + '</span><span>' + subline + '</span></div></div>' +
       '<div class="metrics-row"><div class="run-details">' + metricHtml + '</div></div>' +
       '<div class="run-passage"><span>脚質 <b' + styleAttr(styles?.runningStyleRaw, applyColors) + '>' + display(runningStyle) + '</b></span>' +
-      '<span>通過順 <b' + styleAttr(passingStyleCell, applyColors) + '>' + (passing || '—') + '</b></span></div></div></article>';
+      '<span>通過順 <b>' + (passing || '—') + '</b></span></div></div></article>';
   }
 
   function isPlaceRateHit(item) {
