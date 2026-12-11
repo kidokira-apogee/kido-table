@@ -1268,7 +1268,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
     };
     paint('.pedigree-father',styles.sire);
     paint('.dam-name',styles.dam);
-    paint('.dam-line',styles.damsire);
+    paint('.pedigree-mother',{backgroundColor:styles.damsire?.backgroundColor});
+    paint('.dam-line',{textColor:styles.damsire?.textColor});
    }
   }catch(e){
    alert('レースデータを読み込めませんでした：'+e.message);
