@@ -21,7 +21,8 @@
         "2026-12-12-chukyo-6races-part05.b64",
         "2026-12-12-chukyo-6races-part06.b64",
         "2026-12-12-chukyo-6races-part07.b64"
-      ]
+      ],
+      "styleFile": "2026-12-12-chukyo-source-styles.json.gz.b64"
     },
     {
       "id": "2026-12-12-chukyo-4",
@@ -43,7 +44,8 @@
         "2026-12-12-chukyo-6races-part05.b64",
         "2026-12-12-chukyo-6races-part06.b64",
         "2026-12-12-chukyo-6races-part07.b64"
-      ]
+      ],
+      "styleFile": "2026-12-12-chukyo-source-styles.json.gz.b64"
     },
     {
       "id": "2026-12-12-chukyo-7",
@@ -65,7 +67,8 @@
         "2026-12-12-chukyo-6races-part05.b64",
         "2026-12-12-chukyo-6races-part06.b64",
         "2026-12-12-chukyo-6races-part07.b64"
-      ]
+      ],
+      "styleFile": "2026-12-12-chukyo-source-styles.json.gz.b64"
     },
     {
       "id": "2026-12-12-chukyo-10",
@@ -87,7 +90,8 @@
         "2026-12-12-chukyo-6races-part05.b64",
         "2026-12-12-chukyo-6races-part06.b64",
         "2026-12-12-chukyo-6races-part07.b64"
-      ]
+      ],
+      "styleFile": "2026-12-12-chukyo-source-styles.json.gz.b64"
     },
     {
       "id": "2026-12-12-chukyo-11",
@@ -109,7 +113,8 @@
         "2026-12-12-chukyo-6races-part05.b64",
         "2026-12-12-chukyo-6races-part06.b64",
         "2026-12-12-chukyo-6races-part07.b64"
-      ]
+      ],
+      "styleFile": "2026-12-12-chukyo-source-styles.json.gz.b64"
     },
     {
       "id": "2026-12-12-chukyo-12",
@@ -131,7 +136,8 @@
         "2026-12-12-chukyo-6races-part05.b64",
         "2026-12-12-chukyo-6races-part06.b64",
         "2026-12-12-chukyo-6races-part07.b64"
-      ]
+      ],
+      "styleFile": "2026-12-12-chukyo-source-styles.json.gz.b64"
     },
     {
       "date": "2026-12-06",
