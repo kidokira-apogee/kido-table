@@ -14,7 +14,7 @@
         throw new Error('構造化レンダラーが読み込まれていません');
       }
       const html = global.KidoStructuredRenderer.renderRace(data, {
-        applyTargetColors: data.render.preserveSourceColors === true
+        applyTargetColors: data.render?.preserveSourceColors === true
       });
       if (typeof html !== 'string' || !html.includes('data-kido-structured-renderer="true"')) {
         throw new Error('構造化レンダラーの出力が不正です');
