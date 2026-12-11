@@ -1206,7 +1206,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#61358a 0,#34204f 38%,#21163
      if(source.profile)horse.profile=source.profile;
      if(source.pedigree){
       horse.pedigree=horse.pedigree||{};
-      horse.pedigree.sourceStyles=source.pedigree;
+      horse.pedigree.sourceStyles=source.pedigree.sourceStyles||{};
      }
      if(source.sourceStyles)horse.sourceStyles=source.sourceStyles;
      if(source.topSummary)horse.topSummary={...(horse.topSummary||{}),...source.topSummary};
