@@ -82,9 +82,7 @@
       ? (indexNum >= 95 ? ' index-95' : indexNum >= 90 ? ' index-90' : indexNum >= 80 ? ' index-80' : '') : '';
     const course = formatCourse(run.courseRaw);
     const runningStyle = run.runningStyleRaw || '—';
-    const passingValues = (run.passingOrder || []).filter(v => v !== null && v !== undefined && String(v).trim() !== '');
-    const passing = passingValues.map(v => esc(v)).join(' - ');
-    const passingStyleCell = (styles?.passingOrder || []).find(v => v && (v.textColor || v.backgroundColor));
+    const passing = (run.passingOrder || []).map((v, i) => v === null || v === undefined || String(v).trim() === '' ? '' : '<span' + styleAttr(styles?.passingOrder?.[i], applyColors) + '>' + esc(v) + '</span>').filter(Boolean).join(' - ');
     const metricHtml = fields.map(([label, value, key]) => {
       const cls = 'metric' + (key === 'index' ? indexClass : '');
       // 指数は指数専用の配色を最優先し、Excelセルの背景色は適用しない。文字色は保持する。
@@ -119,7 +117,7 @@
       sublineField('going', run.going)
     ].filter(Boolean).join('　');
     return '<article class="run">' +
-      '<div class="run-head"><strong>' + display(run.label || ['前走','2走前','3走前'][index]) + '</strong><span class="run-date"' + styleAttr(styles?.dateRaw, applyColors) + '>' + display(run.dateRaw) + '</span></div>' +
+      '<div class="run-head"' + styleAttr(styles?.dateRaw, applyColors) + '><strong>' + display(run.label || ['前走','2走前','3走前'][index]) + '</strong><span class="run-date"' + styleAttr({ textColor: styles?.dateRaw?.textColor }, applyColors) + '>' + display(run.dateRaw) + '</span></div>' +
       '<div class="run-three-rows"><div class="run-summary"><strong' + styleAttr(styles?.raceName, applyColors) + '>' + display(run.raceName) + '</strong>' +
       '<div class="run-subline"><span class="run-course"' + course.attrs + styleAttr(styles?.courseRaw, applyColors) + '>' + display(course.label) + '</span><span>' + subline + '</span></div></div>' +
       '<div class="metrics-row"><div class="run-details">' + metricHtml + '</div></div>' +
@@ -265,7 +263,7 @@
       (oneWeekText ? '<p class="stable-comment-previous"' + signatureAuditAttrs(oneWeekComment) + '>' + esc(oneWeekText).replace(/\r?\n/g, '<br>') + '</p>' : '') + '</section>' : '';
     const surfaceCode = race.surface === '芝' ? 'T' : 'D';
     return '<section class="horse-card" id="horse-' + horse.horseNumber + '" data-current-distance="' + esc(race.distanceM) + '" data-current-surface="' + surfaceCode + '" data-current-venue="' + esc(race.venue) + '" data-field-size="' + esc(race.fieldSize) + '" data-place-rate-min-starts="3" data-place-rate-threshold="0.5">' +
-      '<div class="profile"><div class="profile-main"><div class="identity"><div class="number-wrap"><span class="frame-no' + frameClass + '" data-horse="' + esc(horse.horseNumber) + '">' + esc(horse.horseNumber) + '</span></div>' +
+      '<div class="profile"><div class="profile-main"><div class="identity"><div class="number-wrap"><span class="frame-no' + frameClass + '" data-horse="' + esc(horse.horseNumber) + '"' + styleAttr(profileStyles.horseNumber, applyColors) + '>' + esc(horse.horseNumber) + '</span></div>' +
       '<div class="identity-main"><strong class="horse-name"' + styleAttr(profileStyles.horseName, applyColors) + '>' + display(horse.horseName) + '</strong><div class="horse-facts">' +
       '<span class="basic sex-age-pill' + (/^牝/.test(String(p.sexAge || '').trim()) ? ' female' : '') + '"><label>性齢</label><b' + styleAttr(profileStyles.sexAge, applyColors) + '>' + display(p.sexAge) + '</b></span>' +
       '<span class="basic weight-pill"><label>斤量</label><b' + styleAttr(profileStyles.handicapWeight, applyColors) + '>' + (p.handicapWeight !== null && p.handicapWeight !== undefined && p.handicapWeight !== '' ? display(p.handicapWeight) + 'kg' : '—') + '</b></span>' +
