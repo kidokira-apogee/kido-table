@@ -1,0 +1,9 @@
+{
+  "test": "multi-file-transfer",
+  "files": [
+    "transfer-tests/part-01.bin",
+    "transfer-tests/part-02.bin",
+    "transfer-tests/part-03.bin"
+  ],
+  "status": "verified-after-upload"
+}
