@@ -66,5 +66,19 @@ for (const raceData of batch.races) {
   assert.equal((html.match(/class="horse-card"/g) || []).length, raceData.horses.length);
   assert.ok(html.includes('条件別'));
   assert.ok(html.includes('距離・コース'));
+  const colorValues = [];
+  const collectColors = value => {
+    if (Array.isArray(value)) return value.forEach(collectColors);
+    if (!value || typeof value !== 'object') return;
+    if (typeof value.backgroundColor === 'string') colorValues.push(value.backgroundColor);
+    if (typeof value.textColor === 'string') colorValues.push(value.textColor);
+    Object.values(value).forEach(collectColors);
+  };
+  raceData.horses.forEach(h => {
+    collectColors(h.sourceStyles);
+    collectColors(h.pedigree?.sourceStyles);
+  });
+  assert.ok(colorValues.length > 0, 'Excel source styles must be retained');
+  assert.ok(colorValues.some(c => html.toUpperCase().includes(c.toUpperCase())), 'renderer must emit Excel source colors');
 }
 console.log(`PASS: ${batch.races.length} races / ${release.horseCount} horses; part hashes, Git blob SHA, Base64, gzip, JSON, manifest, identities and renderer output.`);
