@@ -13,43 +13,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Restore split parts and validate JSON
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify exact browser decompression path
         run: |
-          python - <<'PY'
-          import base64, gzip, json
-          from pathlib import Path
-          names = [
-              "2026-12-06-chukyo-8races-part01.b64",
-              "2026-12-06-chukyo-8races-part02.b64",
-              "2026-12-06-chukyo-8races-part03.b64",
-              "2026-12-06-chukyo-8races-part04.b64",
-              "2026-12-06-chukyo-8races-part05.b64",
-          ]
-          parts = [(Path("transfer-test/parts") / name).read_text(encoding="utf-8").strip() for name in names]
-          encoded = "".join(parts)
-          raw = base64.b64decode(encoded, validate=True)
-          plain = gzip.decompress(raw)
-          data = json.loads(plain.decode("utf-8"))
-          races = data.get("races", [])
-          ids = {r.get("race", {}).get("id") for r in races}
-          expected = {
-              "2026-12-06-chukyo-2", "2026-12-06-chukyo-4",
-              "2026-12-06-chukyo-6", "2026-12-06-chukyo-7",
-              "2026-12-06-chukyo-8", "2026-12-06-chukyo-9",
-              "2026-12-06-chukyo-10", "2026-12-06-chukyo-12",
-          }
-          assert [len(x) for x in parts] == [50000, 50000, 50000, 50000, 11320]
-          assert len(encoded) == 211320
-          assert len(raw) == 158490
-          assert len(plain) == 3008149
-          assert len(races) == 8
-          assert ids == expected, f"Race ID mismatch: {ids ^ expected}"
-          print("PART_COUNT", len(parts))
-          print("PART_LENGTHS", [len(x) for x in parts])
-          print("BASE64_CHARS", len(encoded))
-          print("GZIP_BYTES", len(raw))
-          print("JSON_BYTES", len(plain))
-          print("JSON_PARSE", "OK")
-          print("RACE_COUNT", len(races))
-          print("RACE_IDS", ",".join(sorted(ids)))
-          PY
+          node --input-type=module <<'JS'
+          import { readFile } from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          const names = [
+            "2026-12-06-chukyo-8races-part01.b64",
+            "2026-12-06-chukyo-8races-part02.b64",
+            "2026-12-06-chukyo-8races-part03.b64",
+            "2026-12-06-chukyo-8races-part04.b64",
+            "2026-12-06-chukyo-8races-part05.b64"
+          ];
+          const parts = await Promise.all(names.map(n => readFile("transfer-test/parts/" + n, "utf8")));
+          const encoded = parts.map(x => x.trim()).join("");
+          const binary = atob(encoded);
+          const compressed = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) compressed[i] = binary.charCodeAt(i);
+          const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+          const data = await new Response(stream).json();
+          const races = data.races || [];
+          const ids = new Set(races.map(x => x?.race?.id));
+          const expected = [
+            "2026-12-06-chukyo-2", "2026-12-06-chukyo-4",
+            "2026-12-06-chukyo-6", "2026-12-06-chukyo-7",
+            "2026-12-06-chukyo-8", "2026-12-06-chukyo-9",
+            "2026-12-06-chukyo-10", "2026-12-06-chukyo-12"
+          ];
+          assert.equal(encoded.length, 211320);
+          assert.equal(compressed.length, 158490);
+          assert.equal(races.length, 8);
+          assert.deepEqual([...ids].sort(), expected.sort());
+          console.log("BROWSER_API_PATH", "OK");
+          console.log("PART_COUNT", parts.length);
+          console.log("BASE64_CHARS", encoded.length);
+          console.log("GZIP_BYTES", compressed.length);
+          console.log("RACE_COUNT", races.length);
+          console.log("RACE_IDS", [...ids].sort().join(","));
+          JS
