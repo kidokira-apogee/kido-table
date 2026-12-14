@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "releaseId": "2026-12-13-standalone-conversion-test",
+  "source": {
+    "fileName": "20261213(2).xlsx",
+    "sizeBytes": 368817,
+    "sha256": "c54053be849415b30478d885a847e3162fffc8719b9801178f35de6efcdc476b",
+    "sourceUploadedToGitHub": false
+  },
+  "workbook": {
+    "sheetCount": 12,
+    "sheetNames": [
+      "中山12",
+      "中山11",
+      "中山10",
+      "阪神12",
+      "阪神11",
+      "中京12",
+      "中京11",
+      "中京９",
+      "中京８",
+      "中京６",
+      "中京４",
+      "中京３"
+    ],
+    "mergedRangeCount": 36,
+    "formulaCellCount": 0,
+    "formulaCells": []
+  },
+  "conversion": {
+    "raceCount": 12,
+    "horseCount": 181,
+    "oneWeekCommentCount": 9,
+    "ichioshiCount": 24,
+    "commentAuditEntryCount": 190,
+    "removedClearReporterSignatureCount": 179,
+    "directionUnknownRaceCount": 12
+  },
+  "archive": {
+    "jsonSizeBytes": 1371375,
+    "jsonSha256": "918042534a172761cb02b1dd4f5a872d33f3d9d36ff3658cf8efde546bf46947",
+    "gzipSizeBytes": 154078,
+    "gzipSha256": "4c4436a4088ea3cf6c472c1696b6d67f8eb705271181f34f15d2d4ee536ad597",
+    "base64Chars": 205440,
+    "partCount": 9,
+    "partSizeLimitChars": 25000,
+    "parts": [
+      {
+        "fileName": "20261213-standalone-part01.b64",
+        "relativePath": "parts/20261213-standalone-part01.b64",
+        "sizeBytes": 25000,
+        "sha256": "c335a2bb0efe9615f46e940b6838e4dbcd6348f6ffd52dc5330f1b8624e55daa",
+        "gitBlobSha1": "17e48109d6da60be29b36a1564439784184f2309",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part01.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part02.b64",
+        "relativePath": "parts/20261213-standalone-part02.b64",
+        "sizeBytes": 25000,
+        "sha256": "f0fcccb33e471c9b4188bcad6d52b3b632f0c81242b5b21f6af2d4c86699b6d0",
+        "gitBlobSha1": "234558fae3d38cb37150ac218ff917b44a889627",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part02.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part03.b64",
+        "relativePath": "parts/20261213-standalone-part03.b64",
+        "sizeBytes": 25000,
+        "sha256": "843dd5a84cc6bef6d484b2f40a12f0749d7abbf34d547585a1d0a716de8dd3c5",
+        "gitBlobSha1": "a69960b6d33be78d3fdec193bb689b37439b8761",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part03.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part04.b64",
+        "relativePath": "parts/20261213-standalone-part04.b64",
+        "sizeBytes": 25000,
+        "sha256": "c3b872d50d7f9b09676a47e99a3b7917e078136621f55ab269e9dca2ff8dac4b",
+        "gitBlobSha1": "c8c02bbd37ef990e769fafc283b18dbf195b6dbe",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part04.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part05.b64",
+        "relativePath": "parts/20261213-standalone-part05.b64",
+        "sizeBytes": 25000,
+        "sha256": "529e3158909beeba22650dbe768979b3d6a69b0598200974c7fb284462cdbab6",
+        "gitBlobSha1": "b37e8e0ea9bac45ae14f505259e6ba48b90d0856",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part05.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part06.b64",
+        "relativePath": "parts/20261213-standalone-part06.b64",
+        "sizeBytes": 25000,
+        "sha256": "ff729493bdfced1ab41b4d1ee9f82a2d5ab0da15fcf530f5a25deaf87f85d35b",
+        "gitBlobSha1": "ef570b3a95d42e5db390b02b92f391a56195e33d",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part06.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part07.b64",
+        "relativePath": "parts/20261213-standalone-part07.b64",
+        "sizeBytes": 25000,
+        "sha256": "c3fa593a63b1c77865840c918f9296af631db88e5b59eda6f0e868284099ba37",
+        "gitBlobSha1": "7033d86a3e1b04f474d0543bfffd1d06ffbd5065",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part07.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part08.b64",
+        "relativePath": "parts/20261213-standalone-part08.b64",
+        "sizeBytes": 25000,
+        "sha256": "0a9c7d548331cf824e3f2ad70e4b54487cec7a1edaf6c9c256e7b78cec2b6832",
+        "gitBlobSha1": "a107561d94b8aa63aab12801b7fde19c053204ef",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part08.b64"
+      },
+      {
+        "fileName": "20261213-standalone-part09.b64",
+        "relativePath": "parts/20261213-standalone-part09.b64",
+        "sizeBytes": 5440,
+        "sha256": "b48de6125b390d8303e796a8d2f10711bef126a78a59588f17ab1230e1201474",
+        "gitBlobSha1": "ccf4820a37265e706ae607d838d1cbb5d9123f5d",
+        "githubPath": "conversion-tests/20261213-standalone/parts/20261213-standalone-part09.b64"
+      }
+    ]
+  },
+  "validationErrors": [],
+  "warnings": [
+    "レースの右回り・左回りはExcel見出しから確定できないためrace.directionとtopSummary.turnRecordは未設定。両方向の成績はDATAに保持。",
+    "DATAの現行表示対象外・JSON対応未確定項目はsourceRaw.dataBlock.rowsに元セル位置付きで保持し、意味を推測して変換していない。",
+    "元ExcelはGitHub転送対象に含めない。"
+  ]
+}

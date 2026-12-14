@@ -1,0 +1,25 @@
+name: Isolated Excel conversion and transfer verification
+
+on:
+  push:
+    branches:
+      - excel-conversion-test-20261215
+    paths:
+      - 'conversion-tests/20261213-standalone/index.json'
+      - 'conversion-tests/20261213-standalone/release-manifest.json'
+      - 'conversion-tests/20261213-standalone/parts/**'
+      - 'tests/isolated-conversion-check.js'
+      - 'structured-renderer.js'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify reconstructed archive and renderer output
+        run: node tests/isolated-conversion-check.js
+
+

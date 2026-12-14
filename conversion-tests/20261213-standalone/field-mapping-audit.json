@@ -1,0 +1,35 @@
+{
+  "sourceWorkbook": "20261213(2).xlsx",
+  "mappedToCurrentRenderer": [
+    "race.*（日付・競馬場・レース番号・レース名・条件・馬場・距離・頭数・発走時刻・開催ラベル）",
+    "horse.horseNumber / horse.horseName / horse.frameNumber",
+    "horse.profile.*",
+    "horse.pedigree.sire / dam / damsire",
+    "horse.recentRuns[前走・2走前・3走前]",
+    "horse.topSummary.allRecord / lateStartRate",
+    "horse.dataTabs.detail.overall",
+    "horse.dataTabs.distanceCourse.distanceBands / courseRecords",
+    "horse.dataTabs.conditions.rotation / season / terrain / frameRecords / turn",
+    "horse.comments.current / oneWeekBefore",
+    "horse.sourceStyles.profile / recentRuns / pedigree.sourceStyles"
+  ],
+  "rawPreservedWithoutUnverifiedInterpretation": [
+    "T:U（同コース・近距離最高タイムの原データ）",
+    "AJ:AK（最高上がり3F・近5走平均3F）",
+    "AL:AM（連対率等）",
+    "AN:AR（頭数別・人気別）",
+    "AX:AY（出遅れ率以外の連対実績。出遅れ率は正規化済み）",
+    "AZ:BC（連対脚質・最近5走）",
+    "BD:BI（騎手・調教師・種牡馬の成績）"
+  ],
+  "unresolved": [
+    "race.direction：Excel内に明示値がないためnull。右回り・左回り両方の成績はDATAタブ内に保持。",
+    "DATAの上記raw-only項目：元セル値・セル番地をsourceRaw.dataBlock.rowsに保持。06でJSON表示先が確定していないため推測変換しない。"
+  ],
+  "styleRules": [
+    "#E8E8C8背景と灰色背景は無色扱い",
+    "文字色は明示RGBを保持（黒色を含む）",
+    "テーマ色はCSS色へ推測変換しない",
+    "色は基本情報・血統・近3走の対象セルだけに保持"
+  ]
+}
