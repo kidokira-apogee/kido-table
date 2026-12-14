@@ -1,0 +1,52 @@
+name: Transfer data validation
+on:
+  push:
+    branches:
+      - transfer-test-real-b64-20261215
+    paths:
+      - transfer-test/2026-12-06-chukyo-8races-full.b64
+      - .github/workflows/transfer-data-validation.yml
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode gzip and validate JSON
+        run: |
+          python - <<'PY'
+          import base64, gzip, json
+          from pathlib import Path
+
+          path = Path("transfer-test/2026-12-06-chukyo-8races-full.b64")
+          encoded = path.read_text(encoding="utf-8")
+          raw = base64.b64decode(encoded, validate=True)
+          plain = gzip.decompress(raw)
+          data = json.loads(plain.decode("utf-8"))
+          races = data.get("races", [])
+          expected = {
+              "2026-12-06-chukyo-2",
+              "2026-12-06-chukyo-4",
+              "2026-12-06-chukyo-6",
+              "2026-12-06-chukyo-7",
+              "2026-12-06-chukyo-8",
+              "2026-12-06-chukyo-9",
+              "2026-12-06-chukyo-10",
+              "2026-12-06-chukyo-12",
+          }
+          actual = {r.get("id") for r in races}
+          assert len(encoded) == 211320, f"Unexpected Base64 length: {len(encoded)}"
+          assert len(raw) == 158490, f"Unexpected gzip length: {len(raw)}"
+          assert len(plain) == 3008149, f"Unexpected JSON length: {len(plain)}"
+          assert len(races) == 8, f"Unexpected race count: {len(races)}"
+          assert actual == expected, f"Race ID mismatch: {actual ^ expected}"
+          print("BASE64_CHARS", len(encoded))
+          print("GZIP_BYTES", len(raw))
+          print("JSON_BYTES", len(plain))
+          print("JSON_PARSE", "OK")
+          print("RACE_COUNT", len(races))
+          print("RACE_IDS", ",".join(sorted(actual)))
+          print("HORSE_ARRAY_KEYS", {
+              k: sum(len(r.get(k, [])) for r in races if isinstance(r.get(k), list))
+              for k in ("horses", "entries", "runners")
+          })
+          PY
