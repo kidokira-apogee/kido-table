@@ -1,0 +1,35 @@
+name: Transfer data validation
+on:
+  push:
+    branches:
+      - transfer-test-real-b64-20261215
+    paths:
+      - 'transfer-test/2026-12-06-chukyo-8races-full.b64'
+      - '.github/workflows/transfer-data-validation.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode gzip and validate JSON
+        run: |
+          python - <<'PY'
+          import base64, gzip, json
+          from pathlib import Path
+          encoded = Path("transfer-test/2026-12-06-chukyo-8races-full.b64").read_text(encoding="utf-8")
+          raw = base64.b64decode(encoded, validate=True)
+          plain = gzip.decompress(raw)
+          data = json.loads(plain.decode("utf-8"))
+          races = data.get("races", [])
+          print("BASE64_CHARS", len(encoded))
+          print("GZIP_BYTES", len(raw))
+          print("JSON_BYTES", len(plain))
+          print("JSON_PARSE", "OK")
+          print("TOP_LEVEL_KEYS", list(data.keys())[:30])
+          print("RACE_COUNT", len(races) if isinstance(races, list) else type(races).__name__)
+          if isinstance(races, list) and races:
+              print("FIRST_RACE_KEYS", list(races[0].keys())[:50] if isinstance(races[0], dict) else type(races[0]).__name__)
+              print("FIRST_RACE_SAMPLE", json.dumps(races[0], ensure_ascii=False)[:3000])
+          PY
