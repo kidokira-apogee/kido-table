@@ -2,6 +2,7 @@
 
 ## 運用ドキュメント
 
+- [最初に読む案内（START HERE）](docs/START_HERE.md)
 - [GitHubデータ転送・公開プロトコル](docs/TRANSFER_PROTOCOL.md)
 - [データ受領後の作業プロンプト生成手順（2026-11-04）](docs/データ受領後の作業プロンプト生成手順_2026-11-04.md)
 
