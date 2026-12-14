@@ -4,7 +4,8 @@ on:
     branches:
       - transfer-test-real-b64-20261215
     paths:
-      - 'transfer-test/parts/**'
+      - 'data/races/index.json'
+      - 'data/races/transfer-test-*.b64'
       - '.github/workflows/transfer-data-validation.yml'
 permissions:
   contents: read
@@ -16,41 +17,44 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Verify exact browser decompression path
+      - name: Load manifest, restore parts and validate browser-compatible JSON
         run: |
           node --input-type=module <<'JS'
           import { readFile } from 'node:fs/promises';
           import assert from 'node:assert/strict';
-          const names = [
-            "2026-12-06-chukyo-8races-part01.b64",
-            "2026-12-06-chukyo-8races-part02.b64",
-            "2026-12-06-chukyo-8races-part03.b64",
-            "2026-12-06-chukyo-8races-part04.b64",
-            "2026-12-06-chukyo-8races-part05.b64"
-          ];
-          const parts = await Promise.all(names.map(n => readFile("transfer-test/parts/" + n, "utf8")));
-          const encoded = parts.map(x => x.trim()).join("");
-          const binary = atob(encoded);
-          const compressed = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i++) compressed[i] = binary.charCodeAt(i);
-          const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
-          const data = await new Response(stream).json();
-          const races = data.races || [];
-          const ids = new Set(races.map(x => x?.race?.id));
-          const expected = [
+          const manifest = JSON.parse(await readFile("data/races/index.json", "utf8"));
+          const expectedIds = [
             "2026-12-06-chukyo-2", "2026-12-06-chukyo-4",
             "2026-12-06-chukyo-6", "2026-12-06-chukyo-7",
             "2026-12-06-chukyo-8", "2026-12-06-chukyo-9",
             "2026-12-06-chukyo-10", "2026-12-06-chukyo-12"
           ];
+          const entries = manifest.races.filter(x => expectedIds.includes(x.id));
+          assert.equal(entries.length, 8);
+          const partNames = entries[0].fileParts;
+          assert.equal(partNames.length, 5);
+          for (const entry of entries) assert.deepEqual(entry.fileParts, partNames);
+          const partTexts = await Promise.all(partNames.map(name => readFile("data/races/" + name, "utf8")));
+          const encoded = partTexts.map(x => x.trim()).join("");
+          const binary = atob(encoded);
+          const compressed = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) compressed[i] = binary.charCodeAt(i);
+          const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+          const batch = await new Response(stream).json();
+          const byId = new Map((batch.races || []).map(x => [x?.race?.id, x]));
+          for (const entry of entries) {
+            const race = byId.get(entry.id);
+            assert.ok(race, "missing race " + entry.id);
+            assert.equal(race.horses.length, entry.horseCount, "horse count mismatch " + entry.id);
+          }
           assert.equal(encoded.length, 211320);
           assert.equal(compressed.length, 158490);
-          assert.equal(races.length, 8);
-          assert.deepEqual([...ids].sort(), expected.sort());
+          assert.equal(batch.races.length, 8);
+          console.log("MANIFEST_PARSE", "OK");
+          console.log("MANIFEST_ENTRIES", entries.length);
+          console.log("FILE_PARTS", partNames.length);
           console.log("BROWSER_API_PATH", "OK");
-          console.log("PART_COUNT", parts.length);
           console.log("BASE64_CHARS", encoded.length);
           console.log("GZIP_BYTES", compressed.length);
-          console.log("RACE_COUNT", races.length);
-          console.log("RACE_IDS", [...ids].sort().join(","));
+          console.log("RACE_ID_AND_HORSE_COUNTS", "OK");
           JS
