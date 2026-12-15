@@ -34,6 +34,11 @@ class ConverterRuleTests(unittest.TestCase):
         self.assertEqual(race["weightType"], "別定")
         self.assertEqual(race["direction"], "右")
 
+    def test_all_jra_venue_directions_are_mapped(self):
+        expected = {"札幌":"右", "函館":"右", "福島":"右", "新潟":"左", "東京":"左", "中山":"右", "中京":"左", "京都":"右", "阪神":"右", "小倉":"右"}
+        self.assertEqual(converter.DIRECTIONS, expected)
+        self.assertEqual(set(converter.VENUES), set(expected))
+
     def test_actual_frame_number_validation(self):
         self.assertTrue(converter.valid_frame(1))
         self.assertTrue(converter.valid_frame(8))
