@@ -14,6 +14,13 @@ def rgb_hex(color):
     raw = str(color.rgb or "")
     if len(raw) == 8: raw = raw[-6:]
     return "#" + raw.upper() if re.fullmatch(r"[0-9A-Fa-f]{6}", raw) else None
+def font_color_signature(cell):
+    color = cell.font.color
+    if color is None: return None
+    if color.type == "rgb": return ("rgb", color.rgb, color.tint)
+    if color.type == "theme": return ("theme", color.theme, color.tint)
+    if color.type == "indexed": return ("indexed", color.indexed, color.tint)
+    return (color.type, str(color), color.tint)
 def style(cell):
     result = {}
     if cell.fill.fill_type:
@@ -133,9 +140,14 @@ def build_race(ws):
         # Column F explicitly identifies the jockey affiliation. In the supplied workbook,
         # the trainer cell (G) mirrors that affiliation through its source font color for all
         # 181 horses; retain the affiliation as separate profile fields for both display labels.
+        affiliation=val(ws.cell(row,6).value)
+        if affiliation in (None, ""):
+            errors.append(f"missing jockey/trainer affiliation {hn}")
+        if font_color_signature(ws.cell(row,6)) != font_color_signature(ws.cell(row,7)):
+            errors.append(f"jockey/trainer affiliation color mismatch {hn}")
         profile={"sexAge":val(ws.cell(row,3).value),"handicapWeight":val(ws.cell(row,4).value),
-          "jockeyRaw":val(ws.cell(row,5).value),"jockeyAffiliation":val(ws.cell(row,6).value),
-          "trainer":val(ws.cell(row,7).value),"trainerAffiliation":val(ws.cell(row,6).value)}
+          "jockeyRaw":val(ws.cell(row,5).value),"jockeyAffiliation":affiliation,
+          "trainer":val(ws.cell(row,7).value),"trainerAffiliation":affiliation}
         ps={}
         for k,c in [("horseNumber",1),("horseName",2),("sexAge",3),("handicapWeight",4),("jockeyRaw",5),("trainer",7)]:
             z=style(ws.cell(row,c))
@@ -169,6 +181,8 @@ def build_race(ws):
         comments_obj={"current":{"text":c.get("current"),"isIchioshi":c.get("isIchioshi",False)}}
         if c.get("oneWeekBefore") is not None: comments_obj["oneWeekBefore"]={"text":c["oneWeekBefore"]}
         all_record=next((x for x in tabs["detail"]["overall"] if x["label"]=="全着"),None)
+        if race.get("direction") not in ("右","左"):
+            errors.append(f"unknown venue direction {hn}: {race.get('direction')}")
         turn_label=(race["direction"] + "回") if race.get("direction") in ("右","左") else None
         turn_record=next((x for x in tabs["conditions"]["turn"] if x["label"]==turn_label),None) if turn_label else None
         if turn_label and turn_record is None:
