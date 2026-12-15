@@ -1,0 +1,22 @@
+name: Standalone converter rule tests
+
+on:
+  push:
+    branches:
+      - excel-conversion-fixes-20261215
+    paths:
+      - 'conversion-tests/20261213-standalone/convert_excel.py'
+      - 'conversion-tests/test_converter_rules.py'
+      - '.github/workflows/converter-rule-tests.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - run: python -m py_compile conversion-tests/20261213-standalone/convert_excel.py
+      - run: python -m unittest discover -s conversion-tests -p 'test_*.py' -v
