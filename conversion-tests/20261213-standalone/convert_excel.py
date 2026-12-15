@@ -21,6 +21,14 @@ def font_color_signature(cell):
     if color.type == "theme": return ("theme", color.theme, color.tint)
     if color.type == "indexed": return ("indexed", color.indexed, color.tint)
     return (color.type, str(color), color.tint)
+def affiliation_fields(ws, row):
+    affiliation = val(ws.cell(row,6).value)
+    valid = affiliation not in (None, "") and font_color_signature(ws.cell(row,6)) == font_color_signature(ws.cell(row,7))
+    return {"jockeyAffiliation": affiliation, "trainerAffiliation": affiliation}, valid
+def select_turn_record(turn_rows, direction):
+    if direction not in ("右", "左"): return None
+    label = direction + "回"
+    return next((x for x in turn_rows if x.get("label") == label), None)
 def style(cell):
     result = {}
     if cell.fill.fill_type:
@@ -140,14 +148,11 @@ def build_race(ws):
         # Column F explicitly identifies the jockey affiliation. In the supplied workbook,
         # the trainer cell (G) mirrors that affiliation through its source font color for all
         # 181 horses; retain the affiliation as separate profile fields for both display labels.
-        affiliation=val(ws.cell(row,6).value)
-        if affiliation in (None, ""):
-            errors.append(f"missing jockey/trainer affiliation {hn}")
-        if font_color_signature(ws.cell(row,6)) != font_color_signature(ws.cell(row,7)):
-            errors.append(f"jockey/trainer affiliation color mismatch {hn}")
+        affiliations, affiliation_valid = affiliation_fields(ws,row)
+        if not affiliation_valid:
+            errors.append(f"missing or inconsistent jockey/trainer affiliation {hn}")
         profile={"sexAge":val(ws.cell(row,3).value),"handicapWeight":val(ws.cell(row,4).value),
-          "jockeyRaw":val(ws.cell(row,5).value),"jockeyAffiliation":affiliation,
-          "trainer":val(ws.cell(row,7).value),"trainerAffiliation":affiliation}
+          "jockeyRaw":val(ws.cell(row,5).value),"trainer":val(ws.cell(row,7).value), **affiliations}
         ps={}
         for k,c in [("horseNumber",1),("horseName",2),("sexAge",3),("handicapWeight",4),("jockeyRaw",5),("trainer",7)]:
             z=style(ws.cell(row,c))
@@ -184,7 +189,7 @@ def build_race(ws):
         if race.get("direction") not in ("右","左"):
             errors.append(f"unknown venue direction {hn}: {race.get('direction')}")
         turn_label=(race["direction"] + "回") if race.get("direction") in ("右","左") else None
-        turn_record=next((x for x in tabs["conditions"]["turn"] if x["label"]==turn_label),None) if turn_label else None
+        turn_record=select_turn_record(tabs["conditions"]["turn"],race.get("direction"))
         if turn_label and turn_record is None:
             errors.append(f"missing {turn_label} DATA record {hn}")
         if turn_record and (not isinstance(turn_record.get("record"),list) or len(turn_record["record"])!=4):
