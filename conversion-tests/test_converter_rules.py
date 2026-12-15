@@ -10,6 +10,7 @@ converter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(converter)
 
 class ConverterRuleTests(unittest.TestCase):
+    # Regression coverage for the 2026-12-16 affiliation and turn-display rules.
     def test_a3_fallback_title_and_course_direction(self):
         wb = openpyxl.Workbook()
         ws = wb.active
