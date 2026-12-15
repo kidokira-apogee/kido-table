@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - converter-frame-validation-20261215
+      - rules-jockey-trainer-turn-20261216
     paths:
       - 'conversion-tests/20261213-standalone/convert_excel.py'
       - 'conversion-tests/test_converter_rules.py'
