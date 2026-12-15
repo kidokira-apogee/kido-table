@@ -130,9 +130,12 @@ def build_race(ws):
         hn=int(hn); frame,tabs,late,raw=data_block(ws,hn)
         if not raw["rows"] or raw["rows"][0]["cells"].get("B")!=hn: errors.append(f"DATA mismatch {hn}")
         if not valid_frame(frame): errors.append(f"invalid or missing frame number {hn}: {frame}")
+        # Column F explicitly identifies the jockey affiliation. In the supplied workbook,
+        # the trainer cell (G) mirrors that affiliation through its source font color for all
+        # 181 horses; retain the affiliation as separate profile fields for both display labels.
         profile={"sexAge":val(ws.cell(row,3).value),"handicapWeight":val(ws.cell(row,4).value),
-          "jockeyRaw":val(ws.cell(row,5).value),"trainer":val(ws.cell(row,7).value),
-          "trainerAffiliation":val(ws.cell(row,6).value)}
+          "jockeyRaw":val(ws.cell(row,5).value),"jockeyAffiliation":val(ws.cell(row,6).value),
+          "trainer":val(ws.cell(row,7).value),"trainerAffiliation":val(ws.cell(row,6).value)}
         ps={}
         for k,c in [("horseNumber",1),("horseName",2),("sexAge",3),("handicapWeight",4),("jockeyRaw",5),("trainer",7)]:
             z=style(ws.cell(row,c))
@@ -166,9 +169,15 @@ def build_race(ws):
         comments_obj={"current":{"text":c.get("current"),"isIchioshi":c.get("isIchioshi",False)}}
         if c.get("oneWeekBefore") is not None: comments_obj["oneWeekBefore"]={"text":c["oneWeekBefore"]}
         all_record=next((x for x in tabs["detail"]["overall"] if x["label"]=="全着"),None)
+        turn_label=(race["direction"] + "回") if race.get("direction") in ("右","左") else None
+        turn_record=next((x for x in tabs["conditions"]["turn"] if x["label"]==turn_label),None) if turn_label else None
+        if turn_label and turn_record is None:
+            errors.append(f"missing {turn_label} DATA record {hn}")
+        if turn_record and (not isinstance(turn_record.get("record"),list) or len(turn_record["record"])!=4):
+            errors.append(f"invalid {turn_label} DATA record {hn}")
         horses.append({"horseNumber":hn,"horseName":str(name),"frameNumber":frame,"profile":profile,
           "pedigree":pedigree,"recentRuns":runs,
-          "topSummary":{"allRecord":all_record,"turnRecord":None,"lateStartRate":late},
+          "topSummary":{"allRecord":all_record,"turnRecord":turn_record,"lateStartRate":late},
           "dataTabs":tabs,"comments":comments_obj,"sourceStyles":{"profile":ps,"recentRuns":[run_styles[i] for i in range(3) if run_exists(run(ws,row,i))]},
           "sourceRaw":{"dataBlock":raw},
           "sourceAudit":{"commentHeader":c.get("header"),"commentSignatureAudit":c.get("audit",[])}})
