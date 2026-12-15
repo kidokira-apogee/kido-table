@@ -5,6 +5,7 @@ from collections import Counter
 import openpyxl
 
 VENUES = {"中山": "nakayama", "阪神": "hanshin", "中京": "chukyo"}
+DIRECTIONS = {"札幌":"右", "函館":"右", "福島":"右", "新潟":"左", "東京":"左", "中山":"右", "中京":"左", "京都":"右", "阪神":"右", "小倉":"右"}
 def sha256_bytes(data): return hashlib.sha256(data).hexdigest()
 def git_blob_sha(data): return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 def val(v): return None if v is None else v
@@ -25,8 +26,9 @@ def style(cell):
     if fg: result["textColor"] = fg
     return result or None
 def sparse_row(ws, row):
+    # BD:BI contain non-display jockey/trainer/sire statistics; exclude them from JSON.
     return {"row": row, "cells": {openpyxl.utils.get_column_letter(c): val(ws.cell(row,c).value)
-        for c in range(1,91) if ws.cell(row,c).value is not None}}
+        for c in range(1,91) if c not in range(56,62) and ws.cell(row,c).value is not None}}
 def parse_race(ws):
     h = str(ws["A1"].value or "")
     dm = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", h)
@@ -37,18 +39,23 @@ def parse_race(ws):
     raw_title = str(ws["A2"].value or "")
     nm = re.search(r"【(.*?)Ｒ】", raw_title)
     no = int(unicodedata.normalize("NFKC", nm.group(1))) if nm else None
-    name = re.sub(r"^.*?】", "", raw_title).strip()
+    special_name = re.sub(r"^.*?】", "", raw_title).strip()
     condition = str(ws["A3"].value or "").strip()
     cm = re.search(r"(ダート|芝)\s*(\d{3,4})m", condition)
     wt = re.search(r"\((定量|ハンデ|別定|馬齢)\)", condition)
-    label = condition[:cm.start()].strip() if cm else condition
-    if wt: label = label.replace(f"({wt.group(1)})", "", 1).strip()
+    pre_course = condition[:cm.start()].strip() if cm else condition
+    base_match = re.match(r"^(.*?)(?=\(|\[|\s|$)", pre_course)
+    base_title = base_match.group(1).strip() if base_match else pre_course
+    name = special_name or base_title
+    class_label = pre_course[len(base_title):].strip() if pre_course.startswith(base_title) else ""
+    if wt:
+        class_label = class_label.replace(f"({wt.group(1)})", "", 1).strip()
     return {"id":f"test-{date}-{VENUES.get(venue,'unknown')}-{no}","date":date,"venue":venue,
         "raceNumber":no,"name":name,"surface":cm.group(1) if cm else None,
-        "distanceM":int(cm.group(2)) if cm else None,"direction":None,
+        "distanceM":int(cm.group(2)) if cm else None,"direction":DIRECTIONS.get(venue),
         "fieldSize":int(fm.group(1)) if fm else None,"meetingLabel":meeting.group(0) if meeting else None,
         "startTime":tm.group(1) if tm else None,"weightType":wt.group(1) if wt else None,
-        "classLabel":label,"conditionRaw":condition,"sourceHeader":h}
+        "classLabel":class_label,"conditionRaw":condition,"sourceHeader":h}
 def run(ws,row,i):
     starts=[8,34,60]; pass_starts=[29,55,81]; style_cols=[33,59,85]; base=starts[i]
     offsets={"dateRaw":0,"courseRaw":1,"ageClass":2,"class":3,"raceName":4,"weight":5,
@@ -58,6 +65,8 @@ def run(ws,row,i):
     x["passingOrder"]=[val(ws.cell(row,pass_starts[i]+j).value) for j in range(4)]
     x["runningStyleRaw"]=val(ws.cell(row,style_cols[i]).value); x["label"]=["前走","2走前","3走前"][i]
     return x
+def run_exists(x):
+    return any(x.get(k) not in (None, "") for k in ("dateRaw", "courseRaw", "raceName", "jockey", "finish"))
 def item(label, values, source_label=None):
     if label is None or str(label).strip()=="": return None
     x={"label":str(label).strip(),"record":[val(v) for v in values]}
@@ -101,8 +110,13 @@ def comments(ws):
             raw=str(b); is_week=raw.startswith("【１週前コメント】")
             body=raw[len("【１週前コメント】"):] if is_week else raw
             kind="oneWeekBefore" if is_week else "current"
-            m=re.search(r"\s*[\(（]([^()（）\r\n]{1,20}記者)[\)）]\s*$",body)
-            removed=m.group(1) if m else ""; cleaned=body[:m.start()].rstrip() if m else body
+            m=re.search(r"[\(（]([^()（）\r\n]{1,20}記者)[\)）]\s*$",body)
+            trailing = re.search(r"[\(（][^()（）\r\n]*記者[^()（）\r\n]*[\)）]\s*$",body)
+            if trailing and not m:
+                groups[current]["signatureAmbiguous"] = True
+                groups[current]["audit"].append({"kind":kind,"raw":raw,"error":"ambiguous reporter signature"})
+                continue
+            removed=m.group(1) if m else ""; cleaned=body[:m.start()] if m else body
             groups[current][kind]=cleaned
             groups[current]["audit"].append({"kind":kind,"raw":raw,"cleaned":cleaned,"removedSignature":removed})
     return groups
@@ -129,7 +143,9 @@ def build_race(ws):
           "sourceStyles":peds}
         runs=[]; run_styles=[]; starts=[8,34,60]; pass_starts=[29,55,81]; style_cols=[33,59,85]
         for i in range(3):
-            runs.append(run(ws,row,i)); base=starts[i]; sm={}
+            run_data=run(ws,row,i)
+            if run_exists(run_data): runs.append(run_data)
+            base=starts[i]; sm={}
             cm={"dateRaw":base,"courseRaw":base+1,"ageClass":base+2,"class":base+3,"raceName":base+4,
               "weight":base+5,"jockey":base+6,"bodyWeight":base+7,"bodyWeightChange":base+8,"going":base+9,
               "fieldSize":base+11,"horseNumber":base+12,"popularity":base+13,"finish":base+14,"margin":base+15,
@@ -143,13 +159,14 @@ def build_race(ws):
             if z: sm["runningStyleRaw"]=z
             run_styles.append(sm)
         c=cg.get(hn,{})
+        if c.get("signatureAmbiguous"): errors.append(f"ambiguous comment signature {hn}")
         comments_obj={"current":{"text":c.get("current"),"isIchioshi":c.get("isIchioshi",False)}}
         if c.get("oneWeekBefore") is not None: comments_obj["oneWeekBefore"]={"text":c["oneWeekBefore"]}
         all_record=next((x for x in tabs["detail"]["overall"] if x["label"]=="全着"),None)
         horses.append({"horseNumber":hn,"horseName":str(name),"frameNumber":frame,"profile":profile,
           "pedigree":pedigree,"recentRuns":runs,
           "topSummary":{"allRecord":all_record,"turnRecord":None,"lateStartRate":late},
-          "dataTabs":tabs,"comments":comments_obj,"sourceStyles":{"profile":ps,"recentRuns":run_styles},
+          "dataTabs":tabs,"comments":comments_obj,"sourceStyles":{"profile":ps,"recentRuns":[run_styles[i] for i in range(3) if run_exists(run(ws,row,i))]},
           "sourceRaw":{"dataBlock":raw},
           "sourceAudit":{"commentHeader":c.get("header"),"commentSignatureAudit":c.get("audit",[])}})
     if set(cg)!=set(range(1,n+1)): errors.append("comment horse number set mismatch")
