@@ -65,6 +65,8 @@ def run(ws,row,i):
     x["passingOrder"]=[val(ws.cell(row,pass_starts[i]+j).value) for j in range(4)]
     x["runningStyleRaw"]=val(ws.cell(row,style_cols[i]).value); x["label"]=["前走","2走前","3走前"][i]
     return x
+def valid_frame(frame):
+    return isinstance(frame, (int, float)) and math.isfinite(frame) and float(frame).is_integer() and 1 <= int(frame) <= 8
 def run_exists(x):
     return any(x.get(k) not in (None, "") for k in ("dateRaw", "courseRaw", "raceName", "jockey", "finish"))
 def item(label, values, source_label=None):
@@ -127,6 +129,7 @@ def build_race(ws):
         if not isinstance(hn,(int,float)) or not name: errors.append(f"missing horse row {row}"); continue
         hn=int(hn); frame,tabs,late,raw=data_block(ws,hn)
         if not raw["rows"] or raw["rows"][0]["cells"].get("B")!=hn: errors.append(f"DATA mismatch {hn}")
+        if not valid_frame(frame): errors.append(f"invalid or missing frame number {hn}: {frame}")
         profile={"sexAge":val(ws.cell(row,3).value),"handicapWeight":val(ws.cell(row,4).value),
           "jockeyRaw":val(ws.cell(row,5).value),"trainer":val(ws.cell(row,7).value),
           "trainerAffiliation":val(ws.cell(row,6).value)}
