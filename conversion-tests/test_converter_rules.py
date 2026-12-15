@@ -34,6 +34,14 @@ class ConverterRuleTests(unittest.TestCase):
         self.assertEqual(race["weightType"], "別定")
         self.assertEqual(race["direction"], "右")
 
+    def test_actual_frame_number_validation(self):
+        self.assertTrue(converter.valid_frame(1))
+        self.assertTrue(converter.valid_frame(8))
+        self.assertFalse(converter.valid_frame(None))
+        self.assertFalse(converter.valid_frame(0))
+        self.assertFalse(converter.valid_frame(9))
+        self.assertFalse(converter.valid_frame(1.5))
+
     def test_empty_recent_run_is_omitted(self):
         self.assertFalse(converter.run_exists({"dateRaw": None, "courseRaw": None, "raceName": None, "jockey": None, "finish": None}))
         self.assertTrue(converter.run_exists({"dateRaw": "2026.12.01"}))

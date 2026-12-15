@@ -3,7 +3,7 @@ name: Standalone converter rule tests
 on:
   push:
     branches:
-      - excel-conversion-fixes-20261215
+      - converter-frame-validation-20261215
     paths:
       - 'conversion-tests/20261213-standalone/convert_excel.py'
       - 'conversion-tests/test_converter_rules.py'
