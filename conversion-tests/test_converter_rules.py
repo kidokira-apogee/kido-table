@@ -74,6 +74,11 @@ class ConverterRuleTests(unittest.TestCase):
         self.assertEqual(groups[1]["current"], "本文末尾の空白  ")
         self.assertEqual(groups[1]["audit"][0]["removedSignature"], "藤井記者")
 
+    def test_comment_header_matches_horse_name_and_ichioshi_prefix(self):
+        self.assertTrue(converter.comment_header_matches("サンヴィクトワール【武井亮厩舎】", "サンヴィクトワール"))
+        self.assertTrue(converter.comment_header_matches("【イチ押し】サンヴィクトワール【武井亮厩舎】", "サンヴィクトワール"))
+        self.assertFalse(converter.comment_header_matches("【イチ押し】別の馬【武井亮厩舎】", "サンヴィクトワール"))
+
     def test_jockey_and_trainer_affiliation_are_separate_fields(self):
         wb = openpyxl.Workbook()
         ws = wb.active
