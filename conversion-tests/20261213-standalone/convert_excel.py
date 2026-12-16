@@ -137,6 +137,9 @@ def comments(ws):
             groups[current][kind]=cleaned
             groups[current]["audit"].append({"kind":kind,"raw":raw,"cleaned":cleaned,"removedSignature":removed})
     return groups
+def comment_header_matches(header, horse_name):
+    normalized = re.sub(r"^【イチ押し】", "", str(header or ""))
+    return normalized.startswith(str(horse_name) + "【")
 def build_race(ws):
     race=parse_race(ws); n=race["fieldSize"]; cg=comments(ws); horses=[]; errors=[]
     for row in range(5,5+n):
@@ -182,6 +185,8 @@ def build_race(ws):
             if z: sm["runningStyleRaw"]=z
             run_styles.append(sm)
         c=cg.get(hn,{})
+        if not c.get("header") or not comment_header_matches(c["header"], str(name)):
+            errors.append(f"comment horse name mismatch {hn}: {name}")
         if c.get("signatureAmbiguous"): errors.append(f"ambiguous comment signature {hn}")
         comments_obj={"current":{"text":c.get("current"),"isIchioshi":c.get("isIchioshi",False)}}
         if c.get("oneWeekBefore") is not None: comments_obj["oneWeekBefore"]={"text":c["oneWeekBefore"]}
