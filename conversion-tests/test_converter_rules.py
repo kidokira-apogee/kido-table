@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import unittest
 import openpyxl
+from openpyxl.styles import Font
 
 SCRIPT = Path(__file__).parent / "20261213-standalone" / "convert_excel.py"
 spec = importlib.util.spec_from_file_location("converter", SCRIPT)
@@ -9,6 +10,7 @@ converter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(converter)
 
 class ConverterRuleTests(unittest.TestCase):
+    # Regression coverage for the 2026-12-16 affiliation and turn-display rules.
     def test_a3_fallback_title_and_course_direction(self):
         wb = openpyxl.Workbook()
         ws = wb.active
@@ -71,6 +73,53 @@ class ConverterRuleTests(unittest.TestCase):
         groups = converter.comments(ws)
         self.assertEqual(groups[1]["current"], "本文末尾の空白  ")
         self.assertEqual(groups[1]["audit"][0]["removedSignature"], "藤井記者")
+
+    def test_comment_header_matches_horse_name_and_ichioshi_prefix(self):
+        self.assertTrue(converter.comment_header_matches("サンヴィクトワール【武井亮厩舎】", "サンヴィクトワール"))
+        self.assertTrue(converter.comment_header_matches("【イチ押し】サンヴィクトワール【武井亮厩舎】", "サンヴィクトワール"))
+        self.assertFalse(converter.comment_header_matches("【イチ押し】別の馬【武井亮厩舎】", "サンヴィクトワール"))
+
+    def test_jockey_and_trainer_affiliation_are_separate_fields(self):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws["F5"] = "美浦"
+        fields, valid = converter.affiliation_fields(ws, 5)
+        self.assertTrue(valid)
+        self.assertEqual(fields["jockeyAffiliation"], "美浦")
+        self.assertEqual(fields["trainerAffiliation"], "美浦")
+
+    def test_affiliation_color_mismatch_is_invalid(self):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws["F5"] = "美浦"
+        ws["F5"].font = Font(color="FF0000FF")
+        fields, valid = converter.affiliation_fields(ws, 5)
+        self.assertFalse(valid)
+        self.assertEqual(fields["jockeyAffiliation"], "美浦")
+        self.assertEqual(fields["trainerAffiliation"], "美浦")
+
+    def test_turn_record_is_selected_by_race_direction(self):
+        turns = [
+            {"label": "右回", "record": [1, 2, 3, 4]},
+            {"label": "左回", "record": [5, 6, 7, 8]},
+        ]
+        self.assertEqual(converter.select_turn_record(turns, "右"), turns[0])
+        self.assertEqual(converter.select_turn_record(turns, "左"), turns[1])
+        self.assertIsNone(converter.select_turn_record(turns, None))
+
+    def test_data_block_keeps_both_turn_records(self):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws["A32"] = 1
+        ws["B32"] = 1
+        ws["AE34"] = "右回"
+        ws["AF34"], ws["AG34"], ws["AH34"], ws["AI34"] = 1, 2, 3, 4
+        ws["AE35"] = "左回"
+        ws["AF35"], ws["AG35"], ws["AH35"], ws["AI35"] = 5, 6, 7, 8
+        _, tabs, _, _ = converter.data_block(ws, 1)
+        self.assertEqual(len(tabs["conditions"]["turn"]), 2)
+        self.assertEqual(converter.select_turn_record(tabs["conditions"]["turn"], "右")["record"], [1, 2, 3, 4])
+        self.assertEqual(converter.select_turn_record(tabs["conditions"]["turn"], "左")["record"], [5, 6, 7, 8])
 
 if __name__ == "__main__":
     unittest.main()
