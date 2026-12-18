@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="telephone=no" name="format-detection"/>
+<meta content="#123b2b" name="theme-color"/>
+<title>木戸表 電子版</title>
+<style>
+:root{
+ --forest:#123b2b;--forest2:#1b5940;--leaf:#32845b;--mint:#dff1e4;--paper:#f2f6f0;--card:#fff;--ink:#17251e;--muted:#66766d;--line:#d7e2d9;
+ --race1:#ff8080;--race2:#80ffff;--race3:#80ff80;--red:#c51f35;--redbg:#ffe5e9;
+ --pink:#ffc0ff;--green:#00ff00;--cyan:#00ffff;--yellow:#ffff00;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#e9e2f1 0,#f4f0f8 230px,#f7f5fa 100%);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.35}
+.page{max-width:1120px;margin:0 auto;padding:0 12px 30px}
+.racehead{margin:10px 0 10px;border-radius:16px;overflow:hidden;background:linear-gradient(115deg,#103b29 0%,#1c5c3d 54%,#2b7952 100%);color:#fff;box-shadow:0 6px 18px #113a2824;position:relative}
+.racehead:after{content:"";position:absolute;right:-72px;top:-112px;width:235px;height:235px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 20px #ffffff0b,0 0 0 42px #ffffff09}
+.head-inner{position:relative;z-index:1;padding:13px 17px 14px}
+.date-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:#d5ebdc;font-size:10px;font-weight:700;letter-spacing:.025em}
+.dot{width:3px;height:3px;border-radius:50%;background:#a8d9b8;display:inline-block}
+.title-line{display:flex;align-items:baseline;gap:9px;margin:6px 0 3px;flex-wrap:wrap}
+.race-no{font-size:12px;font-weight:900;color:#bee4ca;letter-spacing:.08em}
+.race-title{font-size:clamp(22px,4vw,31px);line-height:1.08;font-weight:950;letter-spacing:.045em}
+.race-subtitle{font-size:11px;font-weight:650;color:#e2f1e6;letter-spacing:.025em}
+.race-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.pill{padding:3px 8px;border-radius:999px;border:1px solid #ffffff36;background:#ffffff13;color:#f6fff8;font-size:9px;font-weight:750}
+.horse-card{background:#F3EDFA;border:1px solid #ddd2eb;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #33204412;margin-bottom:11px}
+.profile{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1.2fr);border-bottom:1px solid var(--line)}
+.profile-main{padding:11px 13px 9px;background:linear-gradient(120deg,#f5faf5,#fff)}
+.identity{display:grid;grid-template-columns:39px minmax(0,1fr);gap:9px;align-items:center}
+.number-wrap{display:flex;align-items:center;justify-content:center}
+.frame-no{width:31px;height:32px;border-radius:5px;border:1px solid #87958c;display:grid;place-items:center;font-size:15px;font-weight:950;line-height:1;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px #ffffff80}
+
+.frame-1{background:#fff;color:#222;border-color:#aab4ad}.frame-2{background:#171717;color:#fff;border-color:#171717}.frame-3{background:#e51f2a;color:#fff;border-color:#e51f2a}.frame-4{background:#1769c2;color:#fff;border-color:#1769c2}.frame-5{background:#ffdf25;color:#151515;border-color:#d2b516}.frame-6{background:#168447;color:#fff;border-color:#168447}.frame-7{background:#ed7d21;color:#111;border-color:#d56d1a}.frame-8{background:#f39ac7;color:#171717;border-color:#e58bb9}
+.horse-name{font-size:20px;font-weight:950;line-height:1.08;letter-spacing:.015em;color:maroon}
+.horse-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;font-size:9px;color:#5b6b61;font-weight:700}
+.horse-meta b{color:#25382d;font-weight:850}
+.horse-meta .sep{color:#9aa69e}
+.basics{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 0 48px;font-size:10px;line-height:1.3}
+.basic{display:flex;gap:4px;white-space:nowrap;min-width:0}.basic label{font-size:9px;color:#68786d;font-weight:700}.basic strong{font-size:10px;font-weight:850}.source-text{color:#000}.affiliation.miho{color:#c51f35!important}.affiliation.ritto{color:#2463b8!important}
+.pedigree{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:9px 12px;background:#fbfdfb}
+.pedigree-row{display:flex;align-items:center;gap:6px;min-width:0}
+.pedigree-row small{width:31px;flex:0 0 31px;font-size:9px;color:#27372e;font-weight:900}
+.pedigree-row strong{display:block;min-width:0;overflow-wrap:anywhere;border-radius:5px;padding:4px 7px;font-size:10px;line-height:1.25;font-weight:850;color:#171717}
+.pedigree-row .sire{background:var(--pink)}.pedigree-row .bms{background:var(--green)}
+.runs-section{padding:0 10px 9px}
+.runs-heading{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 6px}
+.runs-heading strong{font-size:11px;font-weight:950;color:#17432f;letter-spacing:.045em}
+.runs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.run{border:1px solid #d7e2d9;border-radius:9px;overflow:hidden;min-width:0;background:#fff}
+.run-head{display:flex;justify-content:space-between;align-items:center;padding:5px 7px;font-size:10px;font-weight:950;color:#18251e}
+.run:nth-child(1) .run-head{background:var(--race1)}.run:nth-child(2) .run-head{background:var(--race2)}.run:nth-child(3) .run-head{background:var(--race3)}
+.run-date{font-size:9px;font-weight:750;opacity:.85}.run-course{display:inline-block;font-weight:850;color:#53645a;border-radius:4px;padding:0 2px}.run-course.same-course{background:#ffe39a;color:#7a2d13;box-shadow:inset 0 -2px 0 #d68a18;padding:1px 4px}
+.run-summary{padding:6px 8px 5px;background:#f7faf7;border-bottom:1px solid #e3eae4;min-height:48px}
+.run-summary strong{display:block;font-size:11px;font-weight:900;line-height:1.2}.run-summary .run-course{display:inline-block;margin-top:2px;font-size:9px;line-height:1.2}.run-summary span:not(.run-course){display:block;margin-top:3px;font-size:8.5px;color:#54645a;font-weight:650;line-height:1.35}
+.run-summary span{display:block;margin-top:3px;font-size:8.5px;color:#54645a;font-weight:650;line-height:1.35}
+.run-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{padding:4px 2px 3px;text-align:center;border-right:1px solid #e7ece8;border-bottom:1px solid #e7ece8;min-width:0}
+.metric:nth-child(4n){border-right:0}
+.metric label{display:block;color:#69776e;font-size:7.5px;font-weight:750;white-space:nowrap;line-height:1.1}
+.metric b{display:block;margin-top:2px;font-size:10px;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
+.metric.gray,.metric.silver{background:transparent}.metric.yellow{background:#ffff00}.metric.aqua{background:#00ffff}.metric.lime{background:#00ff00}
+.run-passage{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;background:#f1f7f2;border-top:1px solid #e1ebe2;font-size:9px}
+.run-passage label{font-size:8px;color:#64736a;font-weight:750}.run-passage strong{font-weight:950;font-variant-numeric:tabular-nums}
+.data-section{margin:0 10px 9px;border:1px solid #d5e2d8;border-radius:11px;overflow:hidden;background:#fbfdfb}
+.data-head{padding:7px 10px;background:linear-gradient(90deg,#d9eee0,#eef7f0);border-bottom:1px solid #d5e2d8;color:#17432f}
+.data-head strong{font-size:12px;letter-spacing:.1em;font-weight:950}
+.data-existing{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px}
+.data-chip{background:#fff;border:1px solid #e0e9e2;border-radius:6px;padding:5px 3px;min-width:0;text-align:center}
+.data-chip small{display:block;font-size:8px;line-height:1.15;color:#65746a;font-weight:750;white-space:normal}
+.data-chip b{display:block;margin-top:2px;font-size:9px;font-weight:950;white-space:nowrap;font-variant-numeric:tabular-nums}
+.data-chip .positive{color:var(--red);background:var(--redbg);border-radius:4px;padding:1px 3px;display:inline-block}
+.data-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:0 7px 7px}
+.data-tab{appearance:none;flex:0 0 auto;border:1px solid #cbdacf;background:#fff;border-radius:999px;padding:5px 8px;color:#405549;font:800 9px system-ui;cursor:pointer;white-space:nowrap}
+.data-tab[aria-selected="true"]{background:#1d593c;color:#fff;border-color:#1d593c}
+.data-panel{display:none;padding:0 7px 8px}.data-panel.active{display:block}
+.panel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.panel-card{border:1px solid #dce7de;border-radius:8px;background:#fff;padding:7px 8px;min-width:0}
+.panel-card h4{margin:0 0 5px;padding-bottom:4px;border-bottom:1px solid #e5ece6;color:#355746;font-size:9px;font-weight:950}
+.stats{display:grid;grid-template-columns:1fr auto;gap:3px 6px;font-size:9px;align-items:center}
+.stats span{color:#53645a}.stats strong{font-size:9px;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}.stats strong.rate{display:inline-flex;gap:3px;align-items:center}.rate-hit{color:#c51f35!important;font-weight:950!important}
+.record.good{color:var(--red);background:var(--redbg);padding:1px 4px;border-radius:4px}
+.four-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:5px}
+.four-counts div{background:#f1f7f2;border-radius:5px;text-align:center;padding:4px 1px}
+.four-counts small{display:block;font-size:8px;color:#64746a}.four-counts b{font-size:10px;color:#234d35}
+.comments{margin:0 10px 10px;border:1px solid #d7e4d9;border-radius:10px;overflow:hidden;background:#fff}
+.comments-head{padding:7px 10px;background:#173f2e;color:#fff;font-weight:950;font-size:11px;letter-spacing:.035em}
+.comment-current{padding:8px 10px;background:#fff;border-bottom:1px solid #e3ebe4;font-size:10px;line-height:1.55}
+.comment-current::before,.stable-comment-body::before{content:"今回コメント";display:block;margin:0 0 4px;color:#526b5b;font-size:9px;font-weight:900}
+.comment-previous::before{content:"前走コメント";display:block;margin:0 0 4px;color:#526b5b;font-size:9px;font-weight:900}
+.stable-comment-previous::before{content:"1週間前コメント";display:block;margin:0 0 4px;color:#526b5b;font-size:9px;font-weight:900}
+.stable-comment-previous{display:block;margin:7px 0 0;padding:7px 0 0;border-top:1px solid #e3ebe4;color:#30483a;font-size:9.5px;line-height:1.55;overflow-wrap:anywhere}
+.stable-comment-body.is-ichioshi{background:#fff8d9;border:1px solid #efd98a;border-left:4px solid #e2b83f;border-radius:6px;padding:9px 10px}
+.comment-current b,.comment-previous b{color:#245b3d}
+.previous-result{padding:6px 10px 2px;background:#f5faf5;color:#53665a;font-size:9px;font-weight:800}
+.comment-previous{padding:3px 10px 8px;background:#f5faf5;font-size:9.5px;line-height:1.55;color:#30483a}
+@media(max-width:620px){
+ .page{padding:0 7px 20px}.racehead{margin:6px 0 7px;border-radius:12px}.head-inner{padding:10px 12px 11px}
+ .date-line{font-size:9px;gap:5px}.title-line{margin:4px 0 2px;gap:7px}.race-no{font-size:10px}.race-title{font-size:23px}.race-subtitle{font-size:9px}.race-pills{margin-top:6px;gap:4px}.pill{font-size:8px;padding:3px 6px}
+ .horse-card{border-radius:11px;margin-bottom:8px}.profile{grid-template-columns:1fr}.profile-main{padding:8px 9px 7px}.identity{grid-template-columns:30px minmax(0,1fr);gap:6px}.frame-no{width:25px;height:26px;font-size:12px}.horse-name{font-size:17px;white-space:nowrap}.horse-meta{font-size:8px;gap:3px;margin-top:3px}.basics{gap:7px;margin:6px 0 0 38px;font-size:8px}.basic label{font-size:8px}.basic strong{font-size:8.5px}
+ .pedigree{display:grid;grid-template-columns:1fr 1fr;padding:5px 8px;gap:5px;border-top:1px solid var(--line)}.pedigree-row{gap:4px}.pedigree-row small{width:25px;flex-basis:25px;font-size:8px}.pedigree-row strong{font-size:8px;padding:4px 5px}
+ .runs-section{padding:0 6px 7px}.runs-heading{padding:6px 1px 5px}.runs-heading strong{font-size:10px}.runs{grid-template-columns:1fr;gap:5px}.run{border-radius:7px}.run-head{padding:4px 7px;font-size:9px}.run-date{font-size:8px}.run-summary{padding:4px 7px 4px;min-height:0;display:flex;align-items:baseline;justify-content:space-between;gap:5px;flex-wrap:wrap}.run-summary strong{font-size:9.5px}.run-summary .run-course{font-size:8px;margin-top:0}.run-summary span:not(.run-course){font-size:8px;margin-top:0}.run-details{grid-template-columns:repeat(4,minmax(0,1fr))}.metric{padding:3px 1px 2px}.metric label{font-size:7px}.metric b{font-size:9px;margin-top:1px}.run-passage{padding:4px 7px;font-size:8px}.run-passage label{font-size:7px}
+ .data-section{margin:0 6px 7px;border-radius:8px}.data-head{padding:5px 8px}.data-head strong{font-size:10px}.data-existing{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px}.data-chip{padding:4px 1px;border-radius:5px}.data-chip small{font-size:7px;line-height:1.1}.data-chip b{font-size:8px;margin-top:2px}.data-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:0 5px 5px}.data-tab{width:100%;text-align:center;white-space:normal;line-height:1.15}.data-tab{font-size:8px;padding:4px 6px}.data-panel{padding:0 5px 6px}.panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.panel-card{padding:6px}.panel-card h4{font-size:8px;margin-bottom:4px}.stats{font-size:8px;gap:3px 4px}.stats strong{font-size:8px}.four-counts{gap:2px}.four-counts div{padding:3px 0}.four-counts small{font-size:7px}.four-counts b{font-size:9px}
+ .comments{margin:0 6px 8px;border-radius:8px}.comments-head{padding:6px 8px;font-size:10px}.comment-current{padding:7px 8px;font-size:9px}.previous-result{padding:5px 8px 2px;font-size:8px}.comment-previous{padding:2px 8px 7px;font-size:8.5px}
+}
+@media(min-width:621px) and (max-width:900px){.profile{grid-template-columns:1fr 1fr}.data-existing{grid-template-columns:repeat(4,minmax(0,1fr))}.runs{gap:5px}.metric b{font-size:9px}}
+
+/* Race list and in-page navigation */
+[hidden]{display:none!important}
+.race-list-view{padding:10px 0 28px}
+.list-brand{padding:15px 17px;border-radius:14px;background:linear-gradient(115deg,#103b29,#1c5c3d 58%,#2b7952);color:#fff;box-shadow:0 5px 16px #173d2918}
+.list-brand strong{display:block;font-size:20px;font-weight:950;letter-spacing:.04em}
+.list-brand span{display:block;margin-top:4px;font-size:11px;color:#d5ebdc}
+.list-section{margin-top:13px;background:#fff;border:1px solid #d5e2d8;border-radius:12px;overflow:hidden}
+.list-section-head{padding:9px 12px;background:#eaf4ec;color:#214d34;font-size:11px;font-weight:900;border-bottom:1px solid #d5e2d8}
+.race-list-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:0;border-bottom:1px solid #e5ece6;background:#fff;text-align:left;color:#17251e;font:inherit;cursor:pointer}
+.race-list-item:last-child{border-bottom:0}
+.race-list-item:active{background:#f0f7f1}
+.race-list-main{min-width:0}
+.race-list-date{font-size:9px;font-weight:750;color:#68786d}
+.race-list-title{display:block;margin-top:3px;font-size:15px;font-weight:950;color:#17432f}
+.race-list-sub{display:block;margin-top:3px;font-size:10px;color:#5d6d62}
+.race-list-count-time{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.race-list-arrow{flex:0 0 auto;color:#2c7650;font-size:22px;font-weight:700}
+.race-nav{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+.race-nav button{border:1px solid #bdd0c1;border-radius:999px;background:#fff;color:#24583a;padding:7px 11px;font:800 10px system-ui;cursor:pointer}
+.race-nav span{font-size:10px;color:#5c6d61;font-weight:800}
+@media(max-width:620px){
+ .race-list-view{padding:7px 0 20px}
+ .list-brand{padding:12px 13px;border-radius:11px}
+ .list-brand strong{font-size:18px}
+ .list-section{margin-top:9px;border-radius:9px}
+ .race-list-item{padding:10px}
+ .race-list-title{font-size:14px}
+ .race-nav{margin:4px 0 7px}
+}
+
+
+/* Always-visible compact horse identity */
+.identity{grid-template-columns:39px minmax(0,1fr);gap:8px}
+.identity-main{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.horse-name{flex:0 0 auto}
+.horse-facts{display:flex;align-items:center;gap:4px 9px;flex-wrap:wrap;margin-left:auto;min-width:0}
+.horse-facts .basic{display:flex;align-items:baseline;gap:3px;white-space:nowrap}
+.horse-facts .basic label{font-size:9px;color:#68786d;font-weight:750}
+.horse-facts .basic strong{font-size:10px;font-weight:850}
+.primary-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px 10px;background:#f4f8f4;border-bottom:1px solid #d7e4d9}
+.primary-tab{appearance:none;border:1px solid #c5d7c9;border-radius:8px;background:#fff;color:#315541;padding:9px 5px;font:900 10px system-ui,-apple-system,sans-serif;letter-spacing:.025em;cursor:pointer;min-width:0}
+.primary-tab[aria-selected="true"]{background:#174b32;color:#fff;border-color:#174b32;box-shadow:0 2px 7px #174b3220}
+.primary-panel[hidden]{display:none!important}
+.runs-heading{display:flex;align-items:center;justify-content:space-between}
+.runs-subheading{font-size:9px;color:#65766b;font-weight:750}
+.connections-section{margin:0 10px 9px;border:1px solid #d5e2d8;border-radius:11px;overflow:hidden;background:#fbfdfb}
+.connections-heading{padding:8px 10px;background:linear-gradient(90deg,#d9eee0,#eef7f0);border-bottom:1px solid #d5e2d8;color:#17432f;font-size:10px;font-weight:950}
+.connections-section .panel-grid{padding:7px}
+@media(max-width:620px){
+ .identity{grid-template-columns:30px minmax(0,1fr);gap:6px}
+ .identity-main{gap:3px 6px}
+ .horse-facts{gap:3px 6px;margin-left:0}
+ .horse-facts .basic{gap:2px}
+ .horse-facts .basic label{font-size:7px}
+ .horse-facts .basic strong{font-size:8px}
+ .primary-tabs{gap:3px;padding:6px 6px}
+ .primary-tab{font-size:8px;padding:8px 2px;border-radius:7px}
+ .connections-section{margin:0 6px 7px;border-radius:8px}
+ .connections-heading{padding:6px 8px;font-size:9px}
+ .connections-section .panel-grid{padding:5px}
+}
+
+
+
+.frame-record-entry{margin-top:6px}
+.frame-record-entry>strong{display:block;font-size:9px;color:#53645a;font-weight:850}
+.frame-source-label{margin-left:5px;color:#75847a;font-size:8px;font-weight:750}
+/* Source-provided time and closing-speed metrics; retain the existing DATA tabs and panel style. */
+.source-performance-grid{margin-top:5px}
+.source-performance-grid .stats{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 7px}
+.source-performance-grid .stats strong{white-space:normal;text-align:right;overflow-wrap:anywhere;font-size:8.5px}
+@media(max-width:620px){.source-performance-grid .stats strong{font-size:8px}}
+/* Vertically stacked horse sections; each horse can be collapsed independently */
+.horse-section{border-top:1px solid #e2d9ed;padding:0 0 7px;background:#F3EDFA}
+.horse-section-head{display:flex;align-items:center;justify-content:space-between;padding:7px 11px;background:linear-gradient(90deg,#e8f3ea,#f5f9f5);color:#17432f;border-bottom:1px solid #dce7de;font-size:10px;font-weight:950;letter-spacing:.055em}
+.horse-section-head small{font-size:9px;letter-spacing:0;color:#607267;font-weight:800}
+.horse-section .runs-section{padding-top:0}
+.horse-section .data-section{margin-top:0}
+.horse-section .connections-section,.horse-section .comments{margin-top:0}
+.comments .comments-head{display:none}
+@media(max-width:620px){
+ .horse-collapse-toggle{padding:6px 9px;font-size:9px}
+ .horse-section-head{padding:6px 8px;font-size:9px}
+ .horse-section-head small{font-size:8px}
+ .horse-section .runs-section{padding-left:6px;padding-right:6px}
+ .horse-section .data-section,.horse-section .connections-section,.horse-section .comments{margin-left:6px;margin-right:6px}
+}
+
+
+/* Independent disclosure controls for RECENT FORM, DATA, CONNECTIONS and COMMENTS */
+.section-toggle{appearance:none;width:100%;text-align:left;font-family:inherit;cursor:pointer;gap:8px}
+.section-toggle .section-collapse-mark{margin-left:auto;flex:0 0 19px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#dceee1;color:#24563a;font-size:14px;line-height:1;font-weight:950}
+.section-toggle[aria-expanded="false"]{border-bottom:0}
+.horse-section-content[hidden]{display:none!important}
+@media(max-width:620px){
+ .section-toggle .section-collapse-mark{flex-basis:17px;width:17px;height:17px;font-size:13px}
+}
+
+
+/* Fourteen-horse vertical layout */
+.horse-card{scroll-margin-top:8px}
+.horse-section-head{min-height:35px}
+.data-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.data-tab{font-size:9px}
+.data-panel .foot{margin-top:5px;font-size:8px}
+@media(max-width:620px){
+ .data-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ .data-tab{font-size:7px;padding:4px 1px;white-space:normal}
+ .horse-facts{gap:3px 6px}
+ .horse-facts .basic strong{font-size:8px}
+ .run-summary span{font-size:8px}
+}
+
+
+/* Pedigree details and source-defined colors */
+.pedigree{display:flex;flex-direction:column;gap:4px;padding:8px 10px}
+.pedigree-row{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:5px}
+.pedigree-row small{width:auto;flex:none;font-size:8px;color:#27372e;font-weight:900}
+.pedigree-row strong{display:block;min-width:0;max-width:100%;border-radius:4px;padding:3px 6px;font-size:9px;line-height:1.3;font-weight:850;white-space:normal;overflow-wrap:anywhere}
+.pedigree-row .dam{background:#f3f6f3}
+/* Stable comment text must wrap fully instead of being clipped. */
+.comment-current,.comment-previous{display:block!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere;word-break:normal}
+.comments{overflow:visible!important}
+.comment-current{white-space:normal!important;overflow-wrap:anywhere;line-height:1.65}
+.previous-result{white-space:normal!important;overflow-wrap:anywhere}
+@media(max-width:620px){
+ .pedigree{padding:7px 8px;gap:3px}
+ .pedigree-row{grid-template-columns:30px minmax(0,1fr)}
+ .pedigree-row strong{font-size:8px;padding:3px 5px}
+ .comment-current{font-size:10px!important;line-height:1.65!important}
+}
+
+/* One-line parentage: sire / dam (broodmare sire), with source colors */
+.pedigree-inline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 10px 8px;min-width:0}
+.pedigree-inline strong{display:inline-block;max-width:100%;padding:4px 7px;border-radius:5px;font-size:10px;line-height:1.3;font-weight:900;white-space:normal;overflow-wrap:anywhere}
+.pedigree-father,.pedigree-mother{flex:0 1 auto}
+/* Full stable comments, no clipping or line clamp */
+.comment-current{display:block!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere;word-break:normal;line-height:1.65}
+.comments{overflow:visible!important;max-height:none!important}
+@media(max-width:620px){.pedigree-inline{gap:4px;padding:5px 7px 7px}.pedigree-inline strong{font-size:8px;padding:4px 5px}.comment-current{font-size:10px!important;line-height:1.7!important}}
+
+
+
+/* KIDO STANDARD FORMAT v1 — shared card and recent-run styles */
+.profile{display:flex!important;flex-direction:column!important;align-items:stretch!important;border-bottom:1px solid var(--line)}
+.profile-main{width:100%;min-width:0;padding:11px 13px 9px;background:linear-gradient(120deg,#f5faf5,#fff)}
+.identity{display:grid;grid-template-columns:39px minmax(0,1fr);gap:8px;align-items:center}
+.identity-main{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;flex-wrap:nowrap!important;min-width:0;width:100%}
+.horse-name{display:block;width:max-content;max-width:100%;font-size:20px;font-weight:950;line-height:1.08;letter-spacing:.015em;color:maroon;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+.horse-facts{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap;margin:0;width:100%;min-width:0}
+.horse-facts .basic{display:flex;align-items:baseline;gap:3px;white-space:nowrap;font-size:10px}
+.horse-facts .basic label{font-size:9px;color:#68786d;font-weight:750}
+.horse-facts .basic b,.horse-facts .basic strong{font-size:10px;font-weight:850}
+.sex-age-pill{border:1px solid #d7e0d8;border-radius:6px;padding:4px 7px;background:#f2f6f2}
+.sex-age-pill.female{background:#ffe0e9;border-color:#f1afc2}
+.sex-age-pill.female b,.sex-age-pill.female strong{color:#6f263e}
+.affiliation.miho{color:#c51f35!important}.affiliation.ritto{color:#2463b8!important}
+
+.pedigree-inline{display:flex!important;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 10px 8px;min-width:0;border-top:1px solid var(--line)}
+.pedigree-inline>strong{display:inline-flex;align-items:center;max-width:100%;min-width:0;padding:4px 7px;border-radius:5px;font-size:10px;line-height:1.3;font-weight:900;white-space:normal;overflow-wrap:anywhere}
+.pedigree-father,.pedigree-mother{flex:0 1 auto}
+.pedigree-mother{flex-direction:column;gap:1px;line-height:1.12}
+.pedigree-mother .dam-name,.pedigree-mother .dam-line{display:block}
+.pedigree-mother .dam-line{font-size:.82em;line-height:1.1;font-weight:800}
+.pedigree-inline .affiliation-chip{flex-direction:column;align-items:flex-start;gap:2px;border-radius:5px;border:1px solid transparent;color:#17251e!important;font-size:10px}
+.pedigree-inline .affiliation-chip small{font-size:7px;font-weight:850;line-height:1;color:#25352b;opacity:.75}
+.pedigree-inline .affiliation-chip span{font-size:10px;line-height:1.2;font-weight:950;overflow-wrap:anywhere}
+.pedigree-inline .base-miho{background:#f8dce1!important;border-color:#eab2bc!important}
+.pedigree-inline .base-ritto{background:#dce9fb!important;border-color:#b3c9ea!important}
+
+.runs{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+.run{width:100%;min-width:0;border:1px solid #d7e2d9;border-radius:9px;overflow:hidden;background:#fff}
+.run-head{display:flex;justify-content:space-between;align-items:center;padding:5px 7px;font-size:10px;font-weight:950;color:#18251e}
+.run-three-rows{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:100%;min-width:0;background:#fff}
+.run-three-rows>.run-summary{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:5px 7px;border-bottom:1px solid #e3eae4;min-height:0;background:#f7faf7}
+.run-three-rows>.run-summary>strong{display:block;font-size:9px;font-weight:900;line-height:1.2;white-space:nowrap}
+.run-three-rows>.run-summary .run-subline{display:flex;align-items:center;gap:5px;min-width:0;margin-top:2px;white-space:nowrap;overflow:visible}
+.run-three-rows>.run-summary .run-subline .run-course{display:inline-block;flex:0 0 auto;margin:0;font-size:8.5px;line-height:1.25;white-space:nowrap}
+.run-three-rows>.run-summary .run-subline span:not(.run-course){display:inline-block;flex:0 1 auto;min-width:0;margin:0;font-size:8.5px;line-height:1.25;white-space:nowrap}
+.run-three-rows>.metrics-row{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:visible}
+.run-three-rows .run-details{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:0;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow:visible}
+.run-three-rows .metric{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;width:auto;padding:3px 0;box-sizing:border-box;overflow:visible;border-right:1px solid #e7ece8;border-bottom:1px solid #e7ece8}
+.run-three-rows .metric:nth-child(10n){border-right:0}
+.run-three-rows .metric label,.run-three-rows .metric small{display:block;font-size:8.8px;line-height:1.1;font-weight:750;white-space:nowrap;letter-spacing:-.15px;color:#69776e}
+.run-three-rows .metric b{display:block;font-size:10px;line-height:1.2;font-weight:950;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.run-three-rows>.run-passage{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:18px;width:100%;min-width:0;box-sizing:border-box;padding:4px 8px;border-top:1px solid #e1ebe2;background:#f1f7f2;font-size:9px;white-space:nowrap;overflow:visible}
+.run-three-rows>.run-passage span{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.run-three-rows>.run-passage label{font-size:8px;color:#64736a;font-weight:750}
+.run-three-rows>.run-passage b,.run-three-rows>.run-passage strong{font-weight:950;font-variant-numeric:tabular-nums}
+.metric.index-80{background:#00ff00}.metric.index-90{background:#F4A09A}.metric.index-95{background:#ffc0ff}
+.metric.yellow{background:#ffff00}.metric.aqua{background:#00ffff}.metric.lime{background:#00ff00}
+.run-course.same-course{background:#ffe39a;color:#7a2d13;box-shadow:inset 0 -2px 0 #d68a18;padding:1px 4px}
+
+.data-chip.hit b{color:var(--red);background:var(--redbg);border-radius:4px;padding:1px 3px}
+.data-chip.late{background:#dceeff;border-color:#b9d5f1}
+.record.good{color:var(--red);background:var(--redbg);padding:1px 4px;border-radius:4px}
+.comment-current.is-ichioshi{background:#fff8d9!important;border:1px solid #efd98a;border-left:4px solid #e2b83f;border-radius:6px;padding:9px 10px}
+
+.stable-comment{display:block;margin:0 10px 9px;padding:9px 11px 10px;border:1px solid #cfded2;border-radius:9px;background:#fff;box-shadow:0 2px 7px #173d2908}
+.stable-comment-head{display:flex;align-items:center;gap:7px;margin:0 0 5px;color:#355746;font-size:9.5px;font-weight:900}
+.stable-comment-head strong{font-size:9.5px}
+.stable-comment-body{display:block;margin:0;color:#26352c;font-size:10px;line-height:1.6;font-weight:500;overflow-wrap:anywhere;white-space:normal}
+.stable-comment.highlight{background:#fff9d9;border-color:#e1cf82;box-shadow:inset 4px 0 0 #e1c13d,0 2px 7px #173d2908}
+
+.comments{border:1px solid #cfded2;border-radius:9px;overflow:hidden;background:#fff}
+.comment-current{font-size:10px;line-height:1.6}
+.comment-current,.comment-previous{display:block!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow-wrap:anywhere;word-break:normal}
+.comment-week{font-size:9.5px;line-height:1.55}
+.comment-stable{padding:7px 10px 3px;background:#fff;color:#52645a;font-size:9px;font-weight:900}
+
+.data-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:4px}
+.data-tab{min-width:0;text-align:center}
+@media(max-width:900px){.profile{display:flex!important;flex-direction:column!important}}
+@media(max-width:620px){
+ .profile-main{padding:8px 9px 7px}
+ .identity{grid-template-columns:30px minmax(0,1fr);gap:6px}
+ .horse-name{font-size:17px!important;white-space:normal!important;max-width:100%;overflow-wrap:anywhere}
+ .identity-main{gap:4px 6px}
+ .horse-facts{gap:3px 6px;margin-left:0}
+ .horse-facts .basic{gap:2px}
+ .horse-facts .basic label{font-size:8.5px!important}
+ .horse-facts .basic b,.horse-facts .basic strong{font-size:9.5px!important}
+ .sex-age-pill{padding:3px 6px}
+ .pedigree-inline{gap:4px;padding:5px 7px 7px}
+ .pedigree-inline>strong{font-size:8.5px;padding:4px 5px}
+ .pedigree-inline .affiliation-chip small{font-size:6.5px}
+ .pedigree-inline .affiliation-chip span{font-size:8px}
+ .runs-section{padding:0 6px 7px}
+ .runs-heading{padding:6px 1px 5px}
+ .runs-heading strong{font-size:10px}
+ .run-head{padding:4px 7px;font-size:9px}
+ .run-date{font-size:8px}
+ .run-three-rows>.run-summary{padding:4px 6px}
+ .run-three-rows>.run-summary>strong{font-size:9px}
+ .run-three-rows>.run-summary .run-subline{gap:4px}
+ .run-three-rows>.run-summary .run-subline .run-course,
+ .run-three-rows>.run-summary .run-subline span:not(.run-course){font-size:8px;letter-spacing:-.15px}
+ .run-three-rows .metric{padding:3px 0}
+ .run-three-rows .metric label,.run-three-rows .metric small{font-size:8px}
+ .run-three-rows .metric b{font-size:9.5px}
+ .run-three-rows>.run-passage{gap:13px;padding:4px 7px;font-size:8.5px}
+ .stable-comment{margin:0 6px 7px;padding:7px 8px 8px;border-radius:8px}
+ .stable-comment-head,.stable-comment-head strong{font-size:9px}
+ .stable-comment-body{font-size:9.5px;line-height:1.6}
+ .comments{margin:0 6px 8px;border-radius:8px}
+ .comments-head{padding:6px 8px;font-size:10px}
+ .comment-current{padding:7px 8px;font-size:9.5px!important;line-height:1.6!important}
+ .comment-week{padding:6px 8px;font-size:9px}
+ .previous-result{padding:5px 8px 2px;font-size:8px}
+ .comment-previous{padding:2px 8px 7px;font-size:9px}
+ .data-section{margin:0 6px 7px;border-radius:8px}
+ .data-head{padding:5px 8px}
+ .data-head strong{font-size:10px}
+ .data-existing{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:5px}
+ .data-chip{padding:4px 1px;border-radius:5px}
+ .data-chip small{font-size:7.5px}
+ .data-chip b{font-size:8.5px}
+ .data-tabs{gap:3px;padding:0 5px 5px}
+ .data-tab{font-size:8px;padding:4px 3px}
+ .data-panel{padding:0 5px 6px}
+ .panel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .panel-card{padding:6px}
+ .panel-card h4{font-size:8px;margin-bottom:4px}
+ .stats{font-size:8px;gap:3px 4px}
+ .stats strong{font-size:8px}
+ .four-counts{gap:2px}
+ .four-counts div{padding:3px 0}
+ .four-counts small{font-size:7px}
+ .four-counts b{font-size:9px}
+}
+@media(max-width:360px){
+ .run-three-rows .metric label,.run-three-rows .metric small{font-size:7.5px}
+ .run-three-rows .metric b{font-size:9px}
+ .run-three-rows>.run-summary .run-subline .run-course,
+ .run-three-rows>.run-summary .run-subline span:not(.run-course){font-size:7.5px}
+}
+
+/* Overall record: pair two stat items per row, preserving label/value alignment. */
+.two-column-records-card .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+.two-column-records-card .stat-row{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;padding:2px 0;border-bottom:1px solid #edf1ed}
+.two-column-records-card .stat-row>span{min-width:0;overflow-wrap:anywhere}
+.two-column-records-card .stat-row>.record{flex:0 0 auto;text-align:right}
+@media(max-width:360px){.two-column-records-card .stats{gap:4px 7px}.two-column-records-card .stat-row{gap:3px}.two-column-records-card .stat-row>span{font-size:7.5px}.two-column-records-card .stat-row>.record{font-size:8px}}
+/* Distance/course records: match frame-record rows with one category per line. */
+.stacked-records-card .stats{grid-template-columns:minmax(0,1fr);gap:5px 0}
+.stacked-records-card .stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:2px 0;border-bottom:1px solid #edf1ed}
+.stacked-records-card .stat-row:last-child{border-bottom:0}
+.stacked-records-card .stat-row>span{min-width:0;white-space:nowrap}
+.stacked-records-card .stat-row>.record{flex:0 0 auto;text-align:right}
+/* Frame records: one clean horizontal row per category, stacked vertically. */
+.frame-records-card .stats{grid-template-columns:minmax(0,1fr);gap:5px 0}
+.frame-records-card .stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:2px 0;border-bottom:1px solid #edf1ed}
+.frame-records-card .stat-row:last-child{border-bottom:0}
+.frame-records-card .stat-row>span{min-width:0;white-space:nowrap}
+.frame-records-card .stat-row>.record{flex:0 0 auto;text-align:right}
+
+/* Race image: enabled only for race IDs explicitly listed in data/races/images.json. */
+.race-image-block{width:76%;max-width:680px;margin:0 auto 12px;padding:7px;background:#fff;border:1px solid #d7e2d9;border-radius:12px;box-shadow:0 3px 12px #173d290d;position:relative}
+.race-image-open{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.race-image-open img{display:block;width:100%;height:auto;max-height:48vh;object-fit:contain;border-radius:7px}
+.race-image-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 5px}
+.race-image-caption{margin:4px 2px 0;color:#66766d;font-size:9px;text-align:center}
+.race-image-track-toggle{flex:0 0 auto;appearance:none;border:1px solid #b9d0bf;border-radius:999px;background:#f2f8f3;color:#24583a;padding:5px 10px;font:850 9px system-ui;cursor:pointer;white-space:nowrap}
+.race-image-track-toggle[aria-pressed="false"]{background:#fff;color:#66766d;border-color:#d7e2d9}
+.race-image-block.is-fixed{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 8px);left:50%;transform:translateX(-50%);width:65%;max-width:520px;margin:0;padding:3px;z-index:1000;box-shadow:0 4px 16px #173d2930;background:#fff;transition:width .18s ease,padding .18s ease,box-shadow .18s ease}
+.race-image-block.is-fixed .race-image-open img{width:100%;height:auto;max-height:none;object-fit:contain}
+.race-image-block.is-fixed .race-image-controls{margin:0 0 2px}
+.race-image-block.is-fixed .race-image-caption{font-size:8px}
+.race-image-placeholder{width:100%;pointer-events:none}
+.race-image-lightbox{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:#000d}
+.race-image-lightbox.is-open{display:flex}
+.race-image-lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 70px);object-fit:contain}
+.race-image-lightbox-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border:1px solid #ffffff80;border-radius:50%;background:#17251e;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+@media(max-width:620px){.race-image-block{width:92%;margin:0 auto 8px;padding:5px;border-radius:9px}.race-image-block.is-fixed{width:65%;max-width:420px;padding:3px}.race-image-block.is-fixed .race-image-open img{width:100%;height:auto;max-height:none;object-fit:contain}.race-image-caption{font-size:8px}.race-image-track-toggle{padding:4px 8px;font-size:8px}}
+
+ .trends-entry-wrap{display:flex;justify-content:flex-start;margin:8px 0 10px 2px}.trends-entry{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border:1px solid #1d593c;border-radius:999px;background:#1d593c;color:#fff;text-decoration:none;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 1px 3px #173d2920}@media(max-width:620px){.trends-entry-wrap{margin:7px 0 9px 2px}.trends-entry{padding:6px 11px;font-size:10px}}</style>
+<style>.comment-week{padding:7px 10px;background:#f8fbf8;border-bottom:1px solid #e3ebe4;font-size:10px;line-height:1.55;color:#30483a}.comment-week b{color:#245b3d}@media(max-width:600px){.comment-week{padding:6px 8px;font-size:9px}}.stable-arrow{width:16px;height:16px;vertical-align:-3px;margin-right:5px}.ichioshi-mark{font-weight:950;color:#8a5a00;margin-right:4px}.comment-current .stable-arrow{display:inline-block}@media(max-width:600px){.stable-arrow{width:14px;height:14px}}\n</style>
+
+<style>
+.archive-controls{margin-top:12px;padding:12px;background:#fff;border:1px solid #d5e2d8;border-radius:12px;display:grid;gap:12px}
+.archive-control-row{display:flex;align-items:center;gap:12px}
+.archive-control-row label,.archive-label{flex:0 0 54px;color:#607267;font-size:9px;font-weight:950;letter-spacing:.09em}
+#archive-month{min-width:0;max-width:220px;padding:8px 32px 8px 10px;border:1px solid #cbdacf;border-radius:8px;background:#fff;color:#214d34;font:850 12px system-ui}
+.archive-filter-group{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.archive-choice-row{display:flex;flex:1;flex-wrap:wrap;gap:5px;min-width:0}
+#archive-date-tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:0 2px 5px;scrollbar-width:thin;overscroll-behavior-x:contain}
+#archive-date-tabs .archive-choice{flex:0 0 auto;min-width:72px}
+#archive-date-tabs .archive-choice[aria-pressed="true"]{box-shadow:0 0 0 2px #b9d9c2}
+.archive-choice{appearance:none;border:1px solid #cbdacf;border-radius:999px;padding:7px 10px;background:#fff;color:#405549;font:800 10px system-ui;cursor:pointer}
+.archive-choice[aria-pressed="true"]{background:#1d593c;color:#fff;border-color:#1d593c}
+.list-section-head#race-list-heading{font-size:11px}
+.race-list-item.in-progress{background:#f5f7f5;cursor:not-allowed}
+.race-list-item.in-progress .race-list-title{color:#69776e}
+.race-list-item.in-progress .race-list-arrow{display:none}
+.race-list-state{flex:0 0 auto;color:#737d76;font-size:8px;font-weight:950;letter-spacing:.08em;white-space:nowrap}
+.race-list-item:disabled{opacity:1}
+@media(max-width:620px){
+ .archive-controls{gap:10px;margin-top:9px;padding:9px;border-radius:9px}
+ .archive-control-row,.archive-filter-group{gap:8px}
+ .archive-control-row label,.archive-label{flex-basis:48px;font-size:8px}
+ #archive-month{font-size:11px;padding:7px 27px 7px 8px}
+ .archive-choice-row{gap:4px}
+ #archive-date-tabs{gap:4px}
+ #archive-date-tabs .archive-choice{min-width:66px;padding:6px 8px;font-size:9px}
+ .archive-choice{padding:6px 8px;font-size:9px}
+ .race-list-state{font-size:7px}
+}
+/* Conditions tab: two balanced vertical columns; keep turn records on one horizontal line. */
+.conditions-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:start}
+.conditions-column{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
+.conditions-layout .panel-card{padding:5px 7px}
+.conditions-layout .panel-card h4{margin:0 0 3px;padding-bottom:3px}
+.conditions-layout .stacked-records-card .stats,
+.conditions-layout .frame-records-card .stats{gap:2px 0}
+.conditions-layout .stacked-records-card .stat-row,
+.conditions-layout .frame-records-card .stat-row{padding:1px 0}
+/* The existing .stats two-column flow keeps right/left records on one line. */
+@media(max-width:360px){.conditions-layout{gap:4px}.conditions-column{gap:4px}.conditions-layout .panel-card{padding:4px 5px}.conditions-layout .panel-card h4{font-size:7.5px}.conditions-layout .stats span{font-size:7px}.conditions-layout .stats strong{font-size:7px}}
+</style>
+
+
+
+<style id="neon-lab-button-palette">
+/* Button palette coordinated with the Kido Lab neon artwork; layout and header remain unchanged. */
+.primary-tabs{background:#eee8f8;border-bottom-color:#d7c9ed}
+.primary-tab,.data-tab,.archive-choice,.race-nav button{
+  border-color:#c9b8e4;background:#f8f5fc;color:#38265b;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.primary-tab:hover,.data-tab:hover,.archive-choice:hover,.race-nav button:hover{
+  background:#eee5fb;border-color:#9d7be0;color:#24133f;
+}
+.primary-tab[aria-selected="true"],.data-tab[aria-selected="true"],.archive-choice[aria-pressed="true"]{
+  background:linear-gradient(135deg,#34205e,#56318e);color:#fff;border-color:#9b75ef;
+  box-shadow:inset 0 0 0 1px #b9a0f4,0 2px 8px #34205e24;
+}
+#archive-date-tabs .archive-choice[aria-pressed="true"]{box-shadow:0 0 0 2px #8b6bd1}
+.race-nav button{background:#f4effb;color:#49316f}
+.horse-collapse-toggle,.section-toggle,.race-image-track-toggle{
+  border-color:#bda8df!important;background:#f3edfa!important;color:#38245f!important;
+}
+.horse-collapse-toggle:hover,.section-toggle:hover,.race-image-track-toggle:hover{
+  background:#e9def8!important;border-color:#9875d4!important;
+}
+.trends-entry{
+  border-color:#7650b8;background:linear-gradient(135deg,#34205e,#56318e);
+  box-shadow:0 0 0 1px #a88ae2,0 2px 8px #34205e20;
+}
+.trends-entry:hover{background:linear-gradient(135deg,#493078,#6844a5)}
+button:focus-visible,.data-tab:focus-visible,.primary-tab:focus-visible,.archive-choice:focus-visible{
+  outline:2px solid #22c9f2;outline-offset:2px;
+}
+</style>
+
+
+<style id="neon-lab-section-palette">
+/* Match race-list labels and in-race section typography to the lavender/neon button palette. Header artwork is intentionally untouched. */
+.list-section-head{
+  background:linear-gradient(90deg,#e9e0f6,#f4effb);
+  color:#38245f;border-bottom-color:#d9cbed;
+}
+.race-list-item{border-bottom-color:#e6def0}
+.race-list-item:active{background:#f1ebfa}
+.race-list-date{color:#786b91}
+.race-list-title{color:#493071}
+.race-list-sub{color:#716681}
+.race-list-arrow{color:#7954b5}
+.race-list-state{color:#7954b5}
+.horse-section-head{
+  background:linear-gradient(90deg,#e9e0f6,#f4effb);
+  color:#38245f;border-bottom-color:#d9cbed;
+}
+.horse-section-head small{color:#76688e}
+.runs-heading strong{color:#493071}
+.data-head{
+  background:linear-gradient(90deg,#e9e0f6,#f4effb);
+  border-bottom-color:#d9cbed;color:#38245f;
+}
+.panel-card h4{color:#594078}
+.race-list-item:focus-visible{outline:2px solid #22c9f2;outline-offset:-2px}
+</style>
+
+<style id="kido-purple-c-theme">
+/* Stronger C lavender background and complete archive-control color alignment */
+body{background:linear-gradient(180deg,#cfb8e5 0,#dfcfea 230px,#eee7f4 100%)}
+.archive-controls{background:#fff;border-color:#cbb9df}
+.archive-control-row label,.archive-label{color:#655477}
+#archive-month{border-color:#cbb9df;background:#fff;color:#49365f}
+.archive-choice{background:#f0eaf7;border-color:#cbb9df;color:#514263}
+.archive-choice[aria-pressed="true"]{background:linear-gradient(135deg,#34205e,#56318e);border-color:#a88ae2;color:#fff;box-shadow:0 2px 8px #34205e20}
+#archive-date-tabs .archive-choice[aria-pressed="true"]{box-shadow:0 0 0 2px #b99bd7,0 2px 8px #34205e20}
+.primary-tabs{background:#f0eaf7;border-bottom-color:#d9cbed}
+.primary-tab{background:#faf8fd;border-color:#cbb9df;color:#514263}
+.primary-tab[aria-selected="true"]{background:linear-gradient(135deg,#34205e,#56318e);border-color:#a88ae2;color:#fff}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="race-list-view" id="race-list-view">
+<header class="list-brand"><strong>木戸表電子版</strong></header>
+<div class="trends-entry-wrap"><a class="trends-entry" href="trends.html">競馬場傾向</a></div>
+<section class="archive-controls" aria-label="バックナンバー選択">
+  <div class="archive-control-row"><label for="archive-month">MONTH</label><select id="archive-month" aria-label="開催月"></select></div>
+  <div class="archive-filter-group"><span class="archive-label">DATE</span><div class="archive-choice-row" id="archive-date-tabs"></div></div>
+  <div class="archive-filter-group"><span class="archive-label">VENUE</span><div class="archive-choice-row" id="archive-venue-tabs"></div></div>
+</section>
+<section class="list-section"><div class="list-section-head" id="race-list-heading">登録レース</div><div id="race-list-items"></div></section>
+</section>
+<section hidden id="race-detail-container"></section></main>
+<script src="structured-renderer.js?v=20261120-reporter-signature-cleanup"></script>
+<script src="structured-renderer-integration-adapter.js"></script>
+<script>
+(async function(){
+ const listView=document.getElementById('race-list-view');
+ const listItems=document.getElementById('race-list-items');
+ const detail=document.getElementById('race-detail-container');
+ window.addEventListener('popstate',()=>{if(!detail.hidden){detail.hidden=true;detail.innerHTML='';listView.hidden=false;window.scrollTo({top:0,behavior:'auto'});}});
+ const manifestUrl='data/races/index.json';
+ let venueRecordsPromise=null;
+ async function applyVenueRecords(data){
+  try{
+   if(!venueRecordsPromise)venueRecordsPromise=fetch('data/races/venue-records.json',{cache:'no-store'}).then(response=>{
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    return response.json();
+   });
+   const index=await venueRecordsPromise;
+   const entry=index.races?.[data?.race?.id];
+   if(!entry||entry.venue!==data.race?.venue||!Array.isArray(data.horses))return;
+   for(const horse of data.horses){
+    const sourceRecord=entry.horses?.[String(horse.horseNumber)];
+    if(!sourceRecord||sourceRecord.horseName!==horse.horseName)continue;
+    if(!horse.dataTabs)horse.dataTabs={};
+    if(!horse.dataTabs.detail)horse.dataTabs.detail={overall:[]};
+    if(!Array.isArray(horse.dataTabs.detail.overall))continue;
+    const source={file:sourceRecord.sourceFile,sourceLine:sourceRecord.sourceRow,horseNumber:horse.horseNumber,horseName:horse.horseName,status:'extracted'};
+    const overall=horse.dataTabs.detail.overall;
+    let venueItem=overall.find(item=>item?.label===entry.venue);
+    if(!venueItem){venueItem={label:entry.venue};overall.push(venueItem);}
+    venueItem.record=sourceRecord.record.map(String);
+    venueItem.source=source;
+    const values=venueItem.record.map(Number);
+    const denominator=values.reduce((sum,value)=>sum+value,0);
+    const numerator=values[0]+values[1]+values[2];
+    const apply=denominator>=3&&numerator/denominator>=0.5;
+    const summary=horse.topSummary||(horse.topSummary={});
+    summary.courseRecord={
+     ...(summary.courseRecord||{}),
+     label:'今回コース条件',
+     sourceLabel:entry.venue,
+     source,
+     record:venueItem.record,
+     highlight:{type:'placeRate',apply,numerator,denominator,ratePercent:denominator?Math.round(numerator/denominator*10000)/100:0,status:'calculated_from_DATE2_four_columns'}
+    };
+   }
+  }catch(error){console.warn('開催場成績の読み込みに失敗しました',error);}
+ }
+ let frameRecordsPromise=null;
+ async function applyFrameRecords(data){
+  if(data?.race?.date!=='2026-11-15'||!Array.isArray(data.horses))return;
+  if(!frameRecordsPromise)frameRecordsPromise=fetch('data/races/2026-11-15-frame-records.b64',{cache:'no-store'}).then(async response=>{
+   if(!response.ok)throw new Error('枠順成績データ HTTP '+response.status);
+   const encoded=(await response.text()).trim();
+   const binary=atob(encoded);
+   const compressed=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
+   const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+   return await new Response(stream).json();
+  });
+  const supplement=await frameRecordsPromise;
+  const raceSupplement=supplement.races?.[data.race.id];
+  if(!raceSupplement)return;
+  for(const horse of data.horses){
+   const entry=raceSupplement[String(horse.horseNumber)];
+   if(!entry)continue;
+   if(!horse.dataTabs)horse.dataTabs={};
+   if(!horse.dataTabs.conditions)horse.dataTabs.conditions={};
+   horse.dataTabs.conditions.frameRecords=entry.records;
+  }
+ }
+ async function applyStableComments(data){
+  if(data?.race?.id!=='2026-11-15-kyoto-11'||!Array.isArray(data.horses))return;
+  const response=await fetch('data/races/2026-11-15-stable-comments.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('１週前コメントデータ HTTP '+response.status);
+  const supplement=await response.json();
+  if(supplement.raceId!==data.race.id)return;
+  for(const horse of data.horses){
+   const text=supplement.comments?.[String(horse.horseNumber)];
+   if(!text)continue;
+   if(!horse.comments)horse.comments={};
+   horse.comments.oneWeekBefore={text};
+  }
+ }
+ async function applyRotationSeason(data){
+  if(data?.race?.date!=='2026-11-15'||!Array.isArray(data.horses))return;
+  const response=await fetch('data/races/2026-11-15-rotation-season.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('ローテーション・季節データ HTTP '+response.status);
+  const supplement=await response.json();
+  const raceSupplement=supplement.races?.[data.race.id];
+  if(!raceSupplement)return;
+  for(const horse of data.horses){
+   const values=raceSupplement[String(horse.horseNumber)];
+   if(!values)continue;
+   if(!horse.dataTabs)horse.dataTabs={};
+   if(!horse.dataTabs.conditions)horse.dataTabs.conditions={};
+   horse.dataTabs.conditions.rotation={label:values[0],record:values[1]};
+   horse.dataTabs.conditions.season={label:values[2],record:values[3]};
+  }
+ }
+ function ensureFrameRecordSlots(root){
+  const labels=['内枠','中枠','外枠','今回の枠番'];
+  const cardHtml='<section class="panel-card frame-records-card"><h4>枠順成績</h4><div class="stats">'+labels.map(label=>'<div class="stat-row"><span>'+label+'</span><strong class="record"></strong></div>').join('')+'</div></section>';
+  root.querySelectorAll('.horse-card').forEach(card=>{
+   const tab=[...card.querySelectorAll('.data-tab')].find(button=>button.textContent.trim()==='条件別');
+   if(!tab)return;
+   const key=tab.dataset.panel;
+   const panel=[...card.querySelectorAll('.data-panel')].find(node=>node.dataset.dataContent===key||node.id===key);
+   if(!panel||panel.querySelector('.frame-records-card'))return;
+   const terrain=[...panel.querySelectorAll('.panel-card')].find(node=>node.querySelector('h4')?.textContent.trim()==='馬場・コース条件');
+   if(terrain)terrain.insertAdjacentHTML('afterend',cardHtml);
+   else{
+    const grid=panel.querySelector('.panel-grid');
+    if(grid)grid.insertAdjacentHTML('beforeend',cardHtml);
+   }
+  });
+ }
+ function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function normalizeRunningStyle(root){
+  const styleNames={'逃':'逃げ','先':'先行','中':'中団','後':'後方','マ':'マクリ'};
+  root.querySelectorAll('.run-passage').forEach(passage=>{
+   const styleCell=passage.querySelector('span:first-child');
+   if(!styleCell||!styleCell.textContent.includes('脚質'))return;
+   const valueNode=styleCell.querySelector('b,strong');
+   if(!valueNode)return;
+   const shortName=valueNode.textContent.trim();
+   if(styleNames[shortName])valueNode.textContent=styleNames[shortName];
+  });
+ }
+ function normalizeLegacyComments(root){
+  root.querySelectorAll('.stable-comment-body').forEach(body=>{
+   if(body.dataset.commentNormalized==='true')return;
+   const html=body.innerHTML;
+   const match=html.match(/<br\s*\/?>(?:\s|&nbsp;)*前走\s*([^<]*)<br\s*\/?>\s*([\s\S]*)/i);
+   if(match){
+    const marker=match[1].trim();
+    const previous=match[2].trim();
+    body.innerHTML=html.slice(0,match.index).trim();
+    if(previous){
+     const result=document.createElement('div');
+     result.className='previous-result';
+     result.textContent='前走 '+marker;
+     const old=document.createElement('div');
+     old.className='stable-comment-previous';
+     old.innerHTML=previous;
+     body.insertAdjacentElement('afterend',old);
+     body.insertAdjacentElement('afterend',result);
+    }
+   }
+   body.dataset.commentNormalized='true';
+  });
+ }
+ function shortDate(iso){
+  const d=new Date(iso+'T00:00:00');
+  return (d.getMonth()+1)+'/'+d.getDate();
+ }
+ function weekday(iso){return ['日','月','火','水','木','金','土'][new Date(iso+'T00:00:00').getDay()];}
+ const monthSelect=document.getElementById('archive-month');
+ const dateTabs=document.getElementById('archive-date-tabs');
+ const venueTabs=document.getElementById('archive-venue-tabs');
+ const listHeading=document.getElementById('race-list-heading');
+ let archive={races:[]},selectedMonth='',selectedDate='',selectedVenue='';
+ function racesInMonth(){return archive.races.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(String(r.date||''))&&String(r.date).slice(0,7)===selectedMonth);}
+ function setChoices(container,items,current,onSelect,labelFn){
+  container.innerHTML='';
+  items.forEach(item=>{
+   const b=document.createElement('button');b.type='button';b.className='archive-choice';
+   b.textContent=labelFn(item);b.setAttribute('aria-pressed',String(item===current));
+   b.addEventListener('click',()=>onSelect(item));container.appendChild(b);
+  });
+ }
+ function renderVenueAndRaces(){
+  const dayRaces=archive.races.filter(r=>r.date===selectedDate);
+  const order=['東京','京都','福島','中山','阪神','中京','新潟','小倉','札幌','函館'];
+  const venues=[...new Set(dayRaces.map(r=>r.venue).filter(Boolean))].sort((a,b)=>{
+   const ai=order.indexOf(a),bi=order.indexOf(b);
+   if(ai<0&&bi<0)return a.localeCompare(b,'ja');
+   if(ai<0)return 1;if(bi<0)return -1;return ai-bi;
+  });
+  if(!venues.includes(selectedVenue))selectedVenue=venues[0]||'';
+  setChoices(venueTabs,venues,selectedVenue,v=>{selectedVenue=v;renderVenueAndRaces();},v=>v);
+  listItems.innerHTML='';
+  if(!selectedVenue){
+   listHeading.textContent='登録レース';
+   listItems.innerHTML='<div class="list-section-head">この日の登録レースはありません。</div>';return;
+  }
+  listHeading.textContent=selectedVenue+'競馬場｜登録レース';
+  const races=dayRaces.filter(r=>r.venue===selectedVenue).sort((a,b)=>Number(a.raceNo)-Number(b.raceNo));
+  races.forEach(r=>{
+   const complete=['complete','published'].includes(r.status);
+   const button=document.createElement('button');
+   button.type='button';button.className='race-list-item'+(complete?'':' in-progress');
+   button.dataset.raceId=r.id;
+   const raceNo=escapeHtml(r.raceNo??'');
+   const distance=r.distance?' ・ '+escapeHtml(r.distance):'';
+   const raceTitle=r.title?escapeHtml(r.title):(escapeHtml(r.venue)+raceNo+'R');
+   const horseMeta=r.horseCount?String(r.horseCount)+'頭'+(r.startTime?'　'+r.startTime:''):'';
+   const meta=[r.classLabel?escapeHtml(r.classLabel):'',horseMeta?'<span class="race-list-count-time">'+escapeHtml(horseMeta)+'</span>':''].filter(Boolean).join('　｜　');
+   button.innerHTML='<span class="race-list-main"><span class="race-list-date">'+escapeHtml(r.venue)+' '+raceNo+'R'+distance+'</span><strong class="race-list-title">'+raceTitle+'</strong><span class="race-list-sub">'+meta+'</span></span>'+(complete?'<span aria-hidden="true" class="race-list-arrow">›</span>':'<span class="race-list-state">作成中　›</span>');
+   if(complete){button.addEventListener('click',()=>openRace(r));}else{button.disabled=true;button.setAttribute('aria-disabled','true');}
+   listItems.appendChild(button);
+  });
+ }
+ function renderDates(){
+  const dates=[...new Set(racesInMonth().map(r=>r.date))].sort();
+  if(!dates.includes(selectedDate))selectedDate=dates[dates.length-1]||'';
+  setChoices(dateTabs,dates,selectedDate,v=>{selectedDate=v;renderDates();renderVenueAndRaces();},v=>shortDate(v)+'（'+weekday(v)+'）');
+  const active=dateTabs.querySelector('[aria-pressed="true"]');
+  if(active)active.scrollIntoView({block:'nearest',inline:'end'});
+  renderVenueAndRaces();
+ }
+ function renderArchive(){
+  if(archive.races.length && archive.races.every(r=>r.status==='sample')){
+   document.querySelector('.archive-controls').hidden=true;
+   listHeading.textContent='芝・ダート 完成レイアウト見本';
+   listItems.innerHTML='';
+   archive.races.forEach(r=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='race-list-item';
+    const raceNo=escapeHtml(r.raceNo??'');
+    const distance=r.distance?' ・ '+escapeHtml(r.distance):'';
+    const label=escapeHtml(r.sampleLabel||'サンプル');
+    const title=escapeHtml(r.title||'');
+    const meta=[r.classLabel,r.horseCount?String(r.horseCount)+'頭':''].filter(Boolean).map(escapeHtml).join('　｜　');
+    button.innerHTML='<span class="race-list-main"><span class="race-list-date">'+label+'　'+escapeHtml(r.venue)+' '+raceNo+'R'+distance+'</span><strong class="race-list-title">'+title+'</strong><span class="race-list-sub">'+meta+'</span></span><span aria-hidden="true" class="race-list-arrow">›</span>';
+    button.addEventListener('click',()=>openRace(r));
+    listItems.appendChild(button);
+   });
+   return;
+  }
+  const months=[...new Set(archive.races.map(r=>String(r.date||'').slice(0,7)).filter(v=>/^\d{4}-\d{2}$/.test(v)))].sort().reverse();
+  monthSelect.innerHTML='';
+  months.forEach(m=>{
+   const [y,mo]=m.split('-');const option=document.createElement('option');option.value=m;
+   option.textContent=y+'年'+Number(mo)+'月';monthSelect.appendChild(option);
+  });
+  if(!months.length){dateTabs.innerHTML='';venueTabs.innerHTML='';listItems.innerHTML='<div class="list-section-head">登録レースはありません。</div>';return;}
+  if(!months.includes(selectedMonth))selectedMonth=months[0];
+  monthSelect.value=selectedMonth;
+  selectedDate='';selectedVenue='';renderDates();
+ }
+ monthSelect.addEventListener('change',()=>{selectedMonth=monthSelect.value;selectedDate='';selectedVenue='';renderDates();});
+
+ async function insertRaceImage(r){
+  // 画像表示は、data/races/images.jsonに対象レースIDが登録されている場合に有効にする。
+  if(!r?.id)return;
+  try{
+   const response=await fetch('data/races/images.json',{cache:'no-store'});
+   if(!response.ok)return;
+   const manifest=await response.json();
+   const imagePath=manifest?.images?.[r.id];
+   if(typeof imagePath!=='string'||!imagePath.startsWith('images/races/')||imagePath.includes('..'))return;
+   const header=detail.querySelector('.racehead');
+   if(!header)return;
+   const section=document.createElement('section');
+   section.className='race-image-block';
+   const open=document.createElement('button');
+   open.type='button';
+   open.className='race-image-open';
+   open.setAttribute('aria-label','レース画像を拡大表示');
+   const img=document.createElement('img');
+   img.src=imagePath;
+   img.alt=(r.venue||'')+' '+(r.raceNo||'')+'R '+(r.title||'レース')+' 画像';
+   img.loading='eager';
+   img.decoding='async';
+   open.appendChild(img);
+   const controls=document.createElement('div');
+   controls.className='race-image-controls';
+   const trackingToggle=document.createElement('button');
+   trackingToggle.type='button';
+   trackingToggle.className='race-image-track-toggle';
+   trackingToggle.textContent='追尾 OFF';
+   trackingToggle.setAttribute('aria-pressed','false');
+   controls.appendChild(trackingToggle);
+   const caption=document.createElement('div');
+   caption.className='race-image-caption';
+   caption.textContent='画像をタップすると拡大表示';
+   section.append(controls,open,caption);
+   header.insertAdjacentElement('afterend',section);
+   // 初期表示では必ず通常サイズ。ユーザーが実際にスクロールした後だけ追尾判定する。
+   const placeholder=document.createElement('div');
+   placeholder.className='race-image-placeholder';
+   section.insertAdjacentElement('beforebegin',placeholder);
+   let trackingEnabled=false;
+   let userScrollStarted=false;
+   const updateFixedImage=()=>{
+    if(!section.offsetHeight)return;
+    if(!userScrollStarted){
+     section.classList.remove('is-fixed');
+     placeholder.style.height='0px';
+     return;
+    }
+    const top=placeholder.getBoundingClientRect().top+window.scrollY;
+    const shouldFix=trackingEnabled&&window.scrollY+8>=top;
+    if(shouldFix){
+     placeholder.style.height=section.offsetHeight+'px';
+     section.classList.add('is-fixed');
+    }else{
+     section.classList.remove('is-fixed');
+     placeholder.style.height='0px';
+    }
+   };
+   trackingToggle.addEventListener('click',()=>{
+    trackingEnabled=!trackingEnabled;
+    trackingToggle.textContent=trackingEnabled?'追尾 ON':'追尾 OFF';
+    trackingToggle.setAttribute('aria-pressed',String(trackingEnabled));
+    updateFixedImage();
+   });
+   window.addEventListener('wheel',()=>{userScrollStarted=true;},{passive:true});
+   window.addEventListener('touchmove',()=>{userScrollStarted=true;},{passive:true});
+   window.addEventListener('keydown',event=>{
+    if(['ArrowDown','PageDown','Space','End'].includes(event.code)||['ArrowDown','PageDown',' ','End'].includes(event.key))userScrollStarted=true;
+   });
+   window.addEventListener('scroll',updateFixedImage,{passive:true});
+   window.addEventListener('resize',updateFixedImage);
+   // 初期表示は縮小させず、通常サイズを維持する。
+   requestAnimationFrame(()=>requestAnimationFrame(updateFixedImage));
+   open.addEventListener('click',()=>{
+    let lightbox=document.querySelector('.race-image-lightbox');
+    if(!lightbox){
+     lightbox=document.createElement('div');
+     lightbox.className='race-image-lightbox';
+     lightbox.setAttribute('role','dialog');
+     lightbox.setAttribute('aria-modal','true');
+     lightbox.setAttribute('aria-label','レース画像の拡大表示');
+     const large=document.createElement('img');
+     const close=document.createElement('button');
+     close.type='button';close.className='race-image-lightbox-close';
+     close.setAttribute('aria-label','閉じる');close.textContent='×';
+     lightbox.append(large,close);
+     const dismiss=()=>{lightbox.classList.remove('is-open');document.body.style.overflow='';};
+     close.addEventListener('click',dismiss);
+     lightbox.addEventListener('click',event=>{if(event.target===lightbox)dismiss();});
+     document.addEventListener('keydown',event=>{if(event.key==='Escape')dismiss();});
+     document.body.appendChild(lightbox);
+    }
+    const large=lightbox.querySelector('img');
+    large.src=img.currentSrc||img.src;
+    lightbox.classList.add('is-open');
+    document.body.style.overflow='hidden';
+    lightbox.querySelector('button').focus();
+   });
+   img.addEventListener('error',()=>section.remove(),{once:true});
+  }catch(error){console.warn('レース画像を読み込めませんでした',error);}
+ }
+
+ async function openRace(r,filePath=null){
+  try{
+   const isSplit=Array.isArray(r.fileParts)&&r.fileParts.length>0;
+   let response;
+   if(isSplit){
+    const encodedParts=await Promise.all(r.fileParts.map(async part=>{
+     const partResponse=await fetch('data/races/'+encodeURIComponent(part),{cache:'no-store'});
+     if(!partResponse.ok)throw new Error('HTTP '+partResponse.status+' '+part);
+     return (await partResponse.text()).trim();
+    }));
+    response=new Response(encodedParts.join(''));
+   }else{
+    response=await fetch(filePath||('data/races/'+encodeURIComponent(r.file||r.id+'.json')),{cache:'no-store'});
+   }
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   let data;
+   if(isSplit||(r.file||'').endsWith('.bin')||(r.file||'').endsWith('.b64')){
+    if(typeof DecompressionStream==='undefined')throw new Error('このブラウザーは圧縮データの展開に対応していません');
+    let compressed;
+    if(isSplit||(r.file||'').endsWith('.b64')){
+     const encoded=(await response.text()).trim();
+     const binary=atob(encoded);
+     compressed=new Uint8Array(binary.length);
+     for(let i=0;i<binary.length;i++)compressed[i]=binary.charCodeAt(i);
+    }else compressed=await response.arrayBuffer();
+    const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const batch=await new Response(stream).json();
+    data=(batch.races||[]).find(item=>item?.race?.id===r.id);
+    if(!data)throw new Error('指定レースが一括データ内にありません');
+   }else{
+    data=await response.json();
+   }
+   await applyVenueRecords(data);
+   await applyRotationSeason(data);
+   await applyStableComments(data);
+   await applyFrameRecords(data);
+   const rendered=window.KidoRaceRendererAdapter.prepareRace(data);
+   detail.innerHTML=rendered.html;
+   await insertRaceImage(r);
+   ensureFrameRecordSlots(detail);
+
+   normalizeRunningStyle(detail);
+   // 旧HTML専用のコメント正規化。
+   if(!rendered.structured){
+    normalizeLegacyComments(detail);
+   }
+   history.pushState({kidoRaceDetail:true},'',location.href);
+   listView.hidden=true;detail.hidden=false;window.scrollTo({top:0,behavior:'auto'});
+   initRace(detail,rendered.structured);
+  }catch(e){
+   alert('レースデータを読み込めませんでした：'+e.message);
+  }
+ }
+ function initRace(root,structured=false){
+  const back=root.querySelector('.race-nav button');
+  if(back)back.addEventListener('click',()=>{if(history.state?.kidoRaceDetail){history.back();}else{detail.hidden=true;detail.innerHTML='';listView.hidden=false;window.scrollTo({top:0,behavior:'auto'});}});
+  // 馬ごとの折りたたみ。初期状態は常に展開し、馬番・馬名だけを残して個別に最小化できる。
+  root.querySelectorAll('.horse-card').forEach(card=>{
+   const horseName=card.querySelector('.identity-main .horse-name,.horse-name');
+   const profile=card.querySelector(':scope > .profile');
+   if(horseName&&!card.querySelector('.horse-collapse-toggle')){
+    const titleRow=document.createElement('div');
+    titleRow.className='horse-title-row';
+    titleRow.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:nowrap;width:100%;max-width:100%;min-width:0;box-sizing:border-box';
+    horseName.parentNode.insertBefore(titleRow,horseName);
+    const identityMain=horseName.parentElement;
+    identityMain.style.cssText+=';flex:1 1 0%;min-width:0;width:100%;max-width:100%;box-sizing:border-box';
+    horseName.style.cssText+=';display:block;flex:1 1 auto;min-width:0;width:100%;max-width:100%;box-sizing:border-box';
+    titleRow.appendChild(horseName);
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='horse-collapse-toggle';
+    toggle.textContent='− 最小化';
+    toggle.setAttribute('aria-expanded','true');
+    toggle.setAttribute('aria-label','馬の詳細を最小化');
+    toggle.style.cssText='appearance:none;flex:0 0 auto;margin-left:auto;border:1px solid #b9d0bf;border-radius:999px;background:#f2f8f3;color:#24583a;padding:7px 12px;min-height:32px;font:850 10px system-ui,-apple-system,sans-serif;line-height:1.2;cursor:pointer;white-space:nowrap;touch-action:manipulation';
+    titleRow.appendChild(toggle);
+    toggle.addEventListener('click',()=>{
+     const collapsed=card.classList.toggle('horse-collapsed');
+     toggle.setAttribute('aria-expanded',String(!collapsed));
+     toggle.setAttribute('aria-label',collapsed?'馬の詳細を展開':'馬の詳細を最小化');
+     toggle.textContent=collapsed?'＋ 展開':'− 最小化';
+     card.querySelectorAll('.horse-facts,.basics,.pedigree-inline,.pedigree').forEach(node=>{node.hidden=collapsed;});
+     Array.from(card.children).forEach(node=>{if(node!==profile)node.hidden=collapsed;});
+    });
+   }
+  });
+  root.querySelectorAll('.horse-card').forEach(card=>{
+   card.querySelectorAll('.section-toggle').forEach(toggle=>{
+    const content=toggle.nextElementSibling;
+    toggle.addEventListener('click',()=>{
+     const expanded=toggle.getAttribute('aria-expanded')==='true';
+     toggle.setAttribute('aria-expanded',String(!expanded));
+     content.hidden=expanded;
+     const mark=toggle.querySelector('.section-collapse-mark');
+     if(mark)mark.textContent=expanded?'+':'−';
+    });
+   });
+   const tabs=card.querySelectorAll('.data-tab'),panels=card.querySelectorAll('.data-panel');
+   tabs.forEach(button=>button.addEventListener('click',()=>{
+    tabs.forEach(tab=>tab.setAttribute('aria-selected',String(tab===button)));
+    panels.forEach(panel=>panel.classList.toggle('active',panel.dataset.dataContent===button.dataset.panel));
+   }));
+  });
+  if(!structured){
+  root.querySelectorAll('.record').forEach(node=>{
+   node.classList.remove('good');
+   const m=node.textContent.match(/\(?\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*\)?/);
+   if(!m)return;
+   const [w,p,t,o]=m.slice(1).map(Number),total=w+p+t+o;
+   if(total>=3&&(w+p+t)/total>=.5)node.classList.add('good');
+  });
+  root.querySelectorAll('.data-chip').forEach(node=>{
+   node.classList.remove('hit');
+   const m=node.textContent.match(/\(?\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*-\s*(\d+)\s*\)?/);
+   if(!m)return;
+   const [w,p,t,o]=m.slice(1).map(Number),total=w+p+t+o;
+   if(total>=3&&(w+p+t)/total>=.5)node.classList.add('hit');
+  });
+  }
+  root.querySelectorAll('[data-rate]').forEach(node=>{
+   const rate=Number(node.dataset.rate);
+   if(Number.isFinite(rate)&&rate>=25)node.classList.add('rate-hit');
+  });
+  root.querySelectorAll('[data-source-color]').forEach(node=>{
+   const color=node.dataset.sourceColor?.trim();if(color)node.style.color=color;
+  });
+  root.querySelectorAll('.horse-card[data-ichioshi="true"]').forEach(card=>{
+   const comment=card.querySelector('.comment-current,.stable-comment-body');if(comment)comment.classList.add('is-ichioshi');
+  });
+  root.querySelectorAll('.horse-card').forEach(card=>{
+   const target={venue:card.dataset.currentVenue,surface:card.dataset.currentSurface,distance:card.dataset.currentDistance};
+   card.querySelectorAll('.run-course').forEach(node=>{
+    if(node.dataset.venue===target.venue&&node.dataset.surface===target.surface&&node.dataset.distance===target.distance)node.classList.add('same-course');
+   });
+   const size=Number(card.dataset.fieldSize);
+   card.querySelectorAll('.frame-no[data-horse]').forEach(node=>{
+    const horseNo=Number(node.dataset.horse);let frame=horseNo;
+    if(size>8&&size<=16){const singles=16-size;frame=horseNo<=singles?horseNo:singles+Math.ceil((horseNo-singles)/2);}
+    else if(size>16){const doubles=24-size;frame=horseNo<=doubles*2?Math.ceil(horseNo/2):doubles+Math.ceil((horseNo-doubles*2)/3);}
+    frame=Math.max(1,Math.min(8,frame));node.className='frame-no frame-'+frame;node.setAttribute('aria-label',horseNo+'番・'+frame+'枠');
+   });
+  });
+ }
+
+ try{
+  const response=await fetch(manifestUrl,{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  archive=await response.json();
+  archive.races=Array.isArray(archive.races)?archive.races:[];
+  if(archive.races.length===1){await openRace(archive.races[0]);}
+  else{renderArchive();}
+ }catch(e){
+  listView.hidden=false;
+  listItems.innerHTML='<div class="list-section-head">レース一覧を読み込めませんでした：'+escapeHtml(e.message)+'</div>';
+ }
+})();
+</script>
+</body>
+</html>
+<!-- Refresh GitHub Pages publication for existing 2026-11-15 race data. No race data or layout changed. -->

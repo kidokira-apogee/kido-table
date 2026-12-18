@@ -1,0 +1,1077 @@
+{
+  "date": "2026-11-29",
+  "rule": "コメント本文は変更せず、末尾の明確な記者署名のみ除去。大坂はユーザー確認により記者と確定。",
+  "removedAttributionCount": 153,
+  "items": [
+    {
+      "sheet": "東京12",
+      "horseNumber": 1,
+      "horseName": "ヘデントール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 2,
+      "horseName": "コスモキュランダ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 3,
+      "horseName": "メイショウタバル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 4,
+      "horseName": "クロワデュノール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 5,
+      "horseName": "シェイクユアハート",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 6,
+      "horseName": "マスカレードボール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 7,
+      "horseName": "ファイアンクランツ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 8,
+      "horseName": "オンブズマン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 9,
+      "horseName": "カランダガン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 10,
+      "horseName": "ミニーホーク",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 11,
+      "horseName": "ヴェルテンベルク",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 12,
+      "horseName": "テアオ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 13,
+      "horseName": "アーバンシック",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 14,
+      "horseName": "タガノデュード",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 15,
+      "horseName": "エキサイトバイオ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 16,
+      "horseName": "ダノンデサイル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（赤城記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 17,
+      "horseName": "ゴリアット",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京12",
+      "horseNumber": 18,
+      "horseName": "エシカルダイヤモンド",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 1,
+      "horseName": "ローベルクランツ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（赤城記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 2,
+      "horseName": "スパークリシャール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 3,
+      "horseName": "スピンザブラッド",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 4,
+      "horseName": "カリーニョ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 5,
+      "horseName": "オストラヴァ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 6,
+      "horseName": "ゴーラッキー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 7,
+      "horseName": "マイネルブリックス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 8,
+      "horseName": "マイネルフーガ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 9,
+      "horseName": "カニキュル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 10,
+      "horseName": "ユキワリザクラ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 11,
+      "horseName": "ログラール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 12,
+      "horseName": "ピンキープロミス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（立川記者）"
+    },
+    {
+      "sheet": "東京11",
+      "horseNumber": 13,
+      "horseName": "アスクコモンタレヴ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（赤城記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 1,
+      "horseName": "レッドアレグロ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 2,
+      "horseName": "ダイシンリンク",
+      "commentType": "調教コメント",
+      "removedAttribution": "（芝井記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 3,
+      "horseName": "キーンセンス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 4,
+      "horseName": "アルカディアカフェ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 5,
+      "horseName": "ベルブリエ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 6,
+      "horseName": "オコタンペ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 7,
+      "horseName": "モズタチアガレ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 8,
+      "horseName": "ジェイエルキャリア",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 9,
+      "horseName": "イサギ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 10,
+      "horseName": "ベアアッコチャン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 11,
+      "horseName": "エコロボルト",
+      "commentType": "調教コメント",
+      "removedAttribution": "（芝井記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 12,
+      "horseName": "ホウオウゴールド",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 13,
+      "horseName": "エムティエスターテ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 14,
+      "horseName": "ヴリトラハン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 15,
+      "horseName": "ゴーゴーパンチ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京10",
+      "horseNumber": 16,
+      "horseName": "アバレリュウ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 1,
+      "horseName": "アルティシモ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 2,
+      "horseName": "ノシェリー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 3,
+      "horseName": "ロードアマデウス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 4,
+      "horseName": "アメリカンフレンズ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（芝井記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 5,
+      "horseName": "ミカミッチー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 6,
+      "horseName": "サトノヘラクレス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 7,
+      "horseName": "ニシノマサムネ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（赤城記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 8,
+      "horseName": "ウィンターブリーズ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 9,
+      "horseName": "レッドレヴェリー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 10,
+      "horseName": "パルパル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 11,
+      "horseName": "サイモンレコルト",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 12,
+      "horseName": "グラスラリー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 13,
+      "horseName": "エコロヴォルグ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（芝井記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 14,
+      "horseName": "アンドレバローズ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 15,
+      "horseName": "ヴェルヴィエ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京９",
+      "horseNumber": 16,
+      "horseName": "トスカ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 1,
+      "horseName": "アナザーフェイス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 2,
+      "horseName": "カフェアローロ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 3,
+      "horseName": "アローメタル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 4,
+      "horseName": "コスモアチーブ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 5,
+      "horseName": "マテンロウギフト",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 6,
+      "horseName": "ウインドラート",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 7,
+      "horseName": "ブラックハヤテ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 8,
+      "horseName": "ストレートブラック",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 9,
+      "horseName": "サラコスティ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 10,
+      "horseName": "コンフォルツァ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 11,
+      "horseName": "ラヴェニュー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（松浪記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 12,
+      "horseName": "アッカン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京８",
+      "horseNumber": 13,
+      "horseName": "ビッグデイメイク",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 1,
+      "horseName": "ザローズハーツ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 2,
+      "horseName": "オテンバプリンセス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 3,
+      "horseName": "ヒサエノオモカゲ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 4,
+      "horseName": "ペルヴォルム",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 5,
+      "horseName": "ヤスヒロゴーエン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 6,
+      "horseName": "オーシャンステラ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 7,
+      "horseName": "フローレスカラーズ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 8,
+      "horseName": "エスシーレイジュ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 9,
+      "horseName": "ルージュナリッシュ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 10,
+      "horseName": "タイセイフレッサ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 11,
+      "horseName": "マーガレットクレア",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 12,
+      "horseName": "ゴールドドレッサ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 13,
+      "horseName": "アリアス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 14,
+      "horseName": "アシャカルッカ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 15,
+      "horseName": "レヴェランジェ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京７",
+      "horseNumber": 16,
+      "horseName": "プレザントトーン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 1,
+      "horseName": "ブラスオルケスター",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 2,
+      "horseName": "マルターズゴラッソ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 3,
+      "horseName": "ラフエルガ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 4,
+      "horseName": "ペイヴザウェイ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 5,
+      "horseName": "ジーティーストーム",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 6,
+      "horseName": "アルモワール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（月花記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 7,
+      "horseName": "コスモシグナス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 8,
+      "horseName": "シネファイル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 9,
+      "horseName": "ベニウタゲ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 10,
+      "horseName": "クレイン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 11,
+      "horseName": "リリーリリー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（立川記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 12,
+      "horseName": "パウンドザロック",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 13,
+      "horseName": "コスモトップ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 14,
+      "horseName": "クリガーレ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京２",
+      "horseNumber": 15,
+      "horseName": "チリチョウズ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（月花記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 1,
+      "horseName": "ロジグローリー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 2,
+      "horseName": "フェスティヴガッツ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 3,
+      "horseName": "ヤマニンスペッキオ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 4,
+      "horseName": "グラスリズム",
+      "commentType": "調教コメント",
+      "removedAttribution": "（月花記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 5,
+      "horseName": "シュートザワークス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 6,
+      "horseName": "アイアンマン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（立川記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 7,
+      "horseName": "イチザサンダー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 8,
+      "horseName": "ダノンアイコニック",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 9,
+      "horseName": "フクノブロッサム",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 10,
+      "horseName": "ディーヴァレギオン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 11,
+      "horseName": "ゴーストミステリー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 12,
+      "horseName": "セイウンウェルス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 13,
+      "horseName": "アイデアルカット",
+      "commentType": "調教コメント",
+      "removedAttribution": "（まりえ記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 14,
+      "horseName": "デスタンドレ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 15,
+      "horseName": "コペルニクス",
+      "commentType": "調教コメント",
+      "removedAttribution": "（正太郎記者）"
+    },
+    {
+      "sheet": "東京１",
+      "horseNumber": 16,
+      "horseName": "アイファーエリース",
+      "commentType": "調教コメント",
+      "removedAttribution": "（山下記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 1,
+      "horseName": "ジェニファー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（赤城記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 2,
+      "horseName": "モズナナスター",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 3,
+      "horseName": "ヤブサメ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 4,
+      "horseName": "オタルエバー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 5,
+      "horseName": "レイピア",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 6,
+      "horseName": "インブロリオ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 7,
+      "horseName": "リリージョワ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 8,
+      "horseName": "ゾンニッヒ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 9,
+      "horseName": "メイショウソラフネ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 10,
+      "horseName": "ルシード",
+      "commentType": "調教コメント",
+      "removedAttribution": "（立川記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 11,
+      "horseName": "インビンシブルパパ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 12,
+      "horseName": "デアヴェローチェ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 13,
+      "horseName": "ヨシノイースター",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 14,
+      "horseName": "クラスペディア",
+      "commentType": "調教コメント",
+      "removedAttribution": "（和田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 15,
+      "horseName": "フォーゲル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 16,
+      "horseName": "ビッグシーザー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 17,
+      "horseName": "ナムラクララ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（赤城記者）"
+    },
+    {
+      "sheet": "京都12",
+      "horseNumber": 18,
+      "horseName": "エーティーマクフィ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（愛葉記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 1,
+      "horseName": "エコロアゼル",
+      "commentType": "調教コメント",
+      "removedAttribution": "（芝井記者）"
+    },
+    {      "sheet": "京都11",
+      "horseNumber": 2,
+      "horseName": "ヒルノドゴール",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 3,
+      "horseName": "ノーブルロジャー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 4,
+      "horseName": "ハワイアンタイム",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 5,
+      "horseName": "メイクアリープ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 6,
+      "horseName": "スリールミニョン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（西谷記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 7,
+      "horseName": "アスクアイルビゼア",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 8,
+      "horseName": "レアンダー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（石川記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 9,
+      "horseName": "シゲルショウグン",
+      "commentType": "調教コメント",
+      "removedAttribution": "（難波田記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 10,
+      "horseName": "ルークススペイ",
+      "commentType": "調教コメント",
+      "removedAttribution": "（大坂記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 11,
+      "horseName": "ニシキギミッチー",
+      "commentType": "調教コメント",
+      "removedAttribution": "（垰野記者）"
+    },
+    {
+      "sheet": "京都11",
+      "horseNumber": 12,
+      "horseName": "スリーピース",
+      "commentType": "調教コメント",
+      "removedAttribution": "（藤井記者）"
+    }
+  ]
+}
