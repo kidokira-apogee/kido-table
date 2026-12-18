@@ -61,6 +61,19 @@ class ConverterRuleTests(unittest.TestCase):
                 {"label": "右回", "record": [1, 2, -1, 4]}
             ]}}, "右")
 
+    def test_data_block_raw_rows_are_flat_5_by_90(self):
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws["A32"] = 1
+        ws["B32"] = 7
+        ws["B33"] = "raw value"
+        frame, tabs, late, raw = converter.data_block(ws, 7)
+        self.assertEqual(raw["rowNumbers"], [32, 33, 34, 35, 36])
+        self.assertEqual(len(raw["rawRows"]), 5)
+        self.assertTrue(all(len(row) == 90 for row in raw["rawRows"]))
+        self.assertEqual(raw["rawRows"][0][1], 7)
+        self.assertEqual(raw["rawRows"][1][1], "raw value")
+
     def test_actual_frame_number_validation(self):
         self.assertTrue(converter.valid_frame(1))
         self.assertTrue(converter.valid_frame(8))

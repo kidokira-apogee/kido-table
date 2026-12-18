@@ -99,7 +99,9 @@ def data_block(ws,hn):
       "distanceCourse":{"distanceBands":[x for x in distance if x],"courseRecords":[x for x in course if x]},
       "conditions":{"rotation":[rotation] if rotation else [],"season":[season] if season else [],
         "terrain":[x for x in terrain if x],"frameRecords":[x for x in frames if x],"turn":turn}}
-    return val(ws.cell(start,1).value),tabs,late,{"rows":[sparse_row(ws,r) for r in range(start,start+5)]}
+    raw_row_numbers=list(range(start,start+5))
+    return val(ws.cell(start,1).value),tabs,late,{"rowNumbers":raw_row_numbers,
+        "rawRows":[[val(ws.cell(r,col).value) for col in range(1,91)] for r in raw_row_numbers]}
 def select_turn_record(tabs, direction):
     if direction not in ("右", "左"):
         raise ValueError(f"unknown race direction: {direction!r}")
@@ -142,7 +144,10 @@ def build_race(ws):
         hn,name=ws.cell(row,1).value,ws.cell(row,2).value
         if not isinstance(hn,(int,float)) or not name: errors.append(f"missing horse row {row}"); continue
         hn=int(hn); frame,tabs,late,raw=data_block(ws,hn)
-        if not raw["rows"] or raw["rows"][0]["cells"].get("B")!=hn: errors.append(f"DATA mismatch {hn}")
+        if len(raw["rowNumbers"]) != 5 or len(raw["rawRows"]) != 5 or any(len(x) != 90 for x in raw["rawRows"]):
+            errors.append(f"DATA rawRows shape mismatch {hn}")
+        elif raw["rawRows"][0][1] != hn:
+            errors.append(f"DATA mismatch {hn}")
         if not valid_frame(frame): errors.append(f"invalid or missing frame number {hn}: {frame}")
         profile={"sexAge":val(ws.cell(row,3).value),"handicapWeight":val(ws.cell(row,4).value),
           "jockeyRaw":val(ws.cell(row,5).value),"trainer":val(ws.cell(row,7).value),
@@ -189,7 +194,7 @@ def build_race(ws):
           "pedigree":pedigree,"recentRuns":runs,
           "topSummary":{"allRecord":all_record,"turnRecord":turn_record,"lateStartRate":late},
           "dataTabs":tabs,"comments":comments_obj,"sourceStyles":{"profile":ps,"recentRuns":[run_styles[i] for i in range(3) if run_exists(run(ws,row,i))]},
-          "sourceRaw":{"dataBlock":raw},
+          "sourceRaw":raw,
           "sourceAudit":{"commentHeader":c.get("header"),"commentSignatureAudit":c.get("audit",[])}})
     if set(cg)!=set(range(1,n+1)): errors.append("comment horse number set mismatch")
     if len(horses)!=n: errors.append("horse count mismatch")
