@@ -119,8 +119,8 @@
     ].filter(Boolean).join('　');
     return '<article class="run">' +
       '<div class="run-head"' + styleAttr(styles?.dateRaw, applyColors) + '><strong>' + display(run.label || ['前走','2走前','3走前'][index]) + '</strong><span class="run-date"' + styleAttr({ textColor: styles?.dateRaw?.textColor }, applyColors) + '>' + display(run.dateRaw) + '</span></div>' +
-      '<div class="run-three-rows"><div class="run-summary"><strong' + styleAttr(styles?.raceName, applyColors) + '>' + display(run.raceName) + '</strong>' +
-      '<div class="run-subline"><span class="run-course"' + course.attrs + styleAttr(styles?.courseRaw, applyColors) + '>' + display(course.label) + '</span><span>' + subline + '</span></div></div>' +
+      '<div class="run-three-rows"><div class="run-summary"><strong' + styleAttr(styles?.raceName, applyColors, true) + '>' + display(run.raceName) + '</strong>' +
+      '<div class="run-subline"><span class="run-course"' + course.attrs + styleAttr(styles?.courseRaw, applyColors, true) + '>' + display(course.label) + '</span><span>' + subline + '</span></div></div>' +
       '<div class="metrics-row"><div class="run-details">' + metricHtml + '</div></div>' +
       '<div class="run-passage"><span>脚質 <b' + styleAttr(styles?.runningStyleRaw, applyColors) + '>' + display(runningStyle) + '</b></span>' +
       '<span>通過順 <b>' + (passing || '—') + '</b></span></div></div></article>';
@@ -265,7 +265,7 @@
     const surfaceCode = race.surface === '芝' ? 'T' : 'D';
     return '<section class="horse-card" id="horse-' + horse.horseNumber + '" data-current-distance="' + esc(race.distanceM) + '" data-current-surface="' + surfaceCode + '" data-current-venue="' + esc(race.venue) + '" data-field-size="' + esc(race.fieldSize) + '" data-place-rate-min-starts="3" data-place-rate-threshold="0.5">' +
       '<div class="profile"><div class="profile-main"><div class="identity"><div class="number-wrap"><span class="frame-no' + frameClass + '" data-horse="' + esc(horse.horseNumber) + '"' + styleAttr(profileStyles.horseNumber, applyColors) + '>' + esc(horse.horseNumber) + '</span></div>' +
-      '<div class="identity-main"><strong class="horse-name"' + styleAttr(profileStyles.horseName, applyColors) + '>' + display(horse.horseName) + '</strong><div class="horse-facts">' +
+      '<div class="identity-main"><strong class="horse-name"' + styleAttr(profileStyles.horseName, applyColors, true) + '>' + display(horse.horseName) + '</strong><div class="horse-facts">' +
       '<span class="basic sex-age-pill' + (/^牝/.test(String(p.sexAge || '').trim()) ? ' female' : '') + '"><label>性齢</label><b' + styleAttr(profileStyles.sexAge, applyColors) + '>' + display(p.sexAge) + '</b></span>' +
       '<span class="basic weight-pill"><label>斤量</label><b' + styleAttr(profileStyles.handicapWeight, applyColors) + '>' + (p.handicapWeight !== null && p.handicapWeight !== undefined && p.handicapWeight !== '' ? display(p.handicapWeight) + 'kg' : '—') + '</b></span>' +
       '<span class="basic"><label>騎手</label><b class="affiliation ' + jockeyAffiliation + '" aria-label="' + esc(p.jockeyRaw) + esc(jockeyAffiliationLabel) + '"' + styleAttr(profileStyles.jockeyRaw, applyColors, true) + '>' + display(p.jockeyRaw) + '</b></span>' +
