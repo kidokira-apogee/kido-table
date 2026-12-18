@@ -39,6 +39,28 @@ class ConverterRuleTests(unittest.TestCase):
         self.assertEqual(converter.DIRECTIONS, expected)
         self.assertEqual(set(converter.VENUES), set(expected))
 
+    def test_turn_record_selects_matching_direction_and_preserves_record_shape(self):
+        tabs = {"conditions": {"turn": [
+            {"label": "右回", "record": [1, 2, 3, 4]},
+            {"label": "左回", "record": [5, 6, 7, 8]},
+        ]}}
+        self.assertEqual(converter.select_turn_record(tabs, "左"),
+                         {"label": "左回", "record": [5, 6, 7, 8]})
+        self.assertEqual(converter.select_turn_record(tabs, "右"),
+                         {"label": "右回", "record": [1, 2, 3, 4]})
+
+    def test_turn_record_missing_or_invalid_stops(self):
+        with self.assertRaises(ValueError):
+            converter.select_turn_record({"conditions": {"turn": []}}, "右")
+        with self.assertRaises(ValueError):
+            converter.select_turn_record({"conditions": {"turn": [
+                {"label": "右回", "record": [1, 2, 3]}
+            ]}}, "右")
+        with self.assertRaises(ValueError):
+            converter.select_turn_record({"conditions": {"turn": [
+                {"label": "右回", "record": [1, 2, -1, 4]}
+            ]}}, "右")
+
     def test_actual_frame_number_validation(self):
         self.assertTrue(converter.valid_frame(1))
         self.assertTrue(converter.valid_frame(8))

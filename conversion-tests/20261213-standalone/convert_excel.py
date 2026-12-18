@@ -100,6 +100,20 @@ def data_block(ws,hn):
       "conditions":{"rotation":[rotation] if rotation else [],"season":[season] if season else [],
         "terrain":[x for x in terrain if x],"frameRecords":[x for x in frames if x],"turn":turn}}
     return val(ws.cell(start,1).value),tabs,late,{"rows":[sparse_row(ws,r) for r in range(start,start+5)]}
+def select_turn_record(tabs, direction):
+    if direction not in ("右", "左"):
+        raise ValueError(f"unknown race direction: {direction!r}")
+    label = direction + "回"
+    matches = [x for x in tabs.get("conditions", {}).get("turn", []) if x.get("label") == label]
+    if len(matches) != 1:
+        raise ValueError(f"{label} label count must be 1, got {len(matches)}")
+    record = matches[0].get("record")
+    if not isinstance(record, list) or len(record) != 4:
+        raise ValueError(f"{label} record must contain exactly 4 categories")
+    if any(not isinstance(v, (int, float)) or isinstance(v, bool) or v < 0 for v in record):
+        raise ValueError(f"{label} record contains invalid values: {record!r}")
+    return {"label": label, "record": record.copy()}
+
 def comments(ws):
     groups={}; current=None
     for r in range(131,ws.max_row+1):
@@ -166,9 +180,14 @@ def build_race(ws):
         comments_obj={"current":{"text":c.get("current"),"isIchioshi":c.get("isIchioshi",False)}}
         if c.get("oneWeekBefore") is not None: comments_obj["oneWeekBefore"]={"text":c["oneWeekBefore"]}
         all_record=next((x for x in tabs["detail"]["overall"] if x["label"]=="全着"),None)
+        try:
+            turn_record=select_turn_record(tabs,race.get("direction"))
+        except ValueError as exc:
+            errors.append(f"turn record mismatch {hn}: {exc}")
+            turn_record=None
         horses.append({"horseNumber":hn,"horseName":str(name),"frameNumber":frame,"profile":profile,
           "pedigree":pedigree,"recentRuns":runs,
-          "topSummary":{"allRecord":all_record,"turnRecord":None,"lateStartRate":late},
+          "topSummary":{"allRecord":all_record,"turnRecord":turn_record,"lateStartRate":late},
           "dataTabs":tabs,"comments":comments_obj,"sourceStyles":{"profile":ps,"recentRuns":[run_styles[i] for i in range(3) if run_exists(run(ws,row,i))]},
           "sourceRaw":{"dataBlock":raw},
           "sourceAudit":{"commentHeader":c.get("header"),"commentSignatureAudit":c.get("audit",[])}})
