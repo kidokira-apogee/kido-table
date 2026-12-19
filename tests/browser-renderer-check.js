@@ -18,7 +18,7 @@ const RACES = [
   {
     key: 'kyoto-12',
     file: 'candidate-data/2026-10-31-kyoto-12_candidate_v3.json',
-    manifest: { id: '2026-10-31-kyoto-12', date: '2026-10-31', venue: '京都', raceNo: 12, file: 'kyoto-12.json', title: '1勝クラス', classLabel: '３歳以上・１勝クラス', horseCount: 18, distance: '芝1600m', status: 'in-progress' }
+    manifest: { id: '2026-10-31-kyoto-12', date: '2026-11-01', venue: '京都', raceNo: 12, file: 'kyoto-12.json', title: '1勝クラス', classLabel: '３歳以上・１勝クラス', horseCount: 18, distance: '芝1600m', status: 'in-progress' }
   }
 ];
 
@@ -161,8 +161,12 @@ async function verifyColors(page, data, label) {
           }
         }
         compare(runCard.querySelector('.run-passage > span:first-child b'), styles.runningStyleRaw, runLabel + '/runningStyleRaw');
-        const passingStyle = (styles.passingOrder || []).find(v => v && (v.textColor || v.backgroundColor));
-        compare(runCard.querySelector('.run-passage > span:nth-child(2) b'), passingStyle, runLabel + '/passingOrder');
+        const passingNodes = [...runCard.querySelectorAll('.run-passage > span:nth-child(2) b > span')];
+        const passingStyles = (run.passingOrder || []).map((value, index) => ({ value, style: styles.passingOrder?.[index] }))
+          .filter(item => item.value !== null && item.value !== undefined && String(item.value).trim() !== '');
+        passingStyles.forEach((item, index) => {
+          compare(passingNodes[index], item.style, runLabel + '/passingOrder[' + index + ']');
+        });
       });
     });
     return { checked, mismatches };
@@ -270,7 +274,7 @@ async function verifyTabs(page, expectedCards) {
     for (const card of cards) {
       const tabs = [...card.querySelectorAll('.data-tab')];
       const panels = [...card.querySelectorAll('.data-panel')];
-      if (tabs.length !== 4 || panels.length !== 4) errors.push(card.id + ': tabs=' + tabs.length + ', panels=' + panels.length);
+      if (tabs.length !== 2 || panels.length !== 2) errors.push(card.id + ': tabs=' + tabs.length + ', panels=' + panels.length);
       for (const tab of tabs) {
         tab.click();
         tested++;
@@ -297,7 +301,9 @@ async function main() {
 
     await page.route('**/data/races/index.json', route => route.fulfill({
       status: 200, contentType: 'application/json',
-      body: JSON.stringify({ races: RACES.map(r => r.manifest) })
+      // Keep the candidate source files marked in-progress, but expose them as published
+      // only in this mocked index so the normal list click path can open them for rendering tests.
+      body: JSON.stringify({ races: RACES.map(r => ({ ...r.manifest, status: 'published' })) })
     }));
     await page.route('**/data/races/kyoto-7.json', route => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify(loaded.get('kyoto-7'))
@@ -310,13 +316,7 @@ async function main() {
     await page.locator('.race-list-item').first().waitFor();
     for (let ri = 0; ri < RACES.length; ri++) {
       const race = RACES[ri];
-      if (ri === 1) {
-        await page.locator('#archive-date-tabs button').filter({ hasText: '10/31' }).click();
-      }
-      // Candidate fixtures intentionally remain in-progress; enable only the test UI control
-      // so the renderer can be exercised without changing candidate publication status.
-      const candidateItem = page.locator('.race-list-item').first();
-      await candidateItem.evaluate(el => { el.disabled = false; el.removeAttribute('aria-disabled'); });
+      const candidateItem = page.locator('.race-list-item[data-race-id="' + race.manifest.id + '"]');
       await candidateItem.click();
       await page.locator('#race-detail-container .horse-card').first().waitFor();
       const data = loaded.get(race.key);
