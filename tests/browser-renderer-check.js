@@ -297,7 +297,9 @@ async function main() {
 
     await page.route('**/data/races/index.json', route => route.fulfill({
       status: 200, contentType: 'application/json',
-      body: JSON.stringify({ races: RACES.map(r => r.manifest) })
+      // Keep the candidate source files marked in-progress, but expose them as published
+      // only in this mocked index so the normal list click path can open them for rendering tests.
+      body: JSON.stringify({ races: RACES.map(r => ({ ...r.manifest, status: 'published' })) })
     }));
     await page.route('**/data/races/kyoto-7.json', route => route.fulfill({
       status: 200, contentType: 'application/json', body: JSON.stringify(loaded.get('kyoto-7'))
@@ -313,11 +315,7 @@ async function main() {
       if (ri === 1) {
         await page.locator('#archive-date-tabs button').filter({ hasText: '10/31' }).click();
       }
-      // Candidate fixtures intentionally remain in-progress; enable only the test UI control
-      // so the renderer can be exercised without changing candidate publication status.
-      const candidateItem = page.locator('.race-list-item').first();
-      await candidateItem.evaluate(el => { el.disabled = false; el.removeAttribute('aria-disabled'); });
-      await candidateItem.click();
+      await page.locator('.race-list-item').first().click();
       await page.locator('#race-detail-container .horse-card').first().waitFor();
       const data = loaded.get(race.key);
       const count = data.horses.length;
