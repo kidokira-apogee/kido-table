@@ -316,10 +316,8 @@ async function main() {
     await page.locator('.race-list-item').first().waitFor();
     for (let ri = 0; ri < RACES.length; ri++) {
       const race = RACES[ri];
-      if (ri === 1) {
-        await page.locator('#archive-date-tabs button').filter({ hasText: '10/31' }).click();
-      }
-      await page.locator('.race-list-item').first().click();
+      const candidateItem = page.locator('.race-list-item[data-race-id="' + race.manifest.id + '"]');
+      await candidateItem.click();
       await page.locator('#race-detail-container .horse-card').first().waitFor();
       const data = loaded.get(race.key);
       const count = data.horses.length;
