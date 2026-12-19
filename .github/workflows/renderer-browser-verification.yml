@@ -18,6 +18,7 @@ on:
       - '.github/workflows/renderer-browser-verification.yml'
   push:
     branches:
+      - main
       - finish-live-race-pages-2026-11-08
     paths:
       - 'index.html'
