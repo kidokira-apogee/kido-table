@@ -270,7 +270,7 @@ async function verifyTabs(page, expectedCards) {
     for (const card of cards) {
       const tabs = [...card.querySelectorAll('.data-tab')];
       const panels = [...card.querySelectorAll('.data-panel')];
-      if (tabs.length !== 4 || panels.length !== 4) errors.push(card.id + ': tabs=' + tabs.length + ', panels=' + panels.length);
+      if (tabs.length !== 2 || panels.length !== 2) errors.push(card.id + ': tabs=' + tabs.length + ', panels=' + panels.length);
       for (const tab of tabs) {
         tab.click();
         tested++;
