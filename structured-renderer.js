@@ -43,11 +43,13 @@
   const styleAttr = (cell, enabled, importantText = false, forceImportant = false) => {
     if (!enabled || !cell) return '';
     const styles = [];
-    const priority = forceImportant ? '!important' : '';
+    // Excelセル由来の色はCSSテーマの!importantより優先し、セル単位で忠実に表示する。
+    // 指数セルの背景除外は呼び出し側で維持し、ここでは渡された色だけを強制適用する。
+    const priority = '!important';
     if (validColor(cell.backgroundColor) && !isNeutralSourceFill(cell.backgroundColor)) {
       styles.push('background-color:' + cell.backgroundColor.trim() + priority);
     }
-    if (validColor(cell.textColor)) styles.push('color:' + cell.textColor.trim() + ((importantText || forceImportant) ? '!important' : ''));
+    if (validColor(cell.textColor)) styles.push('color:' + cell.textColor.trim() + '!important');
     return styles.length ? ' style="' + esc(styles.join(';')) + '"' : '';
   };
   const recordText = item => {

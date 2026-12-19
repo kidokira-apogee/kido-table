@@ -1,6 +1,21 @@
 name: Renderer browser verification
 
 on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'structured-renderer.js'
+      - 'structured-renderer-integration-adapter.js'
+      - 'candidate-data/**'
+      - 'data/races/**'
+      - 'tests/browser-renderer-check.js'
+      - 'tests/compare-main-baseline.js'
+      - 'tests/validate-candidate-schema.js'
+      - 'tests/validate-master-whitelist.js'
+      - 'schemas/**'
+      - '.github/workflows/renderer-browser-verification.yml'
   push:
     branches:
       - finish-live-race-pages-2026-11-08
