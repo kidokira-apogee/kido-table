@@ -161,8 +161,12 @@ async function verifyColors(page, data, label) {
           }
         }
         compare(runCard.querySelector('.run-passage > span:first-child b'), styles.runningStyleRaw, runLabel + '/runningStyleRaw');
-        const passingStyle = (styles.passingOrder || []).find(v => v && (v.textColor || v.backgroundColor));
-        compare(runCard.querySelector('.run-passage > span:nth-child(2) b'), passingStyle, runLabel + '/passingOrder');
+        const passingNodes = [...runCard.querySelectorAll('.run-passage > span:nth-child(2) b > span')];
+        const passingStyles = (run.passingOrder || []).map((value, index) => ({ value, style: styles.passingOrder?.[index] }))
+          .filter(item => item.value !== null && item.value !== undefined && String(item.value).trim() !== '');
+        passingStyles.forEach((item, index) => {
+          compare(passingNodes[index], item.style, runLabel + '/passingOrder[' + index + ']');
+        });
       });
     });
     return { checked, mismatches };
