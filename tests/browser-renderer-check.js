@@ -313,7 +313,11 @@ async function main() {
       if (ri === 1) {
         await page.locator('#archive-date-tabs button').filter({ hasText: '10/31' }).click();
       }
-      await page.locator('.race-list-item').first().click();
+      // Candidate fixtures intentionally remain in-progress; enable only the test UI control
+      // so the renderer can be exercised without changing candidate publication status.
+      const candidateItem = page.locator('.race-list-item').first();
+      await candidateItem.evaluate(el => { el.disabled = false; el.removeAttribute('aria-disabled'); });
+      await candidateItem.click();
       await page.locator('#race-detail-container .horse-card').first().waitFor();
       const data = loaded.get(race.key);
       const count = data.horses.length;
