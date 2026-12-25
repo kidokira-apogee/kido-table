@@ -2,6 +2,23 @@
   "schemaVersion": 1,
   "races": [
     {
+      "id": "2026-12-27-nakayama-11",
+      "date": "2026-12-27",
+      "dateLabel": "2026年12月27日（日）",
+      "venue": "中山",
+      "raceNo": 11,
+      "title": "第71回有馬記念",
+      "distance": "芝2500m (A)",
+      "classLabel": "３歳以上・オープン・Ｇ１(定量)(国際)(指定)　芝2500m (A)",
+      "status": "published",
+      "horseCount": 16,
+      "startTime": "15:40",
+      "fileParts": [
+        "2026-12-27-batch-part01.b64",
+        "2026-12-27-batch-part02.b64"
+      ]
+    },
+    {
       "id": "2026-12-26-nakayama-12",
       "date": "2026-12-26",
       "dateLabel": "2026年12月26日（土）",
